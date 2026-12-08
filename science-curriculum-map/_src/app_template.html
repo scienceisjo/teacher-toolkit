@@ -23,16 +23,22 @@
 html,body{height:100%}
 body{
   font-family:'Pretendard','Segoe UI','Malgun Gothic',system-ui,sans-serif;
-  background:var(--bg); color:var(--ink); display:flex; flex-direction:column; height:100vh; overflow:hidden;
+  background:var(--bg); color:var(--ink); display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden;
 }
-/* ---------- 헤더 ---------- */
+/* ---------- 헤더: 어느 화면에서나 한 줄 ---------- */
 header{
-  display:flex; align-items:center; gap:14px; padding:10px 18px; background:#fff;
-  border-bottom:1px solid var(--line); flex-wrap:wrap; z-index:30;
+  display:flex; align-items:center; gap:12px; padding:8px 16px; background:#fff;
+  border-bottom:1px solid var(--line); z-index:30; min-height:52px; flex:none;
 }
-header h1{font-size:19px; letter-spacing:-.3px; white-space:nowrap}
-header h1 .spiral{display:inline-block; margin-right:4px}
-header .tagline{font-size:12px; color:var(--sub); white-space:nowrap}
+.hMain{display:flex; align-items:center; gap:10px; min-width:0; flex:0 1 auto}
+header h1{font-size:18px; line-height:1.3; letter-spacing:-.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+/* 아래쪽 .spiral(첫 화면 나선 그림)의 margin:16px 0 6px 이 여기까지 걸려 제목 줄이 40px로 커졌었다 */
+header h1 .spiral{display:inline-block; margin:0 4px 0 0; line-height:1}
+header .tagline{font-size:12px; color:#6b7280; white-space:nowrap}
+body:not(.v-hub) header .tagline{display:none}
+.hSearch{display:flex; align-items:center; gap:8px; flex:1 1 240px; max-width:440px; min-width:0}
+.hTools{display:flex; align-items:center; gap:6px; margin-left:auto; flex:none}
+header .hbtn{display:inline-flex; align-items:center; min-height:34px; text-decoration:none; flex:none}
 /* 담당 학년 프리셋 + 도구 버튼 */
 .hbtn{
   padding:7px 12px; border:1.5px solid var(--line); background:#fff; border-radius:18px;
@@ -42,20 +48,34 @@ header .tagline{font-size:12px; color:var(--sub); white-space:nowrap}
 .hbtn.on{background:#212529; border-color:#212529; color:#fff}
 select.hbtn{appearance:auto; padding:6px 8px}
 #q{
-  flex:1; min-width:160px; max-width:340px; padding:8px 12px; border:1.5px solid var(--line);
+  flex:1; min-width:0; width:100%; padding:8px 12px; border:1.5px solid var(--line);
   border-radius:20px; font-size:13.5px; font-family:inherit; outline:none; transition:border .15s;
 }
 #q:focus{border-color:var(--blue)}
-#qCount{font-size:12px; color:var(--sub); min-width:70px}
-.legend{display:flex; gap:6px; flex-wrap:wrap; margin-left:auto}
-.legend button{
-  display:flex; align-items:center; gap:5px; font-size:12px; color:#495057; white-space:nowrap;
-  border:1.5px solid transparent; background:none; border-radius:14px; padding:4px 9px;
-  font-family:inherit; cursor:pointer; transition:all .12s;
+#qCount{font-size:12px; color:#6b7280; white-space:nowrap; flex:none}
+#qCount:empty{display:none}
+/* ---------- 지도 위 한 줄: 볼 범위 고르기 (영역 · 학년 · 고교 갈래) ---------- */
+.legend{display:flex; gap:4px; flex-wrap:nowrap}
+.legend button, .yrBtn, .fbtn{
+  display:inline-flex; align-items:center; gap:5px; min-height:30px; padding:4px 10px;
+  border:1px solid var(--line); background:#fff; border-radius:15px;
+  font-family:inherit; font-size:12.5px; color:#495057; white-space:nowrap; cursor:pointer; transition:all .12s;
 }
-.legend button:hover{background:var(--bg); border-color:var(--line)}
+.legend button:hover, .yrBtn:hover, .fbtn:hover{border-color:#868e96; background:var(--bg)}
 .legend button.on{border-color:var(--c); background:color-mix(in srgb, var(--c) 10%, #fff); font-weight:700; color:var(--ink)}
-.legend i{width:11px; height:11px; border-radius:50%; display:inline-block; flex:none}
+.legend i{width:10px; height:10px; border-radius:50%; display:inline-block; flex:none}
+.yrBtn.on, .fbtn.on, .legend button[data-area=""].on{background:#212529; border-color:#212529; color:#fff; font-weight:700}
+/* 휴대폰용 선택 상자 — 넓은 화면에서는 감춘다 */
+.fsel{display:none; align-items:center; gap:6px; flex:1 1 0; min-width:0; font-size:12px; font-weight:700; color:#6b7280}
+.fsel select{flex:1; min-width:0; height:40px; padding:0 8px; border:1px solid var(--line); border-radius:10px;
+  background:#fff; color:var(--ink); font-family:inherit; font-size:16px}
+/* 1180px 아래에서는 묶음 이름을 빼고 칩을 조금 좁혀 한 줄에 넣는다 */
+@media (max-width:1180px){
+  #hint{gap:6px 12px}
+  #hint .fl{display:none}
+  #hint .fg + .fg{border-left:1px solid var(--line); padding-left:12px}   /* 이름 대신 세로줄로 묶음을 가른다 */
+  .legend button, .yrBtn, .fbtn{padding:4px 7px}
+}
 /* ---------- 본문 레이아웃 (허브 / 지도 / 집중) ---------- */
 #main{flex:1; display:flex; overflow:hidden; position:relative}
 #hubView{flex:1; overflow-y:auto; display:none}
@@ -65,8 +85,7 @@ body:not(.v-map) #browseView{display:none}
 #focusView{flex:1; display:flex; overflow:hidden}
 body:not(.v-focus) #focusView{display:none !important}
 /* 허브에서는 지도용 헤더 도구를 감춤 */
-body.v-hub #q, body.v-hub #qCount, body.v-hub #legend,
-body.v-hub #denseBtn, body.v-hub #clearBtn, body.v-hub #miscBtn{display:none}
+body.v-hub .hSearch, body.v-hub #miscBtn{display:none}
 body.v-hub #homeBtn{display:none}
 #homeBtn{font-weight:700}
 
@@ -130,8 +149,6 @@ body.v-hub #homeBtn{display:none}
 .visit .cell + .cell{border-left:1px solid var(--line)}
 .visit .cell .k{font-size:9.5px; font-weight:800; color:#868e96; letter-spacing:.12em}
 .visit .cell .v{font-size:12.5px; font-weight:800; color:var(--ink)}
-/* 헤더에서는 오른쪽 정렬 */
-#visitBadge{margin-left:auto}
 /* 허브 스트립 안에서는 다른 통계 칩과 어울리게 살짝 크게 */
 .hubHead .nums #visitHub{font-size:12px}
 @media (max-width:640px){
@@ -250,11 +267,15 @@ body.v-hub #homeBtn{display:none}
   .hubCard.all{flex-direction:column; align-items:flex-start; gap:12px}
 }
 #hint{
-  padding:9px 18px; font-size:12.5px; color:#495057; background:#fff;
-  border-bottom:1px solid var(--line); display:flex; gap:16px; flex-wrap:wrap; align-items:center;
+  padding:7px 16px; font-size:12.5px; color:#495057; background:#fff; flex:none;
+  border-bottom:1px solid var(--line); display:flex; gap:6px 16px; flex-wrap:wrap; align-items:center;
 }
-#hint b{color:var(--ink)}
-#hint .sep{color:var(--line)}
+#hint .fg{display:flex; align-items:center; gap:4px; flex:none}
+#hint .fl{font-size:11.5px; font-weight:700; color:#6b7280; margin-right:3px; white-space:nowrap}
+#hint .fsp{flex:1 1 0}
+/* 일반·진로·융합은 고2~3을 골랐을 때만 그 옆에 나온다 */
+#hint .trkGroup{display:inline-flex; align-items:center; gap:4px; padding-left:8px; margin-left:4px; border-left:1px solid var(--line)}
+#hint .trkGroup[hidden]{display:none}
 @keyframes mapOut{ to{ opacity:0; transform:scale(.97) } }
 #browseView.leaving{animation:mapOut .26s ease forwards}
 /* 계보 = 개념도 */
@@ -721,12 +742,6 @@ body.railHid #railOpen{display:flex}
 .st .yr{font-size:9px; font-weight:800; color:#fff; background:#868e96; border-radius:5px;
   padding:1px 4px; margin-right:1px; flex:none}
 .st.sel .yr{background:rgba(255,255,255,.3)}
-.yrBtn{
-  border:1px solid var(--line); background:#fff; border-radius:11px; padding:2px 9px;
-  font-family:inherit; font-size:11.5px; cursor:pointer; color:#495057; margin-left:3px;
-}
-.yrBtn:hover{border-color:#868e96}
-.yrBtn.on{background:#212529; border-color:#212529; color:#fff; font-weight:700}
 .st:hover{border-color:var(--c); transform:translateY(-1px); box-shadow:0 3px 8px rgba(0,0,0,.1)}
 .st.sel{background:var(--c); border-color:var(--c); color:#fff; font-weight:700; box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .st.sel .pf{color:rgba(255,255,255,.8)}
@@ -738,9 +753,6 @@ body.railHid #railOpen{display:flex}
 /* ---------- 상세 패널 ---------- */
 #brief .empty{color:var(--sub); font-size:14px; line-height:1.8; padding-top:30px; text-align:center}
 #brief .empty .big{font-size:40px; margin-bottom:10px}
-#hint .stats{display:flex; gap:10px; flex-wrap:wrap}
-#hint .stats div{background:var(--bg); border-radius:9px; padding:3px 10px; font-size:11.5px; color:var(--sub)}
-#hint .stats b{color:var(--ink); font-weight:800}
 /* 고정 헤더 */
 .pTop{
   position:sticky; top:0; z-index:6; background:#fff; margin:-20px -22px 12px; padding:14px 22px 10px;
@@ -942,7 +954,22 @@ details li.linkline{background:#fff9db; border-radius:8px; padding:6px 8px; list
 @media (max-width:640px){
   .hubWrap{padding:20px 16px 40px}
   .hubHead h2{font-size:20px}
-  #hint{font-size:11.5px; padding:8px 12px; gap:8px}
+  /* 머리글: 첫 줄에 제목과 아이콘 단추, 지도에서만 둘째 줄에 검색 */
+  header{flex-wrap:wrap; gap:8px; padding:8px 12px}
+  .hMain{flex:1 1 0; order:1; gap:8px}
+  header h1{font-size:16px}
+  header .tagline{display:none}
+  .hTools{order:2; margin-left:0}
+  .hSearch{order:3; flex:1 1 100%; max-width:none}
+  body.v-focus .hSearch{display:none}
+  header .hbtn{min-width:38px; min-height:38px; padding:0 9px; justify-content:center; font-size:15px}
+  header .hbtn .lb{display:none}
+  body:not(.v-hub) #aboutBtn{display:none}
+  #q{font-size:16px; padding:7px 12px}   /* 16px 미만이면 아이폰이 입력할 때 화면을 확대한다 */
+  /* 범위 고르기: 칩 대신 선택 상자 두 개 */
+  #hint{flex-wrap:nowrap; gap:10px; padding:6px 12px}
+  #hint .fg, #hint .fsp, #denseBtn{display:none}
+  .fsel{display:flex}
   #mapWrap{padding:10px 8px 30px}
   #mapInner{min-width:0 !important}
   #mapGrid{display:block !important}
@@ -1013,8 +1040,6 @@ details li.linkline{background:#fff9db; border-radius:8px; padding:6px 8px; list
 .vbWho i{font-style:normal; opacity:.66; font-variant-numeric:tabular-nums}
 .vbOne{font-size:12.5px; color:var(--ink); font-weight:600; line-height:1.5}
 .vbDet{font-size:11.5px; color:var(--sub); line-height:1.62; margin-top:3px}
-.yrBtn.bdBtn{border-style:dashed}
-.yrBtn.trkBtn{font-size:10.5px}
 
 /* ===== 내용 체계 ===== */
 .ideaCard, .spiralCard{
@@ -1175,27 +1200,69 @@ footer#app-credit{flex:none}
 </style>
 </head>
 <body>
+<!-- 머리글: 어느 화면에서나 한 줄. 지도에서 볼 범위를 고르는 단추는 지도 바로 위(#hint)에 있다. -->
 <header>
-  <h1><span class="spiral">🌀</span>과학 나선 교육과정 지도</h1>
-  <span class="tagline">2022 개정 · 초3 ~ 고3 전 과정</span>
-  <button class="hbtn" id="homeBtn" onclick="goHub()" title="첫 화면으로">🏠 허브</button>
-  <input id="q" type="search" placeholder="단원명·성취기준 코드·키워드 검색 (예: 빛, 4과01, 밀도)">
-  <span id="qCount"></span>
-  <button class="hbtn" id="miscBtn" onclick="openMisc()" title="모든 단원의 오개념 지도 포인트를 한 번에">⚠️ 오개념</button>
-  <button class="hbtn" id="denseBtn" onclick="toggleDense()" title="지도를 조밀하게">⇕ 밀도</button>
-  <button class="hbtn" id="tipBtn" onclick="openTip()" title="이 지도의 핵심 사용법">❓ 사용법</button>
-  <a class="hbtn" href="about/" style="text-decoration:none" title="이 지도 소개 · 함께 만들기">🤝 소개</a>
-  <span id="visitBadge" class="visit" hidden></span>
-  <button class="hbtn" id="clearBtn" onclick="clearFilters()" hidden>✕ 필터 해제</button>
-  <div class="legend" id="legend"></div>
+  <div class="hMain">
+    <h1><span class="spiral">🌀</span>과학 나선 교육과정 지도</h1>
+    <span class="tagline">2022 개정 · 초3 ~ 고3 전 과정</span>
+    <button class="hbtn" id="homeBtn" onclick="goHub()" title="첫 화면으로" aria-label="첫 화면으로">🏠<span class="lb"> 허브</span></button>
+  </div>
+  <div class="hSearch" role="search">
+    <input id="q" type="search" aria-label="단원 검색" placeholder="단원명·성취기준 코드·키워드 검색 (예: 빛, 4과01, 밀도)">
+    <span id="qCount"></span>
+  </div>
+  <div class="hTools">
+    <button class="hbtn" id="miscBtn" onclick="openMisc()" title="모든 단원의 오개념 지도 포인트를 한 번에" aria-label="오개념 모아보기">⚠️<span class="lb"> 오개념</span></button>
+    <button class="hbtn" id="tipBtn" onclick="openTip()" title="이 지도의 핵심 사용법" aria-label="사용법">❓<span class="lb"> 사용법</span></button>
+    <a class="hbtn" id="aboutBtn" href="about/" title="이 지도 소개 · 함께 만들기" aria-label="소개">🤝<span class="lb"> 소개</span></a>
+  </div>
 </header>
 
 <div id="main">
-  <!-- 허브: 첫 화면 -->
-  <div id="hubView"><div class="hubWrap" id="hubBody"></div></div>
+  <!-- 허브: 첫 화면. 저작권 줄과 방문자 수는 여기에만 둔다. -->
+  <div id="hubView"><div class="hubWrap" id="hubBody"></div>
+    <footer id="app-credit" style="width:100%;box-sizing:border-box;margin:0;padding:10px 12px;text-align:center;font-size:12.5px;line-height:1.6;color:#8a8f98;font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;border-top:1px solid rgba(128,128,128,.25);background:#fff;">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: __BUILD_DATE__</span></footer>
+  </div>
   <!-- 탐색 모드: 지도 전체 폭 -->
   <div id="browseView">
-    <div id="hint"></div>
+    <div id="hint" role="toolbar" aria-label="지도에서 볼 범위 고르기">
+      <!-- 넓은 화면: 누르는 칩. 묶음마다 맨 앞 「전체」가 그 묶음의 선택을 푼다. -->
+      <div class="fg"><span class="fl">영역</span><div class="legend" id="legend"></div></div>
+      <div class="fg"><span class="fl">학년</span>
+        <button class="yrBtn" id="gradeAll" onclick="pickGrade('')" title="모든 학년 보기">전체</button>
+        <button class="yrBtn bdBtn" data-b="e34" onclick="setBand('e34')">초3~4</button>
+        <button class="yrBtn bdBtn" data-b="e56" onclick="setBand('e56')">초5~6</button>
+        <button class="yrBtn" data-y="중1" onclick="setYear('중1')">중1</button>
+        <button class="yrBtn" data-y="중2" onclick="setYear('중2')">중2</button>
+        <button class="yrBtn" data-y="중3" onclick="setYear('중3')">중3</button>
+        <button class="yrBtn bdBtn" data-b="h" onclick="setBand('h')" title="통합과학1·2">고1</button>
+        <button class="yrBtn bdBtn" data-b="sel" onclick="setBand('sel')"
+          title="선택과목은 학교마다 학년 편성이 달라 교육과정 문서에 고2·고3 구분이 없습니다">고2~3</button>
+        <span class="trkGroup" id="trkGroup" hidden>
+          <button class="yrBtn trkBtn" data-t="일반선택" onclick="setTrack('일반선택')">일반</button>
+          <button class="yrBtn trkBtn" data-t="진로선택" onclick="setTrack('진로선택')">진로</button>
+          <button class="yrBtn trkBtn" data-t="융합선택" onclick="setTrack('융합선택')">융합</button>
+        </span>
+      </div>
+      <!-- 휴대폰: 같은 선택을 상자 두 개로. 칩 줄은 화면 밖으로 밀려 학년이 안 보이기 때문이다. -->
+      <label class="fsel"><span>영역</span><select id="selArea" onchange="pickArea(this.value)"></select></label>
+      <label class="fsel"><span>학년</span><select id="selGrade" onchange="pickGrade(this.value)">
+        <option value="">전체</option>
+        <option value="b:e34">초등 3~4학년</option>
+        <option value="b:e56">초등 5~6학년</option>
+        <option value="b:m13">중학교 전체</option>
+        <option value="y:중1">중1</option>
+        <option value="y:중2">중2</option>
+        <option value="y:중3">중3</option>
+        <option value="b:h">고1 통합과학</option>
+        <option value="b:sel">고2~3 선택과목 전체</option>
+        <option value="t:일반선택">고2~3 일반선택</option>
+        <option value="t:진로선택">고2~3 진로선택</option>
+        <option value="t:융합선택">고2~3 융합선택</option>
+      </select></label>
+      <span class="fsp"></span>
+      <button class="fbtn" id="denseBtn" onclick="toggleDense()" title="단원 사이 간격을 줄여 한 화면에 더 많이 봅니다">⇕ 촘촘히</button>
+    </div>
     <div id="mapWrap"><div id="mapInner">
       <svg id="wires"></svg>
       <div id="mapGrid"></div>
@@ -1273,8 +1340,6 @@ footer#app-credit{flex:none}
 </div>
 
 <div id="toast"></div>
-
-<footer id="app-credit" style="width:100%;box-sizing:border-box;margin:0;padding:10px 12px;text-align:center;font-size:12.5px;line-height:1.6;color:#8a8f98;font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;border-top:1px solid rgba(128,128,128,.25);background:#fff;">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-07-22</span></footer>
 
 <script>
 const DATA = __CURRICULUM_DATA__;
@@ -1559,21 +1624,17 @@ async function fetchVisits(bump){
 
 function fmt(n){ return (n||0).toLocaleString('ko-KR'); }
 function renderVisits(){
+  // 방문자 수는 첫 화면의 통계 줄(#visitHub)에만 보인다
   const v = visitData;
-  const head = document.getElementById('visitBadge');
-  const hub  = document.getElementById('visitHub');
-  if(!v){
-    if(head) head.hidden = true;
-    if(hub) hub.hidden = true;
-    return;
-  }
+  const hub = document.getElementById('visitHub');
+  if(!hub) return;
+  if(!v){ hub.hidden = true; return; }
   // 애널리틱스 배지 스타일: [VISIT] TOTAL 5,340 · TODAY 12
-  const body = `<span class="lbl">VISIT</span>`
+  hub.hidden = false;
+  hub.innerHTML = `<span class="lbl">VISIT</span>`
     + `<span class="cell"><span class="k">TOTAL</span><span class="v">${fmt(v.total)}</span></span>`
     + `<span class="cell"><span class="k">TODAY</span><span class="v">${fmt(v.today)}</span></span>`;
-  const title = `TOTAL ${fmt(v.total)} · TODAY ${fmt(v.today)}`;
-  if(head){ head.hidden = false; head.innerHTML = body; head.title = title; }
-  if(hub){  hub.hidden  = false; hub.innerHTML  = body; hub.title  = title; }
+  hub.title = `TOTAL ${fmt(v.total)} · TODAY ${fmt(v.today)}`;
 }
 
 async function initVisits(){
@@ -1804,14 +1865,31 @@ function buildMap(){
   }
   g.innerHTML = H.join('');
   g.querySelectorAll('.st').forEach(b=>b.addEventListener('click',()=>select(b.dataset.id)));
-  document.getElementById('clearBtn').hidden = !(fArea || fCol || fYear || fTrack);
   document.querySelectorAll('#hint .yrBtn').forEach(b=>b.classList.toggle('on', b.dataset.y===fYear));
   document.querySelectorAll('#hint .bdBtn').forEach(b=>b.classList.toggle('on', b.dataset.b===fCol));
   document.querySelectorAll('#hint .trkBtn').forEach(b=>b.classList.toggle('on', b.dataset.t===fTrack));
   document.getElementById('denseBtn').classList.toggle('on', dense);
-  document.querySelectorAll('#legend button').forEach(b=>b.classList.toggle('on', b.dataset.area===fArea));
+  // 「전체」 칩은 data-area 가 비어 있다 — 영역을 고르지 않았을 때 켜진다
+  document.querySelectorAll('#legend button').forEach(b=>b.classList.toggle('on', (b.dataset.area || null)===fArea));
+  // 일반·진로·융합은 고2~3 열을 볼 때만 뜻이 있으므로 그때만 보인다
+  document.getElementById('trkGroup').hidden = fCol !== 'sel';
+  document.getElementById('gradeAll').classList.toggle('on', !(fCol || fYear || fTrack));
+  // 휴대폰용 선택 상자도 같은 상태를 보여 준다
+  document.getElementById('selArea').value = fArea || '';
+  document.getElementById('selGrade').value = fTrack ? 't:' + fTrack : fYear ? 'y:' + fYear : fCol ? 'b:' + fCol : '';
 }
 function setArea(id){ fArea = (fArea === id ? null : id); LS.set('fArea', fArea); refresh(); }
+// 선택 상자·「전체」 칩에서 고른 값을 그대로 넣는다 (칩처럼 껐다 켜지 않는다)
+function pickArea(v){ fArea = v || null; LS.set('fArea', fArea); refresh(); }
+// 값: '' 전체 | 'b:열' | 'y:중학교 학년' | 't:고교 갈래'
+function pickGrade(v){
+  fCol = fYear = fTrack = null;
+  const i = v.indexOf(':'), k = v.slice(0, i), x = v.slice(i + 1);
+  if(k === 'b') fCol = x;
+  else if(k === 'y'){ fYear = x; fCol = 'm13'; }
+  else if(k === 't'){ fTrack = x; fCol = 'sel'; }
+  LS.set('fCol', fCol); LS.set('fYear', fYear); LS.set('fTrack', fTrack); refresh();
+}
 function setCol(id){ fCol = (fCol === id ? null : id); LS.set('fCol', fCol); refresh(); }
 function clearFilters(){ fArea = fCol = fYear = fTrack = null;
   LS.set('fArea',null); LS.set('fCol',null); LS.set('fYear',null); LS.set('fTrack',null); refresh(); }
@@ -3058,36 +3136,6 @@ function fcard(id, cls){
   const t = byId[id];
   return `<button class="fcard ${cls}" onclick="select('${id}')"><small>${gLabel(t)}</small>${esc(t.title)}</button>`;
 }
-function renderWelcome(){
-  const nStd = DATA.units.reduce((s,u)=>s+u.standards.length,0);
-  const nQ = Object.values(ITEMS).reduce((s,it)=>s+(it.diag?it.diag.items.length:0)+(it.form?it.form.items.length:0),0);
-  document.getElementById('hint').innerHTML =
-    `<span><b>단원을 클릭</b>하면 그 단원만 남고 계보·브리핑이 열립니다</span>
-     <span class="sep">|</span>
-     <span>담당 학년
-       <button class="yrBtn" data-y="중1" onclick="setYear('중1')">중1</button>
-       <button class="yrBtn" data-y="중2" onclick="setYear('중2')">중2</button>
-       <button class="yrBtn" data-y="중3" onclick="setYear('중3')">중3</button>
-       <button class="yrBtn bdBtn" data-b="h" onclick="setBand('h')" title="통합과학1·2">고1</button>
-       <button class="yrBtn bdBtn" data-b="sel" onclick="setBand('sel')"
-         title="선택과목은 학교마다 학년 편성이 달라 교육과정 문서에 고2·고3 구분이 없습니다">고2~3</button>
-     </span>
-     <span class="sep">|</span>
-     <span>고교 갈래
-       <button class="yrBtn trkBtn" data-t="일반선택" onclick="setTrack('일반선택')">일반</button>
-       <button class="yrBtn trkBtn" data-t="진로선택" onclick="setTrack('진로선택')">진로</button>
-       <button class="yrBtn trkBtn" data-t="융합선택" onclick="setTrack('융합선택')">융합</button>
-     </span>
-     <span class="sep">|</span>
-     <span><b>영역 이름</b>을 누르면 그 영역만 보입니다</span>
-     <div class="stats" style="margin-left:auto">
-       <div><b>${DATA.units.length}</b> 단원</div>
-       <div><b>${nStd}</b> 성취기준</div>
-       <div><b>${nQ}</b> 예시문항</div>
-       <div><b>${miscList().length}</b> 오개념</div>
-     </div>`;
-}
-
 /* ---------- AI 프롬프트 ---------- */
 function stdLines(u){ return u.standards.map(s=>`- [${s.code}] ${s.text}`).join('\n'); }
 function buildPrompt(kind){
@@ -3181,8 +3229,10 @@ document.addEventListener('keydown', e=>{
 
 /* ---------- 범례(= 영역 필터) & 초기화 ---------- */
 document.getElementById('legend').innerHTML =
-  AREAS.map(a=>`<button data-area="${a.id}" style="--c:${a.color}" onclick="setArea('${a.id}')" title="이 영역만 보기"><i style="background:${a.color}"></i>${a.name}</button>`).join('') +
-  `<button data-area="integrated" style="--c:var(--integrated)" onclick="clearFilters()" title="필터 해제"><i style="background:var(--integrated)"></i>전체</button>`;
+  `<button data-area="" style="--c:var(--integrated)" onclick="pickArea('')" title="모든 영역 보기">전체</button>` +
+  AREAS.map(a=>`<button data-area="${a.id}" style="--c:${a.color}" onclick="setArea('${a.id}')" title="이 영역만 보기"><i style="background:${a.color}"></i>${a.name}</button>`).join('');
+document.getElementById('selArea').innerHTML =
+  `<option value="">전체</option>` + AREAS.map(a=>`<option value="${a.id}">${a.name}</option>`).join('');
 
 // 링크 공유: #u=단원id
 function applyHash(){
@@ -3197,7 +3247,6 @@ function applyHash(){
 window.addEventListener('popstate', ()=>{ routing = true; applyHash(); routing = false; });
 
 buildMap();
-renderWelcome();
 applyHash();   // 해시가 없으면 허브로 진입
 window.addEventListener('resize', ()=>requestAnimationFrame(drawWires));
 </script>

@@ -527,6 +527,10 @@ else:
 
 tpl = open(os.path.join(HERE, 'app_template.html'), encoding='utf-8').read()
 assert '__CURRICULUM_DATA__' in tpl, '플레이스홀더 없음'
+# 첫 화면 아래 「최종 업데이트」 날짜는 빌드한 날로 채운다 (손으로 고치다 낡는 일을 막는다)
+import datetime
+assert '__BUILD_DATE__' in tpl, '날짜 플레이스홀더 없음'
+tpl = tpl.replace('__BUILD_DATE__', datetime.date.today().isoformat())
 payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<' + chr(92) + '/')
 
 # ---------- 화면에 두부(□)로 나오는 문자 정리 ----------
