@@ -1,0 +1,619 @@
+{
+ "과학": {
+  "설계의 개요": {
+   "chars": 1940,
+   "blocks": 1,
+   "paras": 7
+  },
+  "성격": {
+   "chars": 970,
+   "blocks": 1,
+   "paras": 4
+  },
+  "목표": {
+   "chars": 394,
+   "blocks": 1,
+   "paras": 6
+  },
+  "내용 체계": {
+   "chars": 9700,
+   "blocks": 1,
+   "tables": 5
+  },
+  "성취기준": {
+   "chars": 44782,
+   "blocks": 1,
+   "codes": 189,
+   "areas": 55,
+   "tamguBlocks": 55
+  },
+  "교수·학습": {
+   "chars": 3223,
+   "blocks": 1,
+   "subs": 2,
+   "items": 12
+  },
+  "평가": {
+   "chars": 1624,
+   "blocks": 1,
+   "subs": 2,
+   "items": 8
+  }
+ },
+ "통합과학1, 통합과학2": {
+  "성격": {
+   "chars": 1178,
+   "blocks": 1,
+   "paras": 4
+  },
+  "목표": {
+   "chars": 397,
+   "blocks": 1,
+   "paras": 6
+  },
+  "내용 체계": {
+   "chars": 2791,
+   "blocks": 2,
+   "tables": 2
+  },
+  "성취기준": {
+   "chars": 9350,
+   "blocks": 2,
+   "codes": 31,
+   "areas": 6,
+   "tamguBlocks": 6
+  },
+  "교수·학습": {
+   "chars": 3590,
+   "blocks": 1,
+   "subs": 2,
+   "items": 13
+  },
+  "평가": {
+   "chars": 2028,
+   "blocks": 1,
+   "subs": 2,
+   "items": 9
+  }
+ },
+ "물리학": {
+  "성격": {
+   "chars": 1181,
+   "blocks": 1,
+   "paras": 5
+  },
+  "목표": {
+   "chars": 493,
+   "blocks": 1,
+   "paras": 6
+  },
+  "내용 체계": {
+   "chars": 1246,
+   "blocks": 1,
+   "tables": 1
+  },
+  "성취기준": {
+   "chars": 3837,
+   "blocks": 1,
+   "codes": 18,
+   "areas": 3,
+   "tamguBlocks": 3
+  },
+  "교수·학습": {
+   "chars": 3677,
+   "blocks": 1,
+   "subs": 2,
+   "items": 13
+  },
+  "평가": {
+   "chars": 1880,
+   "blocks": 1,
+   "subs": 2,
+   "items": 9
+  }
+ },
+ "화학": {
+  "성격": {
+   "chars": 1165,
+   "blocks": 1,
+   "paras": 4
+  },
+  "목표": {
+   "chars": 425,
+   "blocks": 1,
+   "paras": 6
+  },
+  "내용 체계": {
+   "chars": 1132,
+   "blocks": 1,
+   "tables": 1
+  },
+  "성취기준": {
+   "chars": 3207,
+   "blocks": 1,
+   "codes": 15,
+   "areas": 4,
+   "tamguBlocks": 4
+  },
+  "교수·학습": {
+   "chars": 3372,
+   "blocks": 1,
+   "subs": 2,
+   "items": 13
+  },
+  "평가": {
+   "chars": 1851,
+   "blocks": 1,
+   "subs": 2,
+   "items": 9
+  }
+ },
+ "생명과학": {
+  "성격": {
+   "chars": 832,
+   "blocks": 1,
+   "paras": 4
+  },
+  "목표": {
+   "chars": 467,
+   "blocks": 1,
+   "paras": 6
+  },
+  "내용 체계": {
+   "chars": 1330,
+   "blocks": 1,
+   "tables": 1
+  },
+  "성취기준": {
+   "chars": 3869,
+   "blocks": 1,
+   "codes": 19,
+   "areas": 3,
+   "tamguBlocks": 3
+  },
+  "교수·학습": {
+   "chars": 3509,
+   "blocks": 1,
+   "subs": 2,
+   "items": 13
+  },
+  "평가": {
+   "chars": 1893,
+   "blocks": 1,
+   "subs": 2,
+   "items": 9
+  }
+ },
+ "지구과학": {
+  "성격": {
+   "chars": 1136,
+   "blocks": 1,
+   "paras": 5
+  },
+  "목표": {
+   "chars": 455,
+   "blocks": 1,
+   "paras": 6
+  },
+  "내용 체계": {
+   "chars": 1474,
+   "blocks": 1,
+   "tables": 1
+  },
+  "성취기준": {
+   "chars": 4947,
+   "blocks": 1,
+   "codes": 16,
+   "areas": 3,
+   "tamguBlocks": 3
+  },
+  "교수·학습": {
+   "chars": 3487,
+   "blocks": 1,
+   "subs": 2,
+   "items": 13
+  },
+  "평가": {
+   "chars": 1922,
+   "blocks": 1,
+   "subs": 2,
+   "items": 9
+  }
+ },
+ "역학과 에너지": {
+  "성격": {
+   "chars": 1063,
+   "blocks": 1,
+   "paras": 4
+  },
+  "목표": {
+   "chars": 456,
+   "blocks": 1,
+   "paras": 6
+  },
+  "내용 체계": {
+   "chars": 1277,
+   "blocks": 1,
+   "tables": 1
+  },
+  "성취기준": {
+   "chars": 3676,
+   "blocks": 1,
+   "codes": 16,
+   "areas": 3,
+   "tamguBlocks": 3
+  },
+  "교수·학습": {
+   "chars": 3726,
+   "blocks": 1,
+   "subs": 2,
+   "items": 13
+  },
+  "평가": {
+   "chars": 1932,
+   "blocks": 1,
+   "subs": 2,
+   "items": 9
+  }
+ },
+ "전자기와 양자": {
+  "성격": {
+   "chars": 1277,
+   "blocks": 1,
+   "paras": 4
+  },
+  "목표": {
+   "chars": 458,
+   "blocks": 1,
+   "paras": 6
+  },
+  "내용 체계": {
+   "chars": 1235,
+   "blocks": 1,
+   "tables": 1
+  },
+  "성취기준": {
+   "chars": 3150,
+   "blocks": 1,
+   "codes": 17,
+   "areas": 3,
+   "tamguBlocks": 3
+  },
+  "교수·학습": {
+   "chars": 3728,
+   "blocks": 1,
+   "subs": 2,
+   "items": 13
+  },
+  "평가": {
+   "chars": 1932,
+   "blocks": 1,
+   "subs": 2,
+   "items": 9
+  }
+ },
+ "물질과 에너지": {
+  "성격": {
+   "chars": 1175,
+   "blocks": 1,
+   "paras": 4
+  },
+  "목표": {
+   "chars": 463,
+   "blocks": 1,
+   "paras": 6
+  },
+  "내용 체계": {
+   "chars": 1265,
+   "blocks": 1,
+   "tables": 1
+  },
+  "성취기준": {
+   "chars": 3269,
+   "blocks": 1,
+   "codes": 14,
+   "areas": 4,
+   "tamguBlocks": 4
+  },
+  "교수·학습": {
+   "chars": 3434,
+   "blocks": 1,
+   "subs": 2,
+   "items": 13
+  },
+  "평가": {
+   "chars": 1908,
+   "blocks": 1,
+   "subs": 2,
+   "items": 9
+  }
+ },
+ "화학 반응의 세계": {
+  "성격": {
+   "chars": 938,
+   "blocks": 1,
+   "paras": 4
+  },
+  "목표": {
+   "chars": 485,
+   "blocks": 1,
+   "paras": 6
+  },
+  "내용 체계": {
+   "chars": 1124,
+   "blocks": 1,
+   "tables": 1
+  },
+  "성취기준": {
+   "chars": 2927,
+   "blocks": 1,
+   "codes": 14,
+   "areas": 3,
+   "tamguBlocks": 3
+  },
+  "교수·학습": {
+   "chars": 3447,
+   "blocks": 1,
+   "subs": 2,
+   "items": 13
+  },
+  "평가": {
+   "chars": 1921,
+   "blocks": 1,
+   "subs": 2,
+   "items": 9
+  }
+ },
+ "세포와 물질대사": {
+  "성격": {
+   "chars": 865,
+   "blocks": 1,
+   "paras": 4
+  },
+  "목표": {
+   "chars": 473,
+   "blocks": 1,
+   "paras": 6
+  },
+  "내용 체계": {
+   "chars": 1083,
+   "blocks": 1,
+   "tables": 1
+  },
+  "성취기준": {
+   "chars": 3333,
+   "blocks": 1,
+   "codes": 18,
+   "areas": 3,
+   "tamguBlocks": 3
+  },
+  "교수·학습": {
+   "chars": 3559,
+   "blocks": 1,
+   "subs": 2,
+   "items": 13
+  },
+  "평가": {
+   "chars": 1945,
+   "blocks": 1,
+   "subs": 2,
+   "items": 9
+  }
+ },
+ "생물의 유전": {
+  "성격": {
+   "chars": 828,
+   "blocks": 1,
+   "paras": 4
+  },
+  "목표": {
+   "chars": 460,
+   "blocks": 1,
+   "paras": 6
+  },
+  "내용 체계": {
+   "chars": 1216,
+   "blocks": 1,
+   "tables": 1
+  },
+  "성취기준": {
+   "chars": 2911,
+   "blocks": 1,
+   "codes": 17,
+   "areas": 3,
+   "tamguBlocks": 3
+  },
+  "교수·학습": {
+   "chars": 3535,
+   "blocks": 1,
+   "subs": 2,
+   "items": 13
+  },
+  "평가": {
+   "chars": 1919,
+   "blocks": 1,
+   "subs": 2,
+   "items": 9
+  }
+ },
+ "지구시스템과학": {
+  "성격": {
+   "chars": 1033,
+   "blocks": 1,
+   "paras": 5
+  },
+  "목표": {
+   "chars": 454,
+   "blocks": 1,
+   "paras": 6
+  },
+  "내용 체계": {
+   "chars": 1375,
+   "blocks": 1,
+   "tables": 1
+  },
+  "성취기준": {
+   "chars": 3905,
+   "blocks": 1,
+   "codes": 15,
+   "areas": 3,
+   "tamguBlocks": 3
+  },
+  "교수·학습": {
+   "chars": 3517,
+   "blocks": 1,
+   "subs": 2,
+   "items": 13
+  },
+  "평가": {
+   "chars": 1935,
+   "blocks": 1,
+   "subs": 2,
+   "items": 9
+  }
+ },
+ "행성우주과학": {
+  "성격": {
+   "chars": 1104,
+   "blocks": 1,
+   "paras": 5
+  },
+  "목표": {
+   "chars": 484,
+   "blocks": 1,
+   "paras": 6
+  },
+  "내용 체계": {
+   "chars": 1225,
+   "blocks": 1,
+   "tables": 1
+  },
+  "성취기준": {
+   "chars": 4361,
+   "blocks": 1,
+   "codes": 15,
+   "areas": 3,
+   "tamguBlocks": 3
+  },
+  "교수·학습": {
+   "chars": 3501,
+   "blocks": 1,
+   "subs": 2,
+   "items": 13
+  },
+  "평가": {
+   "chars": 1896,
+   "blocks": 1,
+   "subs": 2,
+   "items": 9
+  }
+ },
+ "과학의 역사와 문화": {
+  "성격": {
+   "chars": 1282,
+   "blocks": 1,
+   "paras": 4
+  },
+  "목표": {
+   "chars": 476,
+   "blocks": 1,
+   "paras": 6
+  },
+  "내용 체계": {
+   "chars": 1319,
+   "blocks": 1,
+   "tables": 1
+  },
+  "성취기준": {
+   "chars": 2966,
+   "blocks": 1,
+   "codes": 17,
+   "areas": 3,
+   "tamguBlocks": 3
+  },
+  "교수·학습": {
+   "chars": 3121,
+   "blocks": 1,
+   "subs": 2,
+   "items": 12
+  },
+  "평가": {
+   "chars": 1975,
+   "blocks": 1,
+   "subs": 2,
+   "items": 9
+  }
+ },
+ "기후변화와 환경생태": {
+  "성격": {
+   "chars": 1036,
+   "blocks": 1,
+   "paras": 4
+  },
+  "목표": {
+   "chars": 487,
+   "blocks": 1,
+   "paras": 6
+  },
+  "내용 체계": {
+   "chars": 1265,
+   "blocks": 1,
+   "tables": 1
+  },
+  "성취기준": {
+   "chars": 2033,
+   "blocks": 1,
+   "codes": 15,
+   "areas": 3,
+   "tamguBlocks": 3
+  },
+  "교수·학습": {
+   "chars": 3126,
+   "blocks": 1,
+   "subs": 2,
+   "items": 12
+  },
+  "평가": {
+   "chars": 1975,
+   "blocks": 1,
+   "subs": 2,
+   "items": 9
+  }
+ },
+ "융합과학 탐구": {
+  "성격": {
+   "chars": 1117,
+   "blocks": 1,
+   "paras": 4
+  },
+  "목표": {
+   "chars": 413,
+   "blocks": 1,
+   "paras": 6
+  },
+  "내용 체계": {
+   "chars": 1271,
+   "blocks": 1,
+   "tables": 1
+  },
+  "성취기준": {
+   "chars": 2642,
+   "blocks": 1,
+   "codes": 15,
+   "areas": 3,
+   "tamguBlocks": 3
+  },
+  "교수·학습": {
+   "chars": 3413,
+   "blocks": 1,
+   "subs": 2,
+   "items": 13
+  },
+  "평가": {
+   "chars": 1916,
+   "blocks": 1,
+   "subs": 2,
+   "items": 9
+  }
+ }
+}

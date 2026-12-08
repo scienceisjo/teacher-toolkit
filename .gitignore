@@ -1,2 +1,4 @@
 node_modules/
 .DS_Store
+__pycache__/
+science-curriculum-map/_src/link_missing.json
