@@ -1,7 +1,7 @@
 // 평가 지침: 붙은 글이 문서 원문 그대로인지 + 과목 매핑 + 화면 노출
 const fs = require('fs');
 const { boot, reporter } = require('./harness');
-const { B, els } = boot('DATA,byId,EVAL,briefSimple,AREA_BY,copyEval');
+const { B, els } = boot('DATA,byId,EVAL,unitHtml,AREA_BY,copyEval');
 const { ok, done } = reporter();
 const U = B.DATA.units, EV = B.EVAL;
 
@@ -70,7 +70,7 @@ ok(hw && hw.key.process.list.length === 3, `그 문장은 원문대로 3갈래�
 // 7) 화면
 let card = 0, chip = 0, full = 0, typo = 0;
 for (const u of U) {
-  const h = B.briefSimple(u, B.AREA_BY[u.area]);
+  const h = B.unitHtml(u, B.AREA_BY[u.area]);
   if (/이 과목의 평가 지침/.test(h)) card++;
   if (/class="evChips/.test(h)) chip++;
   if (/전문 보기/.test(h)) full++;

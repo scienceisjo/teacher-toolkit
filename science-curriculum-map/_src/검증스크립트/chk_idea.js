@@ -1,7 +1,7 @@
 // 내용 체계: 붙은 문장이 전부 문서 원문 그대로인지 + 연결 범위 + 화면 노출
 const fs = require('fs');
 const { boot, reporter } = require('./harness');
-const { B, els } = boot('DATA,byId,CS,csOf,ideaOf,strandOf,sharedIdea,briefSimple,AREA_BY,select,showEdge,renderLineage,get EDGES(){return EDGES}');
+const { B, els } = boot('DATA,byId,CS,csOf,ideaOf,strandOf,sharedIdea,unitHtml,AREA_BY,select,showEdge,renderLineage,get EDGES(){return EDGES}');
 const { ok, done } = reporter();
 const U = B.DATA.units, CS = B.CS;
 
@@ -75,7 +75,7 @@ ok(leak === 0, `본문에 새어든 내용 체계 표 ${leak}건 (수정 전 1�
 // 7) 화면 노출
 let card = 0, spiral = 0, hsItems = 0;
 for (const u of U) {
-  const h = B.briefSimple(u, B.AREA_BY[u.area]);
+  const h = B.unitHtml(u, B.AREA_BY[u.area]);
   if (/이 단원이 향하는 핵심 아이디어/.test(h)) card++;
   if (/문서가 그린 나선/.test(h)) spiral++;
   if (/이 단원의 내용 요소/.test(h)) hsItems++;
@@ -86,7 +86,7 @@ ok(hsItems === hsN, `고교 내용 요소 카드 ${hsItems}/${hsN}`);
 
 // 8) 나선 카드에 지금 학년군이 표시되는가
 const s1 = com.find(u => u.strand != null);
-const h1 = B.briefSimple(s1, B.AREA_BY[s1.area]);
+const h1 = B.unitHtml(s1, B.AREA_BY[s1.area]);
 ok(/class="spRow on"/.test(h1), '나선에서 현재 학년군이 강조됨');
 ok(h1.includes(B.CS[s1.csKey].strands[s1.strand].cols[s1.csCol][0]), '현재 학년군 내용 요소가 실제로 들어감');
 

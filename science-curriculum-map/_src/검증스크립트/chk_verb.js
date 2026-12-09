@@ -1,6 +1,6 @@
 // 도착점(서술어): 원문에서 잘라 온 것이 맞는지 + 묶음 타당성 + 화면 노출
 const { boot, reporter } = require('./harness');
-const { B } = boot('DATA,byId,VG,VG_ORDER,unitVerbs,hasVerb,briefSimple,AREA_BY,renderPanel,pill,setYear,setBand,setTrack,clearFilters,unitsOf,subjectsOf,buildMap');
+const { B } = boot('DATA,byId,VG,VG_ORDER,unitVerbs,hasVerb,unitHtml,AREA_BY,renderPanel,pill,setYear,setBand,setTrack,clearFilters,unitsOf,subjectsOf,buildMap');
 const { ok, done } = reporter();
 const U = B.DATA.units, VG = B.VG;
 
@@ -49,10 +49,10 @@ ok(q === 0, `속성을 깨뜨릴 큰따옴표 ${q}건`);
 const icons = new Set(Object.values(VG).map(g => g.icon));
 ok(icons.size === Object.keys(VG).length, `중복 아이콘 ${Object.keys(VG).length - icons.size}건`);
 
-// 6) 화면 — 간단히 모드 도착점 카드
+// 6) 화면 — 도착점 카드 (평가와 문항 탭)
 let card = 0, chips = 0;
 for (const u of U) {
-  const h = B.briefSimple(u, B.AREA_BY[u.area]);
+  const h = B.unitHtml(u, B.AREA_BY[u.area]);
   if (/이 단원의 도착점/.test(h)) card++;
   if (/class="vbWho"/.test(h)) chips++;
 }
@@ -60,7 +60,7 @@ ok(card === U.length, `도착점 카드 노출 ${card}/${U.length}단원`);
 ok(chips === U.length, `성취기준별 서술어 칩 노출 ${chips}/${U.length}단원`);
 
 // 7) 화면 — 확인 장면 문구가 카드에 실려 나오는가
-const h1 = B.briefSimple(U[0], B.AREA_BY[U[0].area]);
+const h1 = B.unitHtml(U[0], B.AREA_BY[U[0].area]);
 const g1 = B.unitVerbs(U[0])[0].g;
 ok(h1.includes(VG[g1].one), '확인 장면 한 줄이 카드에 들어감');
 ok(h1.includes(VG[g1].det), '확인 장면 설명이 카드에 들어감');

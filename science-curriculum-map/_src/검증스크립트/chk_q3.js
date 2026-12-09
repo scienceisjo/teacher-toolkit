@@ -20,16 +20,21 @@ ok(/얘들이 어디까지 배우고 왔지/.test(hub)&&/나중에 뭐랑 이어
 ok((hub.match(/class="q3i"/g)||[]).length===3,'질문 카드 3장');
 
 // 수업 전 확인: 거짓 첫 줄 사라졌는가
-let lie=0, withFrom=0, noLimit=0, labeled=0;
+let lie=0, withFrom=0, noLimit=0, labeled=0, introBad=0, broken=0;
 for(const u of B.DATA.units){
   const c=B.preCheck(u), first=c.match(/<li>(.*?)<\/li>/)[1];
   const it=B.ITEMS[u.id];
-  if(!u.prev.length && it&&it.diag&&it.diag.from){ withFrom++; if(/처음 배우는 단원/.test(first)) lie++; }
+  const from=it&&it.diag&&it.diag.from, intro=from&&/^첫 도입/.test(from);   // 「첫 도입 단원 …」은 근거 단원이 아니라 안내문
+  if(!u.prev.length && from && !intro){ withFrom++; if(/처음 배우는 단원/.test(first)) lie++; }
+  if(!u.prev.length && intro && !/처음 배우는 단원/.test(first)) introBad++;
+  if(/&lt;|진단합니다을/.test(c)) broken++;
   if(!/여기까지만/.test(c)) noLimit++;
   if(u.prev.length){ const li=B.linkInfo(u.id,u.prev[0]); if(li&&li.label&&first.includes(li.label)) labeled++; }
 }
 ok(lie===0,`거짓 "처음 배우는 단원" 표기 0건 (선수 미표기인데 근거 단원 있는 곳 ${withFrom}개)`);
 ok(noLimit===0,`"여기까지만" 줄이 빠지는 단원 ${noLimit}개 (수정 전 47개)`);
+ok(introBad===0,`첫 도입 단원인데 첫 줄이 다르게 나오는 단원 ${introBad}개 (수정 전 20개)`);
+ok(broken===0,`수업 전 확인에 태그가 글자로 찍히거나 문장이 깨진 단원 ${broken}개 (수정 전 20개)`);
 ok(labeled>=70,`선수 줄에 "무엇이 넘어오는지" 라벨 표기 ${labeled}단원`);
 
 // 복구된 연계

@@ -324,7 +324,7 @@ body.railHid #railOpen{display:flex}
 #cmap .elabel[data-e]{cursor:pointer}          /* 라벨도 그 선의 클릭 대상 */
 #cmap .edge.hl{stroke-width:4.5}
 /* 고정 헤더에 섹션 제목이 가리지 않게 */
-#brief section[id^="sec-"]{scroll-margin-top:var(--stick,132px)}
+#brief section[id^="sec-"]{scroll-margin-top:var(--stick,100px)}
 #edgePop{
   position:absolute; z-index:20; width:250px; max-width:96%; background:#fff;
   border:1.5px solid var(--k,#adb5bd); border-radius:12px; padding:11px 13px;
@@ -457,22 +457,29 @@ body.railHid #railOpen{display:flex}
 .lnNone{font-size:11.5px; color:var(--sub); background:var(--bg); border-radius:9px; padding:8px 10px; margin-bottom:7px}
 /* 브리핑 본문 */
 #briefWrap{flex:1; overflow-y:auto; padding:0 0 50px}
-#brief{max-width:1060px; margin:0 auto; padding:0 26px}
-@keyframes brIn{ from{ opacity:0; transform:translateY(14px) } to{ opacity:1; transform:none } }
-.brAnim{animation:brIn .42s cubic-bezier(.22,1,.36,1) backwards}
-.bGrid{display:grid; grid-template-columns:repeat(auto-fit, minmax(310px,1fr)); gap:14px; margin-bottom:14px}
+#brief{--bp:26px; max-width:1060px; margin:0 auto; padding:0 var(--bp)}
+/* 탭 본문: 구역 카드가 세로로 쌓이고, 짧은 카드 둘은 한 줄에 나란히 (좁으면 한 줄에 하나) */
+.uPane{display:grid; gap:14px; margin-bottom:14px;
+  grid-template-columns:repeat(auto-fit, minmax(min(100%, max(310px, calc(50% - 7px))), 1fr))}
+.uPane[hidden]{display:none}
+@keyframes paneIn{ from{ opacity:0; transform:translateY(6px) } to{ opacity:1; transform:none } }
+.uPane{animation:paneIn .2s ease-out}
+.uSec{grid-column:1/-1; min-width:0; display:flex; flex-direction:column}
+.uSec.half{grid-column:auto}
+.uSec>div{flex:1; margin-bottom:0}
 .bCard{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 19px}
-.bCard.full{grid-column:1/-1}
-.bCard>h4{
+.bCard>h3{
   font-size:13px; margin-bottom:10px; display:flex; align-items:center; gap:6px; color:#343a40;
 }
-.bCard>h4 .cnt{font-weight:400; color:var(--sub); font-size:11.5px}
+.bCard>h3 .cnt, .scHead h3 .cnt{font-weight:400; color:var(--sub); font-size:11.5px}
+.bCard>h3.sub{margin-top:16px}
+.scHead h3{font-size:13px; display:flex; align-items:center; gap:6px; color:#343a40}
 /* 수업 전 확인 */
 .preCard{
   background:#fff; border:2px solid #212529; border-radius:16px; padding:18px 22px; margin-bottom:14px;
 }
-.preCard h4{font-size:14.5px; margin-bottom:12px; display:flex; align-items:baseline; gap:9px; flex-wrap:wrap}
-.preCard h4 span{font-size:11.5px; font-weight:400; color:var(--sub)}
+.preCard h3{font-size:14.5px; margin-bottom:12px; display:flex; align-items:baseline; gap:9px; flex-wrap:wrap}
+.preCard h3 span{font-size:11.5px; font-weight:400; color:var(--sub)}
 .preCard ol{margin:0; padding:0; counter-reset:pc; list-style:none}
 .preCard li{
   counter-increment:pc; position:relative; padding-left:30px; margin-bottom:10px;
@@ -492,7 +499,7 @@ body.railHid #railOpen{display:flex}
   border:1.5px solid color-mix(in srgb, var(--ac) 26%, #fff); border-radius:16px;
   padding:18px 22px; margin-bottom:14px;
 }
-.bigIdea h4{font-size:12px; color:var(--ac); font-weight:800; margin-bottom:7px; letter-spacing:.02em}
+.bigIdea h3{font-size:12px; color:var(--ac); font-weight:800; margin-bottom:7px; letter-spacing:.02em}
 .bigIdea p{font-size:15px; line-height:1.75; color:#212529}
 .bigList{margin:0; padding:0; list-style:none}
 .bigList li{
@@ -701,6 +708,7 @@ body.railHid #railOpen{display:flex}
   flex:1; padding:7px 4px; border:1.5px solid var(--line); background:#fff; border-radius:9px;
   font-family:inherit; font-size:14px; font-weight:800; color:#868e96; cursor:pointer; transition:all .12s;
 }
+.lvtab small{display:block; font-size:10px; font-weight:600; line-height:1.1}
 .lvtab:hover{border-color:#adb5bd}
 .lvtab.on{color:#fff; border-color:transparent}
 .lvtab.on[data-lv="A"]{background:#c92a2a}
@@ -753,41 +761,53 @@ body.railHid #railOpen{display:flex}
 /* ---------- 상세 패널 ---------- */
 #brief .empty{color:var(--sub); font-size:14px; line-height:1.8; padding-top:30px; text-align:center}
 #brief .empty .big{font-size:40px; margin-bottom:10px}
-/* 고정 헤더 */
-.pTop{
-  position:sticky; top:0; z-index:6; background:#fff; margin:-20px -22px 12px; padding:14px 22px 10px;
-  border-bottom:1px solid var(--line);
+/* 단원 제목: 스크롤하면 위로 넘어간다 */
+.pTop{margin:0 calc(-1 * var(--bp)); padding:16px var(--bp) 6px; background:#fff}
+.pTopRow{display:flex; align-items:flex-start; gap:10px; margin-bottom:6px}
+.pTop .chips{display:flex; gap:6px; flex-wrap:wrap; flex:1; min-width:0}
+.pActs{display:flex; gap:6px; flex:none}
+.pActs .hbtn{padding:5px 11px; font-size:12px; min-height:30px}
+/* 스크롤해도 남는 줄: 탭 3개와 그 탭의 구역 목차 */
+.uNav{
+  position:sticky; top:0; z-index:6; background:#fff;
+  margin:0 calc(-1 * var(--bp)) 14px; padding:0 var(--bp); border-bottom:1px solid var(--line);
 }
-.pTop .chips{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px}
-.pTop h2{font-size:20px; letter-spacing:-.5px; margin:0 0 3px}
-.modeRow{display:flex; align-items:center; gap:8px; margin-top:8px}
-.modeTog{display:flex; border:1.5px solid var(--line); border-radius:10px; overflow:hidden}
-.modeTog button{
-  padding:5px 13px; border:none; background:#fff; font-size:12.5px; font-family:inherit;
-  cursor:pointer; color:var(--sub); transition:all .12s;
+.uTabs{display:flex; gap:2px; border-bottom:1px solid var(--line)}
+.uTabs button{
+  flex:none; min-height:42px; padding:0 14px; border:none; background:none; cursor:pointer;
+  font-family:inherit; font-size:14.5px; font-weight:600; color:#495057;
+  border-bottom:3px solid transparent; margin-bottom:-1px; transition:color .12s, border-color .12s;
 }
-.modeTog button.on{background:#212529; color:#fff; font-weight:700}
-.jumps{display:flex; gap:5px; flex-wrap:wrap; margin-top:8px}
-.jumps button{
-  font-size:11.5px; padding:3px 9px; border:1px solid var(--line); background:var(--bg);
-  border-radius:12px; font-family:inherit; cursor:pointer; color:#495057;
+.uTabs button:hover{color:var(--ink)}
+.uTabs button.on{color:var(--ink); font-weight:800; border-bottom-color:var(--ac,#212529)}
+.uTabs button:focus-visible, .uToc button:focus-visible, .tabLink:focus-visible{outline:2px solid var(--blue); outline-offset:-2px}
+.uToc{display:flex; gap:6px; padding:8px 0; overflow-x:auto; scrollbar-width:none}
+.uToc::-webkit-scrollbar{display:none}
+.uToc[hidden]{display:none}
+/* 목차가 칸보다 길면 더 있는 쪽 끝을 흐리게 해서 알린다 */
+.uToc{--fl:#000; --fr:#000;
+  -webkit-mask-image:linear-gradient(to right, var(--fl), #000 40px, #000 calc(100% - 40px), var(--fr));
+  mask-image:linear-gradient(to right, var(--fl), #000 40px, #000 calc(100% - 40px), var(--fr))}
+.uToc.less{--fl:transparent}
+.uToc.more{--fr:transparent}
+.uToc button{
+  flex:none; min-height:30px; padding:3px 11px; border:1px solid var(--line); background:#fff;
+  border-radius:15px; font-family:inherit; font-size:12.5px; color:#495057; cursor:pointer; white-space:nowrap;
+  transition:background .12s, border-color .12s, color .12s;
 }
-.jumps button:hover{border-color:#868e96; background:#fff}
-/* 간단히 보기 블록 */
-.sBlk{margin-bottom:14px}
-.sBlk>h4{font-size:12.5px; color:var(--sub); margin-bottom:7px; font-weight:700; letter-spacing:-.2px}
-.sFlow{display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:12.5px}
-.sFlow .arw{color:#adb5bd; font-weight:700}
-.sChip{
-  border:1.5px solid var(--line); background:#fff; border-radius:14px; padding:5px 11px;
-  font-family:inherit; font-size:12.5px; cursor:pointer; line-height:1.3; text-align:left; color:var(--ink);
+.uToc button:hover{border-color:#868e96}
+.uToc button.on{background:#212529; border-color:#212529; color:#fff; font-weight:700}
+/* 다른 탭의 구역으로 가는 글 속 링크 */
+.tabLink{
+  border:none; background:none; padding:0; font:inherit; color:#1971c2; cursor:pointer;
+  text-decoration:underline; text-underline-offset:2px;
 }
-.sChip small{display:block; font-size:10px; color:var(--sub)}
-.sChip:hover{border-color:#868e96}
-.sChip.p{border-left:4px solid var(--amber)}
-.sChip.n{border-left:4px solid var(--blue)}
-.sChip.cur{background:var(--ac); border-color:var(--ac); color:#fff; font-weight:700; cursor:default}
-.sChip.cur small{color:rgba(255,255,255,.8)}
+/* 원문 탭의 해설·고려사항 목록 */
+.docList{margin:0 0 0 18px}
+.docList li{font-size:13.5px; line-height:1.75; margin-bottom:8px; color:#343a40}
+.docList li:last-child{margin-bottom:0}
+.docList li .code{font-weight:700; color:var(--ac,#495057)}
+.docList li.linkline{background:#fff9db; border-radius:8px; padding:6px 8px; list-style-position:inside; margin-left:-14px}
 .limitBox{
   background:#fff4e6; border:1px solid #ffd8a8; border-left:4px solid #f76707; border-radius:10px;
   padding:11px 14px; font-size:13px; line-height:1.75;
@@ -824,23 +844,10 @@ body.railHid #railOpen{display:flex}
 .mItem .mu:hover{text-decoration:underline}
 .mItem .mc{color:#868e96; font-size:11px; margin-left:4px}
 .mItem p{margin-top:4px; color:#c2255c}
-.pHead{display:flex; align-items:flex-start; gap:8px; margin-bottom:4px}
-.pHead .chips{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px}
 .chip{display:inline-block; font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:12px; color:#fff}
 .chip.gr{background:#868e96}
 #brief h2{font-size:24px; letter-spacing:-.5px; margin:2px 0 4px}
 #brief .coderange{font-size:12px; color:var(--sub); margin-bottom:14px}
-.pbtns{display:flex; gap:8px; margin:10px 0 18px}
-.pbtns button{
-  flex:1; padding:8px 10px; border:1.5px solid var(--line); background:#fff; border-radius:10px;
-  font-size:12.5px; font-family:inherit; cursor:pointer; transition:all .15s;
-}
-.pbtns button:hover{border-color:#868e96; background:var(--bg)}
-section.blk{margin-bottom:18px}
-section.blk>h3{
-  font-size:13.5px; margin-bottom:8px; display:flex; align-items:center; gap:6px; color:#343a40;
-}
-section.blk>h3::before{content:''; width:4px; height:15px; border-radius:2px; background:var(--ac,#495057)}
 .std{display:flex; gap:8px; margin-bottom:8px; font-size:13.5px; line-height:1.65}
 .std .code{
   flex:none; font-size:11px; font-weight:700; color:var(--ac,#495057);
@@ -856,22 +863,6 @@ details li .code{font-weight:700; color:var(--ac,#495057)}
 details li.linkline{background:#fff9db; border-radius:8px; padding:6px 8px; list-style-position:inside; margin-left:-14px}
 .tchips{display:flex; flex-wrap:wrap; gap:6px}
 .tchips span{font-size:12px; background:var(--bg); border:1px solid var(--line); padding:4px 10px; border-radius:14px; color:#495057}
-/* 배움의 흐름 */
-.flow{display:flex; flex-direction:column; gap:6px}
-.flow .fgroup{display:flex; flex-wrap:wrap; gap:6px}
-.fcard{
-  display:flex; flex-direction:column; border-radius:10px; padding:7px 11px; font-size:12.5px;
-  border:1.5px solid var(--line); background:#fff; cursor:pointer; font-family:inherit; text-align:left;
-  transition:all .12s; line-height:1.35;
-}
-.fcard small{font-size:10.5px; color:var(--sub)}
-.fcard:hover{transform:translateY(-1px); box-shadow:0 2px 6px rgba(0,0,0,.1)}
-.fcard.p{border-left:4px solid var(--amber)}
-.fcard.n{border-left:4px solid var(--blue)}
-.fcard.r{border-left:4px solid #adb5bd; border-style:dashed}
-.fcard.cur{background:var(--ac); color:#fff; border-color:var(--ac); cursor:default; font-weight:700}
-.fcard.cur small{color:rgba(255,255,255,.8)}
-.flow .arrow{color:var(--sub); font-size:13px; padding-left:6px}
 .fnote{font-size:11.5px; color:var(--sub); margin-top:6px}
 /* AI */
 .ai{display:flex; gap:8px}
@@ -947,8 +938,8 @@ details li.linkline{background:#fff9db; border-radius:8px; padding:6px 8px; list
   #lineage{width:auto !important; border-right:none; border-bottom:1px solid var(--line);
     padding:12px 14px 16px; overflow:visible; flex:none}
   #briefWrap{overflow:visible}
-  #brief{padding:0 14px}
-  .bGrid{grid-template-columns:1fr}
+  #brief{--bp:14px}
+  .uPane{grid-template-columns:1fr}
 }
 /* 폰: 지도는 가로 스크롤 대신 '목록 모드'를 안내 */
 @media (max-width:640px){
@@ -990,25 +981,32 @@ details li.linkline{background:#fff9db; border-radius:8px; padding:6px 8px; list
   #wires{display:none}
   #lineage{padding:10px 12px 14px}
   .preCard, .bCard, .bigIdea{padding:14px 15px}
-  .modeRow{flex-wrap:wrap}
+  .uTabs button{flex:1; min-height:44px; padding:0 6px; font-size:14px}
+  .uToc button{min-height:34px; padding:4px 12px; font-size:13px}
 }
-/* 인쇄: 단원 브리핑 1장(간단히 보기 내용만) */
+/* 인쇄: 지금 보는 탭 하나 */
 @media print{
   *{animation:none !important; transition:none !important}
   body{overflow:visible; height:auto}
-  header, #browseView, #hubView, footer, .pbtns, .ai, .ainote, #miscView, .lnBack,
-  .modeRow, .jumps, .qtools, .lvtabs, #splitter, #railOpen, .lnFold, #edgePop, #tipView{display:none !important}
-  .d-only{display:none !important}          /* 자세히 전용 블록은 인쇄 제외 */
+  header, #browseView, #hubView, footer, #miscView, .lnBack, .pActs, .uToc, .qtools, .lvtabs,
+  #splitter, #railOpen, .lnFold, #edgePop, #tipView, .contribCard, #sec-ai{display:none !important}
+  /* 탭 줄은 지금 탭 이름만 작은 제목으로 남긴다 */
+  .uNav{position:static; margin:0 0 8px; padding:0; border:none}
+  .uTabs{border:none}
+  .uTabs button:not(.on){display:none}
+  .uTabs button.on{min-height:0; padding:0; border:none; font-size:13px}
+  .lvpane[hidden]{display:block !important; margin-top:8px}   /* 성취수준은 A~E를 모두 찍는다 */
   #main{overflow:visible; display:block}
   #focusView{display:block !important; overflow:visible}
   body.railHid #lineage{display:block !important}
   #lineage{width:100% !important; border:none; padding:0 0 10px; overflow:visible}
   #briefWrap{overflow:visible; padding:0}
   #brief{max-width:100%; padding:0}
-  .bGrid{display:block}
-  .bCard{border:none; padding:0 0 10px; page-break-inside:avoid}
-  .pTop{position:static; margin:0 0 10px; padding:0 0 8px; border-bottom:2px solid #212529}
-  .sBlk, .limitBox, details{page-break-inside:avoid}
+  .uPane{display:block}
+  .uSec{display:block; margin-bottom:12px}
+  .bCard, .preCard, .bigIdea, .ideaCard, .spiralCard{border:none; padding:0 0 4px}
+  .pTop{margin:0 0 6px; padding:0 0 8px; border-bottom:2px solid #212529}
+  .limitBox, details, .qitem, .preCard, .lvcat{break-inside:avoid; page-break-inside:avoid}
   .limitBox{background:#fff !important; border:1.5px solid #333 !important}
   .goalBox{background:#fff !important; border:1px solid #999}
   a[href]::after{content:''}
@@ -1047,11 +1045,11 @@ details li.linkline{background:#fff9db; border-radius:8px; padding:6px 8px; list
   padding:15px 19px; margin-bottom:14px;
   border-left:4px solid var(--ac);
 }
-.ideaCard>h4, .spiralCard>h4{
+.ideaCard>h3, .spiralCard>h3{
   font-size:13px; margin-bottom:9px; color:#343a40;
   display:flex; align-items:center; gap:6px;
 }
-.ideaCard>h4 .cnt, .spiralCard>h4 .cnt{font-weight:400; color:var(--sub); font-size:11.5px}
+.ideaCard>h3 .cnt, .spiralCard>h3 .cnt{font-weight:400; color:var(--sub); font-size:11.5px}
 .ideaList{list-style:none; display:flex; flex-direction:column; gap:7px}
 .ideaList li{
   font-size:13.5px; line-height:1.68; color:var(--ink); font-weight:600;
@@ -1113,12 +1111,9 @@ details li.linkline{background:#fff9db; border-radius:8px; padding:6px 8px; list
 }
 .pvWhy>b{color:var(--ink); font-size:11px}
 .pvSrc{margin-top:7px; font-size:11px; line-height:1.6; color:var(--sub)}
-.obBox{
-  margin-top:10px; padding:12px 14px; border-radius:13px;
-  background:#fff; border:1.5px dashed #ec4899;
-}
+.obCard{border:1.5px dashed #ec4899}
 .obHead{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px}
-.obHead>b{font-size:12.5px; color:#c2255c}
+.obHead>h3{font-size:13px; color:#c2255c}
 .obTag{
   font-size:10px; color:#c2255c; background:#fff0f6;
   border:1px solid #f8bbd0; border-radius:999px; padding:2px 8px;
@@ -1136,7 +1131,7 @@ details li.linkline{background:#fff9db; border-radius:8px; padding:6px 8px; list
 }
 .obT::before{content:'▸'; position:absolute; left:0; color:#ec4899}
 .obW{font-size:11px; color:var(--sub); padding-left:14px}
-@media print{ .obCopy{display:none} .obBox{border-style:solid; border-color:#999} }
+@media print{ .obCopy{display:none} }
 @media print{
   #cmap .ehit, #cmap .tierMore, .cmHint, .escHint{display:none !important}
   .cmGroup, .cmRow, .insRow{break-inside:avoid; page-break-inside:avoid}
@@ -1164,7 +1159,7 @@ details li.linkline{background:#fff9db; border-radius:8px; padding:6px 8px; list
   padding:0 4px; margin-right:3px; font-variant-numeric:tabular-nums;
 }
 /* 평가 지침 */
-.evCard>h4{position:relative}
+.evCard>h3{position:relative}
 .evTop{
   font-size:13px; line-height:1.6; font-weight:600; color:var(--ink);
   background:#fff9db; border:1px solid #ffe066; border-radius:11px; padding:9px 12px; margin-bottom:10px;
@@ -1399,7 +1394,6 @@ function unitVerbs(u){
   return VG_ORDER.filter(g=>m.has(g)).map(g=>({g, n:m.get(g)}));
 }
 function hasVerb(u, g){ return u.standards.some(s=>s.vg===g); }
-function verbUnitCount(g){ return DATA.units.filter(u=>hasVerb(u,g)).length; }
 
 /* ===== 내용 체계 (핵심 아이디어 · 갈래별 학년군 내용 요소) =====
    전부 교육과정 문서 원문이다. 어느 아이디어·갈래에 놓을지만 판단이 들어갔다. */
@@ -1447,7 +1441,7 @@ function subjectsOf(areaId){
 }
 const byId = Object.fromEntries(DATA.units.map(u=>[u.id,u]));
 let selected = null;
-let simple = LS.get('simple', true);   // 기본값: 간단히 보기
+let uTab = 'prep';   // 단원 화면에서 보고 있는 탭 (prep | doc | eval)
 
 /* ---------- 화면 전환 (허브 / 지도 / 집중) ---------- */
 let routing = false;   // popstate 처리 중 재푸시 방지
@@ -1921,8 +1915,9 @@ function pill(u, compact){
 const baseCls = b => 'st ' + (b.dataset.cls || '');
 
 /* ---------- 선택 = 집중 모드 진입 ---------- */
-function select(id){
+function select(id, tab){
   selected = id;
+  if(tab !== undefined) uTab = tabOk(tab);   // 주소에서 들어올 때만 탭을 정한다. 앱 안에서 옮길 때는 보던 탭 그대로.
   const u = byId[id];
   setView('focus');
   document.getElementById('focusView').hidden = false;
@@ -1931,7 +1926,7 @@ function select(id){
   renderBrief(u);
   document.getElementById('briefWrap').scrollTop = 0;
   document.getElementById('lineage').scrollTop = 0;
-  nav('#u=' + id);
+  nav(uHash(id));
 }
 function clearSel(){
   selected = null;
@@ -2290,103 +2285,134 @@ function center(el, ref){
   return {x:r.left - ref.left + r.width/2, y:r.top - ref.top + r.height/2};
 }
 
-/* ---------- 상세 패널 ---------- */
+/* ---------- 단원 화면: 제목 + 탭 3개 + 구역 목차 ---------- */
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+// 탭 이름. 탭에 들어가는 구역은 unitPanes()가 정하고, 목차는 그 목록에서 바로 만든다.
+const UTABS = [
+  {id:'prep', name:'수업 준비'},
+  {id:'doc',  name:'교육과정 원문'},
+  {id:'eval', name:'평가와 문항'},
+];
+const tabOk = t => UTABS.some(x=>x.id===t) ? t : 'prep';
+// 단원 주소. 첫 탭이 아니면 탭도 같이 적는다 (#u=단원id&t=탭).
+const uHash = id => '#u=' + id + (uTab !== 'prep' ? '&t=' + uTab : '');
+
 function renderPanel(u){
   const a = AREA_BY[u.area];
   const codes = u.standards.map(s=>s.code);
   const range = codes.length ? `[${codes[0]}] ~ [${codes[codes.length-1]}] · 성취기준 ${codes.length}개` : '';
-  let h = `<div class="pTop">
-    <div class="chips">
-      <span class="chip" style="background:${a.color}">${a.name}</span>
-      <span class="chip gr">${gLabel(u)}</span>
-      ${u.track?`<span class="chip trk-${TRACK_CLASS[u.track]}" style="color:#fff">${u.track}</span>`:''}
+  const P = unitPanes(u, a);
+  const on = t => t.id === uTab;
+  document.getElementById('brief').innerHTML = `<div class="pTop">
+    <div class="pTopRow">
+      <div class="chips">
+        <span class="chip" style="background:${a.color}">${a.name}</span>
+        <span class="chip gr">${gLabel(u)}</span>
+        ${u.track?`<span class="chip trk-${TRACK_CLASS[u.track]}" style="color:#fff">${u.track}</span>`:''}
+      </div>
+      <div class="pActs">
+        <button class="hbtn" onclick="window.print()" title="지금 보는 탭을 인쇄합니다">🖨 인쇄</button>
+        <button class="hbtn" onclick="copyLink()" title="이 단원의 지금 탭으로 바로 오는 주소를 복사합니다">🔗 링크</button>
+      </div>
     </div>
     <h2>${esc(u.title)}</h2>
     <div class="coderange">${range}</div>
-    <div class="modeRow">
-      <div class="modeTog">
-        <button class="${simple?'on':''}" onclick="setMode(true)">간단히</button>
-        <button class="${simple?'':'on'}" onclick="setMode(false)">자세히</button>
-      </div>
-      <button class="hbtn" style="padding:5px 11px;font-size:12px" onclick="window.print()">🖨 인쇄</button>
-      <button class="hbtn" style="padding:5px 11px;font-size:12px" onclick="copyLink()">🔗 링크</button>
-    </div>
-    ${simple?'':`<div class="jumps">
-      <button onclick="jump('sec-std')">성취기준</button>
-      <button onclick="jump('sec-hae')">해설·고려사항</button>
-      <button onclick="jump('sec-flow')">연계</button>
-      <button onclick="jump('sec-lv')">성취수준</button>
-      <button onclick="jump('sec-q')">문항</button>
-    </div>`}
-  </div>`;
-
-  if(simple){
-    document.getElementById('brief').innerHTML = h + briefSimple(u, a);
-    syncStick(); requestAnimationFrame(syncStick);
-    return;
-  }
-
-  h += `<section class="blk d-only brAnim" id="sec-std" style="--ac:${a.color}"><h3>성취기준</h3>` +
-    u.standards.map(s=>{
-      const g = VG[s.vg];
-      return `<div class="std"><span class="code">${s.code}</span>` +
-        (g?`<span class="vbc" style="--vc:${g.color}" title="${g.name} — ${g.one}">${g.icon} ${esc(s.vb)}</span>`:'') +
-        `<p>${esc(s.text)}</p></div>`;
-    }).join('') + `</section>`;
-
-  if(u.haeseol.length){
-    h += `<section class="blk d-only brAnim" id="sec-hae" style="--ac:${a.color}"><h3>성취기준 해설</h3><details><summary>해설 ${u.haeseol.length}개</summary><ul>` +
-      u.haeseol.map(x=>`<li>${x.code?`<span class="code">[${x.code}]</span> `:''}${esc(x.text)}</li>`).join('') + `</ul></details></section>`;
-  }
-  if(u.goryeo.length){
-    h += `<section class="blk d-only brAnim" style="--ac:${a.color}"><h3>성취기준 적용 시 고려사항</h3><details><summary>고려사항 ${u.goryeo.length}개</summary><ul>` +
-      u.goryeo.map(x=>`<li${x.includes('연계')? ' class="linkline"':''}>${esc(x)}</li>`).join('') + `</ul></details></section>`;
-  }
-  if(u.tamgu.length){
-    h += `<section class="blk d-only brAnim" style="--ac:${a.color}"><h3>탐구 활동 예시</h3><div class="tchips">` +
-      u.tamgu.map(t=>`<span>🔬 ${esc(t)}</span>`).join('') + `</div></section>`;
-  }
-
-  // 배움의 흐름
-  h += `<section class="blk d-only brAnim" id="sec-flow" style="--ac:${a.color}"><h3>배움의 흐름 (나선 연계)</h3><div class="flow">`;
-  if(u.prev.length){
-    h += `<div class="fgroup">` + u.prev.map(id=>fcard(id,'p')).join('') + `</div><div class="arrow">↓ 선수 학습을 딛고</div>`;
-  } else {
-    h += `<div class="fnote">⭐ 이 개념의 첫 도입 단원입니다 — 학생의 일상 경험(선개념)에서 출발하세요.</div>`;
-  }
-  h += `<div class="fgroup"><span class="fcard cur" style="--ac:${a.color}"><small>${gLabel(u)}</small>${esc(u.title)}</span></div>`;
-  if(u.next.length){
-    h += `<div class="arrow">↓ 이후에 이렇게 자랍니다</div><div class="fgroup">` + u.next.map(id=>fcard(id,'n')).join('') + `</div>`;
-  }
-  if(u.related.length){
-    h += `<div class="arrow">≈ 같은 시기 연계 단원</div><div class="fgroup">` + u.related.map(id=>fcard(id,'r')).join('') + `</div>`;
-  }
-  h += `</div><div class="fnote">카드를 누르면 그 단원으로 이동합니다 · 교육과정 원문의 '연계된다' 문장을 그대로 그래프화했습니다.</div></section>`;
-
-  const elect = u.electives.filter(e=>!e.replace(/\s/g,'').startsWith('통합과학'));
-  if(elect.length){
-    h += `<section class="blk d-only brAnim" style="--ac:${a.color}"><h3>진로 연계 (고교 선택과목)</h3><div class="tchips">` +
-      elect.map(e=>`<span>🎓 ${esc(e)}</span>`).join('') +
-      `</div><div class="fnote">"이 단원이 재미있었다면?" — 고교학점제 과목 선택 상담에 활용하세요.</div></section>`;
-  }
-
-  h += renderLevels(u, a);
-
-  h += renderItems(u, a);
-
-  h += `<section class="blk d-only brAnim" style="--ac:${a.color}"><h3>AI 문항 도우미 (직접 생성)</h3>
-    <div class="ai">
-      <button class="diag" onclick="copyPrompt('diag')">🩺 진단평가 프롬프트 복사</button>
-      <button class="form" onclick="copyPrompt('form')">📝 형성평가 프롬프트 복사</button>
-    </div>
-    <div class="ainote">위 예시 문항과 <b>다른 문항</b>이 더 필요하거나, 우리 반 수준에 맞게 바꾸고 싶을 때 사용하세요.
-    진단평가 = 선수 학습 단원의 성취기준을 자동으로 묶어 생성 · 형성평가 = 해설의 범위 제한을 반영한 수준별 생성.</div></section>`;
-
-  document.getElementById('brief').innerHTML = h;
+  </div>
+  <div class="uNav" style="--ac:${a.color}">
+    <div class="uTabs" role="tablist" aria-label="단원 내용" onkeydown="tabKey(event)">` +
+      UTABS.map(t=>`<button role="tab" id="utab-${t.id}" data-tab="${t.id}" aria-controls="upane-${t.id}"
+        aria-selected="${on(t)}" tabindex="${on(t)?0:-1}"${on(t)?' class="on"':''} onclick="setTab('${t.id}')">${t.name}</button>`).join('') +
+    `</div>` +
+    UTABS.map(t=>`<nav class="uToc" data-tab="${t.id}" aria-label="${t.name} 구역 목차" onscroll="tocFade(this)"${on(t)?'':' hidden'}>` +
+      P[t.id].map((s,i)=>`<button data-sec="${s.id}"${i?'':' class="on"'} onclick="jump('${s.id}')">${s.toc}</button>`).join('') +
+    `</nav>`).join('') +
+  `</div>` + panesHtml(P, a) + contribCard(u);
   syncStick(); requestAnimationFrame(syncStick);
+  spyToc();
 }
-/* ---------- 간단히 보기 (집중 모드 · 넓은 카드) ---------- */
+// 세 탭의 본문. 지금 탭만 보이고 나머지는 hidden으로 접어 둔다
+// (탭을 오가도 학생 자가 점검의 체크나 펼친 항목이 그대로 남는다).
+function panesHtml(P, a){
+  return `<div id="uPanes" style="--ac:${a.color}">` + UTABS.map(t=>
+    `<div class="uPane" id="upane-${t.id}" data-tab="${t.id}" role="tabpanel" aria-labelledby="utab-${t.id}"${t.id===uTab?'':' hidden'}>` +
+      P[t.id].map(s=>`<section class="uSec${s.half?' half':''}" id="${s.id}">${s.html}</section>`).join('') +
+    `</div>`).join('') + `</div>`;
+}
+// 점검 스크립트가 쓰는 입구: 세 탭의 본문 전체
+function unitHtml(u, a){ return panesHtml(unitPanes(u, a), a); }
+
+/* ---------- 탭 바꾸기 ---------- */
+// 넓은 화면은 오른쪽 내용 칸이, 900px 이하는 단원 화면 전체가 스크롤된다
+const briefScroller = () => document.getElementById(matchMedia('(max-width:900px)').matches ? 'focusView' : 'briefWrap');
+function setTab(t){
+  t = tabOk(t);
+  if(t === uTab) return;
+  uTab = t;
+  document.querySelectorAll('#brief [data-tab]').forEach(el=>{
+    const on = el.dataset.tab === t;
+    if(el.getAttribute('role') === 'tab'){
+      el.classList.toggle('on', on); el.setAttribute('aria-selected', on); el.tabIndex = on ? 0 : -1;
+    } else el.hidden = !on;
+  });
+  // 탭은 뒤로 가기에 쌓지 않는다. 주소만 바꿔 두어 새로 고침과 링크 복사에 그대로 쓴다.
+  if(selected) history.replaceState(null, '', uHash(selected));
+  // 제목이 이미 위로 넘어갔으면 새 탭의 첫 구역이 탭 줄 바로 아래에 오게 맞춘다
+  const sc = briefScroller(), nav = document.querySelector('.uNav'), panes = document.getElementById('uPanes');
+  if(sc && nav && panes){
+    const d = panes.getBoundingClientRect().top - nav.getBoundingClientRect().bottom - 14;
+    if(d < 0) sc.scrollTop += d;
+  }
+  spyToc();
+}
+// 탭 줄에서 좌우 방향키로 옮기기
+function tabKey(e){
+  const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+  if(!d) return;
+  e.preventDefault();
+  const i = UTABS.findIndex(t=>t.id===uTab);
+  const n = UTABS[(i + d + UTABS.length) % UTABS.length].id;
+  setTab(n);
+  const b = document.getElementById('utab-' + n); if(b) b.focus();
+}
+// 다른 탭에 있는 구역으로 바로 가기
+function goSec(tab, id){ setTab(tab); requestAnimationFrame(()=>jump(id)); }
+
+/* ---------- 구역 목차: 지금 보고 있는 구역에 표시 ---------- */
+let tocPin = null, tocPinTimer = null, spyRaf = 0;
+function spyToc(){
+  const nav = document.querySelector('.uNav'), toc = document.querySelector(`.uToc[data-tab="${uTab}"]`);
+  if(!nav || !toc) return;
+  const secs = [...document.querySelectorAll(`#upane-${uTab} > .uSec`)];
+  if(!secs.length) return;
+  let cur = secs[0].id;
+  if(tocPin && secs.some(s=>s.id===tocPin)) cur = tocPin;   // 목차를 눌러 이동하는 동안은 누른 구역을 그대로 표시
+  else {
+    const line = nav.getBoundingClientRect().bottom + 24;
+    for(const s of secs) if(s.getBoundingClientRect().top <= line) cur = s.id;
+    const sc = briefScroller();
+    // 맨 아래까지 내렸는데 마지막 구역이 짧아 탭 줄에 닿지 못하는 경우
+    if(sc && sc.scrollTop > 0 && sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2) cur = secs[secs.length-1].id;
+  }
+  toc.querySelectorAll('button').forEach(b=>{
+    const on = b.dataset.sec === cur;
+    if(on && !b.classList.contains('on')){        // 목차가 칸보다 길면 표시된 칩을 가운데로 데려온다
+      const r = b.getBoundingClientRect(), tr = toc.getBoundingClientRect();
+      toc.scrollLeft += (r.left + r.width/2) - (tr.left + tr.width/2);
+    }
+    b.classList.toggle('on', on);
+  });
+  tocFade(toc);
+}
+// 목차가 칸보다 길어 옆에 더 있으면 그쪽 끝을 흐리게 한다
+function tocFade(toc){
+  toc.classList.toggle('more', toc.scrollWidth - toc.clientWidth - toc.scrollLeft > 4);
+  toc.classList.toggle('less', toc.scrollLeft > 4);
+}
+window.addEventListener('resize', spyToc);
+const onBriefScroll = () => { if(spyRaf) return; spyRaf = requestAnimationFrame(()=>{ spyRaf = 0; spyToc(); }); };
+['briefWrap','focusView'].forEach(id=>document.getElementById(id).addEventListener('scroll', onBriefScroll, {passive:true}));
+
+/* ---------- 단원 화면의 구역 ---------- */
 /* 수업 전 확인 — 흩어진 정보를 한 장으로 (선수·범위·오개념·준비물·도입발문) */
 function preCheck(u){
   const rows = [];
@@ -2398,13 +2424,14 @@ function preCheck(u){
       return `<b>${esc(byId[id].title)}</b>(${gLabelId(id)}${li && li.label ? ' · ' + esc(li.label) : ''})`;
     }).join(', ');
     rows.push(`학생들은 ${names}에서 배우고 옵니다`);
-  } else if(it0 && it0.diag && it0.diag.from){
+  } else if(it0 && it0.diag && it0.diag.from && !/^첫 도입/.test(it0.diag.from)){
     // 문서가 연계를 명시하지 않았을 뿐, 딛고 오는 단원이 없는 것은 아니다
+    // (근거 칸이 「첫 도입 단원 …」 안내문인 단원은 딛고 오는 단원이 정말 없으므로 아래 갈래로 간다)
     rows.push(`교육과정 문서에 명시된 선수 단원은 없습니다 — 진단 문항은 <b>${esc(String(it0.diag.from))}</b>을 딛고 만들었습니다`);
   } else {
     rows.push(`<b>이 개념을 처음 배우는 단원</b>입니다 — 일상 경험에서 출발하세요`);
   }
-  // ② 범위 — 제한 문장이 없으면 중점 → 해설 순으로 대체 (간단히 보기 카드와 같은 규칙)
+  // ② 범위 — 제한 문장이 없으면 중점 → 해설 순으로 대체 (아래 범위 카드와 같은 규칙)
   const lim = (u.limits||[])[0] || (u.focus||[])[0] || (u.guide||[])[0];
   if(lim) rows.push(`여기까지만 — ${esc(lim)}`);
   // ③ 오개념
@@ -2428,17 +2455,22 @@ function preCheck(u){
       if(q) rows.push(`도입 발문 — “${esc(stripTags(q.q))}”`);
     }
   }
-  return `<div class="preCard brAnim">
-    <h4>📋 수업 전 확인 <span>5분이면 파악됩니다</span></h4>
+  return `<div class="preCard">
+    <h3>📋 수업 전 확인 <span>5분이면 파악됩니다</span></h3>
     <ol>${rows.map(r=>`<li>${r}</li>`).join('')}</ol>
   </div>`;
 }
 
-function briefSimple(u, a){
+/* 탭마다 구역을 순서대로 담는다. 구역 하나 = {id, toc(목차 이름), html, half(반쪽 카드)} */
+function unitPanes(u, a){
   const L = LEVELS[u.id];
-  let h = preCheck(u);
+  const prep = [], doc = [], ev = [];
+  const add = (list, id, toc, html, half) => list.push({id, toc, html, half: !!half});
 
-  // 1) 한눈에 — 이 단원의 도달 지점 (영역별 성취수준 A)
+  /* ===================== 수업 준비 ===================== */
+  add(prep, 'sec-pre', '수업 전 확인', preCheck(u));
+
+  // 전체 그림: 영역별 성취수준 A(지식·이해).
   // 원문이 한 문단으로 길게 이어져 읽기 어렵다 → 문장 단위로 끊어 목록으로 보여준다.
   const big = L && L.area && L.area.A && L.area.A['지식·이해'];
   if(big){
@@ -2447,195 +2479,48 @@ function briefSimple(u, a){
     const body = sents.length >= 2
       ? `<ul class="bigList">${sents.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`
       : `<p>${esc(big)}</p>`;
-    h += `<div class="bigIdea brAnim" style="--ac:${a.color};animation-delay:50ms">
-      <h4>한눈에 — 이 단원이 다루는 전체 그림</h4>${body}
-      <div class="bigSrc">한국교육과정평가원 영역별 성취수준 <b>A(지식·이해)</b> 원문 — 가장 높은 도달 모습입니다.
-        보통 수준의 기준은 아래 <b>도달기준(C)</b>를 보세요.</div></div>`;
+    add(prep, 'sec-big', '전체 그림', `<div class="bigIdea">
+      <h3>한눈에 — 이 단원이 다루는 전체 그림</h3>${body}
+      <div class="bigSrc">한국교육과정평가원 영역별 성취수준 <b>A(지식·이해)</b> 원문입니다. 가장 높은 도달 모습이고,
+        보통 수준의 기준은 <button class="tabLink" onclick="goSec('eval','sec-lv')">「평가와 문항」 탭의 성취수준 C</button>에 있습니다.</div></div>`);
   }
 
-  // 1-1) 이 단원이 향하는 핵심 아이디어
-  const csv = csOf(u), mine = ideaOf(u);
-  if(csv && csv.idea.length){
-    const rest = csv.idea.filter(t=>!mine.includes(t));
-    h += `<div class="ideaCard brAnim" style="--ac:${a.color};animation-delay:55ms">
-      <h4>🧭 이 단원이 향하는 핵심 아이디어</h4>` +
-      (mine.length
-        ? `<ul class="ideaList">${mine.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`
-        : `<div class="ideaNone">이 단원의 성취기준에 정확히 맞물리는 문장이 <b>이 ${csv.scope==='common'?'영역':'과목'}의 핵심 아이디어에 없습니다.</b>
-             문서가 이 갈래를 핵심 아이디어로는 따로 적지 않은 자리입니다. 전체를 아래에 펴 두었으니 직접 보고 판단하세요.</div>`) +
-      (rest.length ? `<details class="ideaRest"${mine.length?'':' open'}><summary>이 ${csv.scope==='common'?'영역':'과목'}의 ${mine.length?'나머지 ':''}핵심 아이디어 ${rest.length}개</summary>
-        <ul>${rest.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>` : '') +
-      `<div class="bigSrc">교육과정 문서 「내용 체계」의 핵심 아이디어 원문입니다.
-        단원마다 어느 것에 걸리는지는 판단이 들어갔습니다.</div>
-    </div>`;
-  }
-
-  // 1-2) 문서가 그린 나선 — 같은 갈래를 학년군별로
-  const st = strandOf(u);
-  if(st){
-    if(csv.scope === 'common'){
-      h += `<div class="spiralCard brAnim" style="--ac:${a.color};animation-delay:58ms">
-        <h4>🌀 문서가 그린 나선 <span class="cnt">갈래 · ${esc(st.name)}</span></h4>
-        <div class="spRows">` + CS_COL.map((cn,ci)=>{
-          const items = st.cols[ci] || [];
-          const on = ci === u.csCol;
-          return `<div class="spRow${on?' on':''}">
-            <div class="spG">${on?'▶ ':''}${cn}</div>
-            <div class="spI">${items.length ? items.map(x=>`<span>${esc(x)}</span>`).join('') : '<i>이 학년군에는 없음</i>'}</div>
-          </div>`;
-        }).join('') + `</div>
-        <div class="bigSrc">「내용 체계」 학년(군)별 내용 요소 원문입니다.
-          <b>앞에서 무엇을 배우고 왔는지, 다음에 무엇으로 이어지는지</b>가 문서에 이렇게 적혀 있습니다.</div>
-      </div>`;
-    } else {
-      const items = st.cols[0] || [];
-      if(items.length){
-        h += `<div class="spiralCard brAnim" style="--ac:${a.color};animation-delay:58ms">
-          <h4>📗 이 단원의 내용 요소 <span class="cnt">${items.length}개</span></h4>
-          <div class="spI wide">${items.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
-          <div class="bigSrc">「내용 체계」 지식·이해 내용 요소 원문입니다.</div>
-        </div>`;
-      }
-    }
-  }
-
-  h += `<div class="bGrid brAnim" style="animation-delay:60ms">`;
-
-  // 1-2) 이 단원의 도착점 — 서술어가 지정하는 확인 장면
-  const vgs = unitVerbs(u);
-  if(vgs.length){
-    h += `<div class="bCard full goalCard">
-      <h4>🏁 이 단원의 도착점 <span class="cnt">성취기준 ${u.standards.length}개의 서술어</span></h4>
-      <ul class="vbList">` + vgs.map(v=>{
-        const g = VG[v.g];
-        const who = u.standards.filter(s=>s.vg===v.g)
-          .map(s=>`<span class="vbWho"><i>${s.code}</i>${esc(s.vb)}</span>`).join('');
-        return `<li style="--vc:${g.color}">
-          <div class="vbHd"><b>${g.icon} ${g.name}</b><span class="vbN">${v.n}개</span>${who}</div>
-          <div class="vbOne">${g.one}</div>
-          <div class="vbDet">${g.det}</div>
-        </li>`;
-      }).join('') + `</ul>
-      <div class="scNote">서술어는 <b>성취기준 원문</b>을 그대로 가져온 것입니다.
-        묶는 방식과 확인 장면은 문서가 아니라 해석이니, 판단은 선생님 몫입니다.</div>
-    </div>`;
-  }
-
-  // 1-4) 과정·기능 / 가치·태도 — 세 차원 중 지식 말고 나머지 둘
-  const pf = u.pf || [], vt = u.vt || [], ob = u.observe || [];
-  if(pf.length || vt.length || ob.length){
-    const vbs = u.standards.filter(s=>s.vg && VG[s.vg])
-      .map(s=>`<span class="vbc" style="--vc:${VG[s.vg].color}">${VG[s.vg].icon} ${esc(s.vb)}</span>`).join('');
-    h += `<div class="bCard full pvCard">
-      <h4>🔧 이 단원의 과정·기능 <span class="cnt">학생이 실제로 하게 되는 것 · ${pf.length}개</span></h4>` +
-      (pf.length ? `<ul class="pvList">${pf.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>` : '') +
-      (vbs ? `<div class="pvWhy"><b>근거</b> 성취기준 끝의 서술어 ${vbs}</div>` : '') +
-      `<div class="pvSrc">교육과정 문서 「내용 체계」 과정·기능 원문에서 골랐습니다.</div>
-
-      <h4 style="margin-top:16px">💚 이 단원의 가치·태도 <span class="cnt">${vt.length}개</span></h4>` +
-      (vt.length ? `<ul class="pvList vt">${vt.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>` : '') +
-      (ob.length ? `<div class="obBox">
-        <div class="obHead">
-          <b>👀 그래서 수업에서 이런 모습을 봅니다</b>
-          <span class="obTag">AI 초안 · 선생님 말로 고쳐 쓰세요</span>
-          <button class="obCopy" onclick="copyObserve('${u.id}')">📋 복사</button>
-        </div>
-        <ul class="obList">${ob.map(o=>`<li>
-          <span class="obT">${esc(o.text)}</span>
-          <span class="obW">📍 ${esc(o.when)}</span></li>`).join('')}</ul>
-        <div class="pvSrc">가치·태도 원문은 <b>이름표</b>라서 그것만으로는 무엇을 볼지 알 수 없습니다.
-          그래서 이 단원에서 <b>눈으로 보고 기록할 수 있는 행동</b>으로 다시 썼습니다.
-          여기만 원문이 아닙니다.</div>
-      </div>` : '') +
-    `</div>`;
-  }
-
-  // 1-5) 이 과목의 평가 지침 — 문서 '나. 평가' 절 원문 (과목 단위)
-  const ev = EVAL[u.grade];
-  if(ev){
-    const K = ev.key || {};
-    const chips = (o, cls) => (o && o.list)
-      ? `<div class="evChips ${cls}">${o.list.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`
-        + (o.docNote ? `<div class="evTypo">⚠ ${esc(o.docNote)}</div>` : '')
-      : (o ? `<p class="evOne">${esc(o.text)}</p>` : '');
-    h += `<div class="bCard full evCard">
-      <h4>📋 이 과목의 평가 지침 <span class="cnt">교육과정 문서 원문 · ${esc(ev.subject)}</span>
-        <button class="obCopy" onclick="copyEval('${u.grade}')">📋 복사</button></h4>` +
-      (K.balance ? `<div class="evTop">⚖ ${esc(K.balance.text)}</div>` : '') +
-      (K.process ? `<div class="evRow"><b>🔧 과정·기능으로 보는 것</b>${chips(K.process,'pf')}</div>` : '') +
-      (K.value   ? `<div class="evRow"><b>💚 가치·태도로 보는 것</b>${chips(K.value,'vt')}</div>` : '') +
-      (K.methods ? `<div class="evRow"><b>📝 쓸 수 있는 평가 방법</b>${chips(K.methods,'mt')}</div>` : '') +
-      (K.special ? `<div class="evRow"><b>🤝 개인차 고려</b><p class="evOne">${esc(K.special.text)}</p></div>` : '') +
-      `<details class="evAll"><summary>${ev.groups.map(g=>`${esc(g.name)} ${g.items.length}개`).join(' · ')} 전문 보기</summary>` +
-        ev.groups.map(g=>`<div class="evGrp"><b>${esc(g.name)}</b>` +
-          g.items.map(it=>`<div class="evItem"><span class="evMk">(${esc(it.mark)})</span>${esc(it.text)}` +
-            (it.subs.length ? `<ul>${it.subs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : '') +
-          `</div>`).join('') + `</div>`).join('') +
-      `</details>
-      <div class="pvSrc">전부 교육과정 문서 원문입니다. 과목 단위 지침이라 이 과목의 모든 단원에 함께 적용됩니다.</div>
-    </div>`;
-  }
-
-  // 2) 여기까지만
+  // 범위: 제한 문장이 없으면 중점, 그것도 없으면 유의점 (수업 전 확인 카드와 같은 규칙)
   const lim = u.limits||[], foc = u.focus||[], gui = u.guide||[];
   if(lim.length){
-    h += `<div class="bCard"><h4>⚠️ 여기까지만 <span class="cnt">교육과정이 정한 범위</span></h4>
-      <ul class="limitBox">${lim.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+    add(prep, 'sec-lim', '범위', `<div class="bCard"><h3>⚠️ 여기까지만 <span class="cnt">교육과정이 정한 범위</span></h3>
+      <ul class="limitBox">${lim.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`);
   } else if(foc.length){
-    h += `<div class="bCard"><h4>◎ 무엇에 중점을 둘까</h4>
-      <ul class="limitBox focusBox">${foc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+    add(prep, 'sec-lim', '중점', `<div class="bCard"><h3>◎ 무엇에 중점을 둘까</h3>
+      <ul class="limitBox focusBox">${foc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`);
   } else if(gui.length){
-    h += `<div class="bCard"><h4>📖 지도 시 유의점</h4>
-      <ul class="limitBox focusBox">${gui.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+    add(prep, 'sec-lim', '유의점', `<div class="bCard"><h3>📖 지도 시 유의점</h3>
+      <ul class="limitBox focusBox">${gui.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`);
   }
 
-  // 3) 도달 기준 (성취수준 C)
-  if(L && L.area && L.area.C && L.area.C['지식·이해']){
-    h += `<div class="bCard"><h4>🎯 이 정도면 도달 <span class="cnt">성취수준 C · 보통</span></h4>
-      <div class="goalBox">${L.area.C['지식·이해']}</div></div>`;
-  }
-
-  // 3-2) 학생 자가 점검 — 화면에 띄워 학생이 직접 √
-  const sc = SELFCHK[u.id];
-  if(sc && sc.items && sc.items.length){
-    h += `<div class="bCard full scCard"><div class="scHead">
-        <h4 style="margin:0">✅ 학생 자가 점검 <span class="cnt">${sc.items.length}항목 · 화면에 띄워 학생이 직접 확인</span></h4>
-      </div>
-      <ul class="scList">` + sc.items.map(x=>`<li onclick="this.classList.toggle('done');this.querySelector('.bx').classList.toggle('on')">
-        <span class="bx"></span>
-        <span style="flex:1">${esc(x.text)}</span>
-        ${x.code?`<span class="cd">${esc(x.code)}</span>`:''}
-      </li>`).join('') + `</ul>
-      <div class="scNote">${sc.basis === '선수'
-        ? '선수 단원의 성취기준에서 만든 문장입니다. 오른쪽 코드가 근거입니다.'
-        : '이 개념을 처음 배우는 단원이라 일상 경험에서 확인할 것으로 만들었습니다.'}</div>
-      <button class="scBtn" onclick="copySelfCheck('${u.id}')">📋 체크리스트 복사</button>
-    </div>`;
-  }
-
-  // 4) 자주 나오는 오개념
+  // 오개념
   const mis = unitMiscons(u.id);
   if(mis.length){
-    h += `<div class="bCard"><h4>🧠 학생이 갖고 들어오는 오개념 <span class="cnt">${mis.length}개 · 수업 전 확인용</span></h4>
-      <ul class="misList">${mis.map(m=>`<li>${m.checks?`<b>${esc(m.checks)}</b> — `:''}${m.text}</li>`).join('')}</ul></div>`;
+    add(prep, 'sec-mis', '오개념', `<div class="bCard"><h3>🧠 학생이 갖고 들어오는 오개념 <span class="cnt">${mis.length}개 · 수업 전 확인용</span></h3>
+      <ul class="misList">${mis.map(m=>`<li>${m.checks?`<b>${esc(m.checks)}</b> — `:''}${m.text}</li>`).join('')}</ul></div>`, true);
   }
 
-  // 4-2) 도입 방안 — 첫 5분에 던질 발문
+  // 도입 발문: 첫 5분에 던질 질문
   const hk = HOOKS[u.id];
   if(hk && hk.question){
-    h += `<div class="bCard hookCard"><h4>🎣 도입 발문 <span class="cnt">첫 5분 · AI 초안</span></h4>
+    add(prep, 'sec-hook', '도입 발문', `<div class="bCard hookCard"><h3>🎣 도입 발문 <span class="cnt">첫 5분 · AI 초안</span></h3>
       <div class="hookQ">“${esc(hk.question)}”</div>
       ${hk.why?`<p class="hookWhy">${esc(hk.why)}</p>`:''}
       ${hk.material && !/없음/.test(hk.material)?`<p class="hookMat">준비물 — <b>${esc(hk.material)}</b></p>`:''}
-    </div>`;
+    </div>`, true);
   }
 
-  // 5) 탐구 활동 — 누르면 성취기준·해설·고려사항 근거가 펼쳐진다
+  // 탐구 활동: 누르면 성취기준·해설·고려사항 근거가 펼쳐진다
   if(u.tamgu.length){
     const tl = TAMGU[u.id] || [];
     const stdOf = c => (u.standards.find(s=>s.code===c) || {}).text || '';
-    h += `<div class="bCard full"><h4>🔬 교육과정 제시 탐구 활동
-        <span class="cnt">${u.tamgu.length}건 · 누르면 근거가 나옵니다</span></h4>
+    add(prep, 'sec-tamgu', '탐구 활동', `<div class="bCard"><h3>🔬 교육과정 제시 탐구 활동
+        <span class="cnt">${u.tamgu.length}건 · 누르면 근거가 나옵니다</span></h3>
       <ul class="tgList">` + u.tamgu.map((t, i) => {
         const k = tl[i] || {};
         const codes = k.codes || [], hae = k.haeseol || [], gor = k.goryeo || [];
@@ -2649,7 +2534,7 @@ function briefSimple(u, a){
           </div>
           ${has?`<div class="tgBody">
             ${codes.length?`<div class="tgRow"><b>이 탐구가 겨냥하는 성취기준</b>` +
-              codes.map(c=>`<div class="std" style="--ac:${a.color}">
+              codes.map(c=>`<div class="std">
                 <span class="qcode">${esc(c)}</span><span>${esc(stdOf(c))}</span></div>`).join('') + `</div>`:''}
             ${hae.length?`<div class="tgRow"><b>어떻게·어디까지 (해설)</b>` +
               hae.map(x=>`<p>${esc(x)}</p>`).join('') + `</div>`:''}
@@ -2660,102 +2545,225 @@ function briefSimple(u, a){
       }).join('') + `</ul>
       <div class="scNote">모두 교육과정 문서 원문입니다. 실제 실험 절차와 준비물은
         <b>선생님들의 경험</b>으로 채워 갑니다.</div>
-    </div>`;
+    </div>`);
   }
 
-  // 5-2) 실생활 예시
+  // 실생활 예시
   const rl = REALLIFE[u.id] || [];
   if(rl.length){
-    h += `<div class="bCard full"><h4>🏠 실생활 예시 <span class="cnt">${rl.length}개 · AI 초안</span></h4>
+    add(prep, 'sec-real', '실생활 예시', `<div class="bCard"><h3>🏠 실생활 예시 <span class="cnt">${rl.length}개 · AI 초안</span></h3>
       <ul class="rlList">` + rl.map(x=>`<li>
         <b>${esc(x.ex)}</b>
         <span class="lk">${esc(x.link)}</span>
         ${x.caution?`<span class="ct">⚠ ${esc(x.caution)}</span>`:''}
-      </li>`).join('') + `</ul></div>`;
+      </li>`).join('') + `</ul></div>`);
   }
 
-  // 6) 성취기준 (전폭)
-  h += `<div class="bCard full"><h4>✅ 성취기준 <span class="cnt">${u.standards.length}개 · 누르면 전문</span></h4>` +
-    u.standards.map(s=>`<div class="sStd" style="--ac:${a.color}"
-      onclick="this.querySelector('span.t').textContent=${JSON.stringify(s.text)}">
-      <span class="qcode">${s.code}</span><span class="t">${esc(briefStd(s.text))}</span></div>`).join('') + `</div>`;
+  // 진로 연계: 이 단원에서 이어지는 고교 선택과목
+  const elect = u.electives.filter(e=>!e.replace(/\s/g,'').startsWith('통합과학'));
+  if(elect.length){
+    add(prep, 'sec-next', '진로 연계', `<div class="bCard"><h3>🎓 진로 연계 <span class="cnt">고교 선택과목</span></h3>
+      <div class="tchips">${elect.map(e=>`<span>${esc(e)}</span>`).join('')}</div>
+      <div class="fnote">"이 단원이 재미있었다면?" — 고교학점제 과목 선택 상담에 활용하세요.</div></div>`);
+  }
 
-  // 7) 수업 준비 바로가기 (전폭)
-  const it = ITEMS[u.id];
-  h += `<div class="bCard full"><h4>수업 준비</h4><div class="qtools">
-    ${it?`<button onclick="setMode(false);setTimeout(()=>jump('sec-q'),80)">🩺 진단 ${it.diag.items.length}문항 · 📝 형성 ${it.form.items.length}문항</button>`:''}
-    ${L?`<button onclick="setMode(false);setTimeout(()=>jump('sec-lv'),80)">📊 성취수준 A~E</button>`:''}
-    <button onclick="setMode(false)">📖 전체 자세히 보기</button>
-  </div></div>`;
+  /* ===================== 교육과정 원문 ===================== */
+  add(doc, 'sec-std', '성취기준', `<div class="bCard"><h3>성취기준 <span class="cnt">${u.standards.length}개</span></h3>` +
+    u.standards.map(s=>{
+      const g = VG[s.vg];
+      return `<div class="std"><span class="code">${s.code}</span>` +
+        (g?`<span class="vbc" style="--vc:${g.color}" title="${g.name} — ${g.one}">${g.icon} ${esc(s.vb)}</span>`:'') +
+        `<p>${esc(s.text)}</p></div>`;
+    }).join('') + `</div>`);
 
-  // 현장 지식 기여
-  h += `<div class="bCard full contribCard"><h4>🤝 이 단원, 전공 선생님의 경험이 필요합니다</h4>
+  if(u.haeseol.length){
+    add(doc, 'sec-hae', '해설', `<div class="bCard"><h3>성취기준 해설 <span class="cnt">${u.haeseol.length}개</span></h3>
+      <ul class="docList">` + u.haeseol.map(x=>`<li>${x.code?`<span class="code">[${x.code}]</span> `:''}${esc(x.text)}</li>`).join('') +
+      `</ul></div>`);
+  }
+  if(u.goryeo.length){
+    add(doc, 'sec-gor', '고려사항', `<div class="bCard"><h3>성취기준 적용 시 고려사항 <span class="cnt">${u.goryeo.length}개</span></h3>
+      <ul class="docList">` + u.goryeo.map(x=>`<li${x.includes('연계')? ' class="linkline"':''}>${esc(x)}</li>`).join('') +
+      `</ul></div>`);
+  }
+
+  // 이 단원이 향하는 핵심 아이디어
+  const csv = csOf(u), mine = ideaOf(u);
+  if(csv && csv.idea.length){
+    const rest = csv.idea.filter(t=>!mine.includes(t));
+    add(doc, 'sec-idea', '핵심 아이디어', `<div class="ideaCard">
+      <h3>🧭 이 단원이 향하는 핵심 아이디어</h3>` +
+      (mine.length
+        ? `<ul class="ideaList">${mine.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`
+        : `<div class="ideaNone">이 단원의 성취기준에 정확히 맞물리는 문장이 <b>이 ${csv.scope==='common'?'영역':'과목'}의 핵심 아이디어에 없습니다.</b>
+             문서가 이 갈래를 핵심 아이디어로는 따로 적지 않은 자리입니다. 전체를 아래에 펴 두었으니 직접 보고 판단하세요.</div>`) +
+      (rest.length ? `<details class="ideaRest"${mine.length?'':' open'}><summary>이 ${csv.scope==='common'?'영역':'과목'}의 ${mine.length?'나머지 ':''}핵심 아이디어 ${rest.length}개</summary>
+        <ul>${rest.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>` : '') +
+      `<div class="bigSrc">교육과정 문서 「내용 체계」의 핵심 아이디어 원문입니다.
+        단원마다 어느 것에 걸리는지는 판단이 들어갔습니다.</div>
+    </div>`);
+  }
+
+  // 문서가 그린 나선: 같은 갈래를 학년군별로
+  const st = strandOf(u);
+  if(st){
+    if(csv.scope === 'common'){
+      add(doc, 'sec-cs', '내용 체계', `<div class="spiralCard">
+        <h3>🌀 문서가 그린 나선 <span class="cnt">갈래 · ${esc(st.name)}</span></h3>
+        <div class="spRows">` + CS_COL.map((cn,ci)=>{
+          const items = st.cols[ci] || [];
+          const on = ci === u.csCol;
+          return `<div class="spRow${on?' on':''}">
+            <div class="spG">${on?'▶ ':''}${cn}</div>
+            <div class="spI">${items.length ? items.map(x=>`<span>${esc(x)}</span>`).join('') : '<i>이 학년군에는 없음</i>'}</div>
+          </div>`;
+        }).join('') + `</div>
+        <div class="bigSrc">「내용 체계」 학년(군)별 내용 요소 원문입니다.
+          <b>앞에서 무엇을 배우고 왔는지, 다음에 무엇으로 이어지는지</b>가 문서에 이렇게 적혀 있습니다.</div>
+      </div>`);
+    } else {
+      const items = st.cols[0] || [];
+      if(items.length){
+        add(doc, 'sec-cs', '내용 요소', `<div class="spiralCard">
+          <h3>📗 이 단원의 내용 요소 <span class="cnt">${items.length}개</span></h3>
+          <div class="spI wide">${items.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+          <div class="bigSrc">「내용 체계」 지식·이해 내용 요소 원문입니다.</div>
+        </div>`);
+      }
+    }
+  }
+
+  // 과정·기능 / 가치·태도: 세 차원 중 지식 말고 나머지 둘 (원문만)
+  const pf = u.pf || [], vt = u.vt || [], ob = u.observe || [];
+  if(pf.length || vt.length || ob.length){
+    const vbs = u.standards.filter(s=>s.vg && VG[s.vg])
+      .map(s=>`<span class="vbc" style="--vc:${VG[s.vg].color}">${VG[s.vg].icon} ${esc(s.vb)}</span>`).join('');
+    add(doc, 'sec-pv', '과정·기능, 가치·태도', `<div class="bCard pvCard">
+      <h3>🔧 이 단원의 과정·기능 <span class="cnt">학생이 실제로 하게 되는 것 · ${pf.length}개</span></h3>` +
+      (pf.length ? `<ul class="pvList">${pf.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>` : '') +
+      (vbs ? `<div class="pvWhy"><b>근거</b> 성취기준 끝의 서술어 ${vbs}</div>` : '') +
+      `<div class="pvSrc">교육과정 문서 「내용 체계」 과정·기능 원문에서 골랐습니다.</div>
+
+      <h3 class="sub">💚 이 단원의 가치·태도 <span class="cnt">${vt.length}개</span></h3>` +
+      (vt.length ? `<ul class="pvList vt">${vt.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>` : '') +
+      (ob.length ? `<div class="pvSrc">가치·태도를 수업에서 어떤 모습으로 볼지는
+        <button class="tabLink" onclick="goSec('eval','sec-ob')">「평가와 문항」 탭의 관찰할 모습</button>에 있습니다.</div>` : '') +
+    `</div>`);
+  }
+
+  /* ===================== 평가와 문항 ===================== */
+  // 도착점: 서술어가 지정하는 확인 장면
+  const vgs = unitVerbs(u);
+  if(vgs.length){
+    add(ev, 'sec-goal', '도착점', `<div class="bCard goalCard">
+      <h3>🏁 이 단원의 도착점 <span class="cnt">성취기준 ${u.standards.length}개의 서술어</span></h3>
+      <ul class="vbList">` + vgs.map(v=>{
+        const g = VG[v.g];
+        const who = u.standards.filter(s=>s.vg===v.g)
+          .map(s=>`<span class="vbWho"><i>${s.code}</i>${esc(s.vb)}</span>`).join('');
+        return `<li style="--vc:${g.color}">
+          <div class="vbHd"><b>${g.icon} ${g.name}</b><span class="vbN">${v.n}개</span>${who}</div>
+          <div class="vbOne">${g.one}</div>
+          <div class="vbDet">${g.det}</div>
+        </li>`;
+      }).join('') + `</ul>
+      <div class="scNote">서술어는 <b>성취기준 원문</b>을 그대로 가져온 것입니다.
+        묶는 방식과 확인 장면은 문서가 아니라 해석이니, 판단은 선생님 몫입니다.</div>
+    </div>`);
+  }
+
+  add(ev, 'sec-lv', '성취수준', levelsCard(u));
+
+  // 이 과목의 평가 지침: 문서 '나. 평가' 절 원문 (과목 단위)
+  const evd = EVAL[u.grade];
+  if(evd){
+    const K = evd.key || {};
+    const chips = (o, cls) => (o && o.list)
+      ? `<div class="evChips ${cls}">${o.list.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`
+        + (o.docNote ? `<div class="evTypo">⚠ ${esc(o.docNote)}</div>` : '')
+      : (o ? `<p class="evOne">${esc(o.text)}</p>` : '');
+    add(ev, 'sec-ev', '평가 지침', `<div class="bCard evCard">
+      <h3>📋 이 과목의 평가 지침 <span class="cnt">교육과정 문서 원문 · ${esc(evd.subject)}</span>
+        <button class="obCopy" onclick="copyEval('${u.grade}')">📋 복사</button></h3>` +
+      (K.balance ? `<div class="evTop">⚖ ${esc(K.balance.text)}</div>` : '') +
+      (K.process ? `<div class="evRow"><b>🔧 과정·기능으로 보는 것</b>${chips(K.process,'pf')}</div>` : '') +
+      (K.value   ? `<div class="evRow"><b>💚 가치·태도로 보는 것</b>${chips(K.value,'vt')}</div>` : '') +
+      (K.methods ? `<div class="evRow"><b>📝 쓸 수 있는 평가 방법</b>${chips(K.methods,'mt')}</div>` : '') +
+      (K.special ? `<div class="evRow"><b>🤝 개인차 고려</b><p class="evOne">${esc(K.special.text)}</p></div>` : '') +
+      `<details class="evAll"><summary>${evd.groups.map(g=>`${esc(g.name)} ${g.items.length}개`).join(' · ')} 전문 보기</summary>` +
+        evd.groups.map(g=>`<div class="evGrp"><b>${esc(g.name)}</b>` +
+          g.items.map(it=>`<div class="evItem"><span class="evMk">(${esc(it.mark)})</span>${esc(it.text)}` +
+            (it.subs.length ? `<ul>${it.subs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : '') +
+          `</div>`).join('') + `</div>`).join('') +
+      `</details>
+      <div class="pvSrc">전부 교육과정 문서 원문입니다. 과목 단위 지침이라 이 과목의 모든 단원에 함께 적용됩니다.</div>
+    </div>`);
+  }
+
+  // 관찰할 모습: 가치·태도를 눈으로 보고 기록할 수 있는 행동으로 (AI 초안)
+  if(ob.length){
+    add(ev, 'sec-ob', '관찰할 모습', `<div class="bCard obCard">
+      <div class="obHead">
+        <h3>👀 수업에서 이런 모습을 봅니다</h3>
+        <span class="obTag">AI 초안 · 선생님 말로 고쳐 쓰세요</span>
+        <button class="obCopy" onclick="copyObserve('${u.id}')">📋 복사</button>
+      </div>
+      <ul class="obList">${ob.map(o=>`<li>
+        <span class="obT">${esc(o.text)}</span>
+        <span class="obW">📍 ${esc(o.when)}</span></li>`).join('')}</ul>
+      <div class="pvSrc">교육과정 문서의 가치·태도는 <b>이름표</b>라서 그것만으로는 무엇을 볼지 알 수 없습니다.
+        그래서 이 단원에서 <b>눈으로 보고 기록할 수 있는 행동</b>으로 다시 썼습니다.
+        이 문장들은 원문이 아닙니다. 원문은 <button class="tabLink" onclick="goSec('doc','sec-pv')">「교육과정 원문」 탭</button>에 있습니다.</div>
+    </div>`);
+  }
+
+  // 학생 자가 점검: 화면에 띄워 학생이 직접 √
+  const sc = SELFCHK[u.id];
+  if(sc && sc.items && sc.items.length){
+    add(ev, 'sec-self', '자가 점검', `<div class="bCard scCard"><div class="scHead">
+        <h3 style="margin:0">✅ 학생 자가 점검 <span class="cnt">${sc.items.length}항목 · 화면에 띄워 학생이 직접 확인</span></h3>
+      </div>
+      <ul class="scList">` + sc.items.map(x=>`<li onclick="this.classList.toggle('done');this.querySelector('.bx').classList.toggle('on')">
+        <span class="bx"></span>
+        <span style="flex:1">${esc(x.text)}</span>
+        ${x.code?`<span class="cd">${esc(x.code)}</span>`:''}
+      </li>`).join('') + `</ul>
+      <div class="scNote">${sc.basis === '선수'
+        ? '선수 단원의 성취기준에서 만든 문장입니다. 오른쪽 코드가 근거입니다.'
+        : '이 개념을 처음 배우는 단원이라 일상 경험에서 확인할 것으로 만들었습니다.'}</div>
+      <button class="scBtn" onclick="copySelfCheck('${u.id}')">📋 체크리스트 복사</button>
+    </div>`);
+  }
+
+  for(const s of itemSecs(u)) ev.push(s);
+
+  add(ev, 'sec-ai', 'AI 문항 도우미', `<div class="bCard"><h3>AI 문항 도우미 <span class="cnt">직접 생성</span></h3>
+    <div class="ai">
+      <button class="diag" onclick="copyPrompt('diag')">🩺 진단평가 프롬프트 복사</button>
+      <button class="form" onclick="copyPrompt('form')">📝 형성평가 프롬프트 복사</button>
+    </div>
+    <div class="ainote">위 예시 문항과 <b>다른 문항</b>이 더 필요하거나, 우리 반 수준에 맞게 바꾸고 싶을 때 사용하세요.
+    진단평가 = 선수 학습 단원의 성취기준을 자동으로 묶어 생성 · 형성평가 = 해설의 범위 제한을 반영한 수준별 생성.</div></div>`);
+
+  return {prep: layPane(prep), doc: layPane(doc), eval: layPane(ev)};
+}
+// 반쪽 카드는 둘씩 짝을 지어 한 줄에 놓는다. 짝이 없는 반쪽은 한 줄을 다 쓴다.
+function layPane(secs){
+  for(let i = 0; i < secs.length; i++){
+    if(!secs[i].half) continue;
+    if(secs[i+1] && secs[i+1].half) i++;
+    else secs[i].half = false;
+  }
+  return secs;
+}
+// 현장 지식 기여 카드: 어느 탭에서나 맨 아래에 나온다
+function contribCard(u){
+  return `<div class="bCard contribCard"><h3>🤝 이 단원, 전공 선생님의 경험이 필요합니다</h3>
     <p>애들이 진짜 걸리는 오개념, 이 실험이 실제로 잘 되는지, 수업·출제 포인트 —
        <b>「${esc(u.title)}」</b> 한 단원만 나눠주셔도 큰 도움이 됩니다.</p>
     <div class="qtools"><button class="contribBtn" onclick="contribute()">이 단원에 기여하기 →</button></div>
   </div>`;
-
-  return h + `</div>`;
 }
-
-/* ---------- 간단히 보기 (구버전 · 좁은 패널용) ---------- */
-// 성취기준을 첫 절까지만 잘라 한 줄로 (연결어미 뒤 쉼표에서 자름)
-function briefStd(t){
-  const parts = t.split(/(?<=[고며서])\s*,\s*/);
-  let s = parts[0];
-  if(s.length > 62) s = s.slice(0, 60);
-  return s !== t ? s + '…' : s;
-}
-function renderSimple(u, a){
-  let h = '';
-  // 1) 수직 연계
-  h += `<div class="sBlk"><h4>📍 어디에서 와서 어디로 가나</h4><div class="sFlow">`;
-  if(u.prev.length) h += u.prev.map(id=>sChip(id,'p')).join('') + `<span class="arw">→</span>`;
-  h += `<span class="sChip cur" style="--ac:${a.color}"><small>${gLabel(u)}</small>${esc(u.title)}</span>`;
-  if(u.next.length) h += `<span class="arw">→</span>` + u.next.map(id=>sChip(id,'n')).join('');
-  h += `</div>`;
-  if(!u.prev.length && !u.next.length) h += `<div class="fnote">이 개념의 첫 도입 단원입니다 — 학생의 일상 경험에서 출발하세요.</div>`;
-  else if(!u.prev.length) h += `<div class="fnote">⭐ 선수 단원이 없는 첫 도입 단원입니다.</div>`;
-  h += `</div>`;
-
-  // 2) 여기까지만 (범위 제한)
-  const lim = u.limits || [], foc = u.focus || [], gui = u.guide || [];
-  if(lim.length){
-    h += `<div class="sBlk"><h4>⚠️ 여기까지만 — 교육과정이 정한 범위</h4>
-      <ul class="limitBox">${lim.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
-  } else if(foc.length){
-    h += `<div class="sBlk"><h4>◎ 무엇에 중점을 둘까</h4>
-      <ul class="limitBox focusBox">${foc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
-  } else if(gui.length){
-    h += `<div class="sBlk"><h4>📖 지도 시 유의점</h4>
-      <ul class="limitBox focusBox">${gui.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
-  }
-
-  // 3) 성취기준 요약
-  h += `<div class="sBlk"><h4>✅ 성취기준 ${u.standards.length}개 <span style="font-weight:400">(누르면 전문)</span></h4>` +
-    u.standards.map(s=>`<div class="sStd" onclick="this.querySelector('span.t').textContent=${JSON.stringify(s.text)}" style="--ac:${a.color}">
-      <span class="qcode">${s.code}</span><span class="t">${esc(briefStd(s.text))}</span></div>`).join('') + `</div>`;
-
-  // 4) 도달 기준 (성취수준 C)
-  const L = LEVELS[u.id];
-  if(L && L.area && L.area.C && L.area.C['지식·이해']){
-    h += `<div class="sBlk"><h4>🎯 이 정도면 도달 (성취수준 C · 보통)</h4>
-      <div class="goalBox">${L.area.C['지식·이해']}</div></div>`;
-  }
-
-  // 5) 바로가기
-  const it = ITEMS[u.id];
-  h += `<div class="sBlk"><h4>바로가기</h4><div class="qtools">
-    ${it?`<button onclick="setMode(false);setTimeout(()=>jump('sec-q'),60)">🩺📝 예시 문항 ${it.diag.items.length+it.form.items.length}개</button>`:''}
-    <button onclick="setMode(false)">📖 자세히 보기</button>
-  </div></div>`;
-  return h;
-}
-function sChip(id, cls){
-  const t = byId[id];
-  return `<button class="sChip ${cls}" onclick="select('${id}')"><small>${gLabel(t)}</small>${esc(t.title)}</button>`;
-}
-function setMode(v){ simple = v; LS.set('simple', v); if(selected) renderPanel(byId[selected]); }
 /* 현장 지식 기여: 구글 폼이 설정돼 있으면 단원을 미리 채워 열고, 없으면 메일로 */
 function contribute(){
   const u = byId[selected];
@@ -2805,13 +2813,15 @@ function contribute(){
 function jump(id){
   const el = document.getElementById(id);
   if(!el) return;
-  syncStick();                     // 고정 헤더에 제목이 가리지 않도록 여백을 먼저 맞춘다
+  syncStick();                     // 고정된 탭 줄에 제목이 가리지 않도록 여백을 먼저 맞춘다
+  tocPin = id; clearTimeout(tocPinTimer); tocPinTimer = setTimeout(()=>{ tocPin = null; spyToc(); }, 900);
+  spyToc();
   el.scrollIntoView({behavior:'smooth', block:'start'});
 }
-/* .pTop이 sticky라 섹션 제목이 그 밑에 깔린다. 헤더 높이를 재서 scroll-margin으로 넘겨준다. */
+/* 탭 줄(.uNav)이 sticky라 구역 제목이 그 밑에 깔린다. 높이를 재서 scroll-margin으로 넘겨준다. */
 function syncStick(){
-  const top = document.querySelector('.pTop'), brief = document.getElementById('brief');
-  if(top && brief) brief.style.setProperty('--stick', (top.getBoundingClientRect().height + 14) + 'px');
+  const nav = document.querySelector('.uNav'), brief = document.getElementById('brief');
+  if(nav && brief) brief.style.setProperty('--stick', (nav.getBoundingClientRect().height + 14) + 'px');
 }
 window.addEventListener('resize', syncStick);
 
@@ -2951,7 +2961,7 @@ function copySelfCheck(uid){
   copyText(lines.join('\n'), '📋 체크리스트를 복사했습니다!');
 }
 function copyLink(){
-  const url = location.href.split('#')[0] + '#u=' + selected;
+  const url = location.href.split('#')[0] + uHash(selected);
   copyText(url, '🔗 이 단원 링크를 복사했습니다!');
 }
 
@@ -3000,22 +3010,24 @@ function copyMisc(){
 }
 
 /* ---------- 성취수준 (KICE) ---------- */
-function renderLevels(u, a){
+function levelsCard(u){
   const L = LEVELS[u.id];
   if(!L){
-    return `<section class="blk d-only brAnim" id="sec-lv" style="--ac:${a.color}"><h3>성취수준</h3>
+    return `<div class="bCard"><h3>성취수준</h3>
       <div class="notice">초등학교는 국가 수준의 <b>성취기준별 성취수준</b>이 개발·보급되지 않아 표시할 자료가 없습니다.
-      (중학교·고등학교 단원에는 A~E 5수준이 들어 있습니다.)</div></section>`;
+      (중학교·고등학교 단원에는 A~E 5수준이 들어 있습니다.)</div></div>`;
   }
-  let h = `<section class="blk lvblk d-only brAnim" id="sec-lv" style="--ac:${a.color}"><h3>성취수준 <span style="font-weight:400;color:var(--sub);font-size:12px">· KICE 국가 기준 A~E</span></h3>`;
+  let h = `<div class="bCard"><h3>성취수준 <span class="cnt">KICE 국가 기준 A~E</span></h3>`;
 
   if(L.area){
+    // 처음에는 보통 수준인 C를 펴 둔다 (도달 기준으로 가장 먼저 찾는 수준)
+    const first = L.area.C ? 'C' : LV.find(l=>L.area[l]);
     h += `<div class="qsrc">📌 <b>영역(단원) 단위</b> 성취수준 — 학기말 종합 판정·평가계획 기술용</div>`;
-    h += `<div class="lvtabs">` + LV.map((l,i)=>
-      `<button class="lvtab${i===0?' on':''}" data-lv="${l}" onclick="pickLv(this,'${u.id}')">${l}</button>`).join('') + `</div>`;
+    h += `<div class="lvtabs">` + LV.map(l=>
+      `<button class="lvtab${l===first?' on':''}" data-lv="${l}" onclick="pickLv(this,'${u.id}')">${l}${l==='C'?'<small>보통</small>':''}</button>`).join('') + `</div>`;
     for(const l of LV){
       if(!L.area[l]) continue;
-      h += `<div class="lvpane" data-lv="${l}"${l==='A'?'':' hidden'}>
+      h += `<div class="lvpane" data-lv="${l}"${l===first?'':' hidden'}>
         <div class="lvhead"><span class="lvbadge lv-${l}">${l}</span><span class="lvpct">${LV_PCT[l]}</span></div>` +
         Object.entries(L.area[l]).map(([cat,txt])=>
           `<div class="lvcat"><b>${CAT_ICON[cat]||'•'} ${cat}</b><p>${txt}</p></div>`).join('') +
@@ -3035,7 +3047,7 @@ function renderLevels(u, a){
     }
     h += `<div class="qtools"><button onclick="copyLevels()">📋 성취수준 복사 (평가계획서용)</button></div>`;
   }
-  return h + `</section>`;
+  return h + `</div>`;
 }
 function pickLv(btn, uid){
   const sec = btn.closest('section');
@@ -3068,32 +3080,32 @@ function copyLevels(){
 }
 
 /* ---------- 예시 문항 ---------- */
-function renderItems(u, a){
+function itemSecs(u){
   const it = ITEMS[u.id];
   if(!it){
-    return `<section class="blk d-only brAnim" id="sec-q" style="--ac:${a.color}"><h3>예시 문항</h3>
+    return [{id:'sec-q', toc:'예시 문항', html:`<div class="bCard"><h3>예시 문항</h3>
       <div class="notice">이 단원의 <b>미리 만들어 둔 예시 문항</b>은 아직 준비 중입니다.
-      아래 <b>AI 문항 도우미</b> 버튼으로 지금 바로 생성할 수 있어요.</div></section>`;
+      아래 <b>AI 문항 도우미</b> 버튼으로 지금 바로 생성할 수 있어요.</div></div>`}];
   }
-  let h = '';
+  const out = [];
   if(it.diag){
-    h += `<section class="blk d-only brAnim" id="sec-q" style="--ac:${a.color}"><h3>🩺 진단평가 예시 문항 <span style="font-weight:400;color:var(--sub);font-size:12px">· 수업 전 선수학습 확인</span></h3>
+    out.push({id:'sec-q', toc:'진단 문항', html:`<div class="bCard"><h3>🩺 진단평가 예시 문항 <span class="cnt">${it.diag.items.length}문항 · 수업 전 선수학습 확인</span></h3>
       <div class="qsrc">📌 출제 근거: ${it.diag.from}</div>` +
       it.diag.items.map((q,i)=>qCard(q, i+1)).join('') +
       `<div class="qtools">
         <button onclick="copyItems('diag')">📋 문항 복사</button>
         <button onclick="toggleAns(this)">🙈 정답·해설 숨기기</button>
-      </div></section>`;
+      </div></div>`});
   }
   if(it.form){
-    h += `<section class="blk d-only brAnim" style="--ac:${a.color}"><h3>📝 형성평가 예시 문항 <span style="font-weight:400;color:var(--sub);font-size:12px">· 수준별(하·중·상)</span></h3>` +
+    out.push({id:'sec-form', toc:'형성 문항', html:`<div class="bCard"><h3>📝 형성평가 예시 문항 <span class="cnt">${it.form.items.length}문항 · 수준별(하·중·상)</span></h3>` +
       it.form.items.map((q,i)=>qCard(q, i+1)).join('') +
       `<div class="qtools">
         <button onclick="copyItems('form')">📋 문항 복사</button>
         <button onclick="toggleAns(this)">🙈 정답·채점기준 숨기기</button>
-      </div></section>`;
+      </div></div>`});
   }
-  return h;
+  return out;
 }
 function qCard(q, no){
   const lv = q.level ? `<span class="qlv qlv-${q.level}">${q.level}</span>` : '';
@@ -3131,10 +3143,6 @@ function copyItems(kind){
     t += '\n';
   });
   copyText(t, `📋 ${label} 예시 문항을 복사했습니다!`);
-}
-function fcard(id, cls){
-  const t = byId[id];
-  return `<button class="fcard ${cls}" onclick="select('${id}')"><small>${gLabel(t)}</small>${esc(t.title)}</button>`;
 }
 /* ---------- AI 프롬프트 ---------- */
 function stdLines(u){ return u.standards.map(s=>`- [${s.code}] ${s.text}`).join('\n'); }
@@ -3238,10 +3246,14 @@ document.getElementById('selArea').innerHTML =
 function applyHash(){
   const h = location.hash || '';
   const mu = h.match(/u=([^&]+)/);
-  if(mu && byId[decodeURIComponent(mu[1])]){ select(decodeURIComponent(mu[1])); return; }
+  if(mu && byId[decodeURIComponent(mu[1])]){
+    const mt = h.match(/[#&]t=([a-z]+)/);
+    select(decodeURIComponent(mu[1]), mt ? mt[1] : 'prep');
+    return;
+  }
   const ma = h.match(/area=([^&]*)/);
   if(ma){ goMap(ma[1] ? decodeURIComponent(ma[1]) : null); return; }
-  if(/#map/.test(h)){ goMap(undefined); return; }
+  if(/#map\b/.test(h)){ goMap(undefined); return; }
   goHub();
 }
 window.addEventListener('popstate', ()=>{ routing = true; applyHash(); routing = false; });

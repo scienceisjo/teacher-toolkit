@@ -1,6 +1,6 @@
 // 탐구 근거 연결: 붙은 문장이 전부 문서 원문 그대로인지 + 화면 노출
 const { boot, reporter } = require('./harness');
-const { B } = boot('DATA,byId,TAMGU,briefSimple,AREA_BY');
+const { B } = boot('DATA,byId,TAMGU,unitHtml,AREA_BY');
 const { ok, done } = reporter();
 const U = B.DATA.units, TL = B.TAMGU;
 
@@ -41,7 +41,7 @@ ok(linkOnly === 0, `단순 연계 안내를 유의사항으로 붙인 것 ${link
 let shown = 0, expandable = 0;
 for (const u of U) {
   if (!u.tamgu || !u.tamgu.length) continue;
-  const h = B.briefSimple(u, B.AREA_BY[u.area]);
+  const h = B.unitHtml(u, B.AREA_BY[u.area]);
   if (/교육과정 제시 탐구 활동/.test(h)) shown++;
   expandable += (h.match(/class="tgBody"/g) || []).length;
 }

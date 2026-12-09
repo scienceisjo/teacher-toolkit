@@ -1,6 +1,6 @@
 // 학생 자가 점검: 데이터 완결성 + 화면 노출 + 복사
 const { boot, reporter } = require('./harness');
-const { B, html } = boot('DATA,byId,SELFCHK,briefSimple,AREA_BY,copySelfCheck');
+const { B, html } = boot('DATA,byId,SELFCHK,unitHtml,AREA_BY,copySelfCheck');
 const { ok, done } = reporter();
 const U = B.DATA.units, SC = B.SELFCHK;
 
@@ -47,7 +47,7 @@ ok(basisBad === 0, `근거 표기가 실제와 어긋난 단원 ${basisBad}개`)
 // 화면에 실제로 나오는지
 let shown = 0, noBox = 0;
 for (const u of U) {
-  const h = B.briefSimple(u, B.AREA_BY[u.area]);
+  const h = B.unitHtml(u, B.AREA_BY[u.area]);
   if (/학생 자가 점검/.test(h)) shown++;
   const boxes = (h.match(/class="bx"/g) || []).length;
   if (SC[u.id] && boxes !== SC[u.id].items.length) noBox++;

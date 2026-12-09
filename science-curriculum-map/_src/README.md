@@ -8,7 +8,7 @@
 1. 화면은 `app_template.html`, 내용은 `*.json` 을 고친다.
 2. `python build.py` 로 `../index.html` 을 다시 만든다.
    배포본을 건드리지 않고 비교만 하려면 `python build.py 다른경로.html`.
-3. `검증스크립트/README.md` 의 16개 점검과 `python audit_links.py` 를 돌린다.
+3. `검증스크립트/README.md` 의 17개 점검과 `python audit_links.py` 를 돌린다.
 4. 전부 통과하면 `index.html` 과 고친 원본을 함께 커밋한다.
 
 ## 파일

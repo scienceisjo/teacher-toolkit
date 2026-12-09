@@ -1,7 +1,7 @@
 // 과정·기능/가치·태도: 원문 대조 + 관찰 문장이 '어느 단원에나 붙는 말'이 아닌지
 const fs = require('fs');
 const { boot, reporter } = require('./harness');
-const { B } = boot('DATA,byId,CS,briefSimple,AREA_BY,copyObserve');
+const { B } = boot('DATA,byId,CS,unitHtml,AREA_BY,copyObserve');
 const { ok, done } = reporter();
 const U = B.DATA.units;
 
@@ -72,7 +72,7 @@ ok(vague === 0, `언제 보는지가 두루뭉술한 문장 ${vague}건`);
 // 8) 화면 노출
 let card = 0, obBox = 0, copy = 0;
 for (const u of U) {
-  const h = B.briefSimple(u, B.AREA_BY[u.area]);
+  const h = B.unitHtml(u, B.AREA_BY[u.area]);
   if (/이 단원의 과정·기능/.test(h)) card++;
   if (/수업에서 이런 모습을 봅니다/.test(h)) obBox++;
   if (h.includes(`copyObserve('${u.id}')`)) copy++;
@@ -82,9 +82,9 @@ ok(obBox === U.length, `관찰 문장 상자 ${obBox}/${U.length}`);
 ok(copy === U.length, `복사 버튼 ${copy}/${U.length}`);
 
 // 9) 원문이 아닌 부분을 원문인 척하지 않는가
-const h1 = B.briefSimple(U[0], B.AREA_BY[U[0].area]);
+const h1 = B.unitHtml(U[0], B.AREA_BY[U[0].area]);
 ok(/AI 초안/.test(h1), '관찰 문장이 AI 초안임을 밝힘');
-ok(/여기만 원문이 아닙니다/.test(h1), '어디까지가 원문인지 명시');
+ok(/이 문장들은 원문이 아닙니다/.test(h1), '어디까지가 원문인지 명시');
 
 // 10) 복사가 터지지 않는가
 let boom = 0;

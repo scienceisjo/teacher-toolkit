@@ -19,7 +19,7 @@ const ctx={console,setTimeout:(f)=>f&&f(),clearTimeout:()=>{},requestAnimationFr
   window:{addEventListener(){},innerWidth:1400},navigator:{clipboard:{writeText:()=>Promise.resolve()}}};
 ctx.window=Object.assign(ctx.window,ctx); vm.createContext(ctx);
 vm.runInContext(js+`
-;globalThis.__B={DATA,byId,LEVELS,LINKS,renderLineage,renderPanel,briefSimple,AREA_BY,
+;globalThis.__B={DATA,byId,LEVELS,LINKS,renderLineage,renderPanel,unitHtml,AREA_BY,
   setRail,syncStick,jump,select,ITEMS,insightsOf,linkInfo,
   get EDGES(){return EDGES}, get railW(){return railW}};`,ctx);
 const B=ctx.__B;
@@ -33,7 +33,7 @@ ok(t.includes('에너지로 전환되는 원리를 파악하고'),'문제의 문
 
 // ② 한눈에 = 문장 목록
 const u=B.byId['h2-02'];
-const s=B.briefSimple(u,B.AREA_BY[u.area]);
+const s=B.unitHtml(u,B.AREA_BY[u.area]);
 const li=(s.match(/<li>/g)||[]).length;
 ok(s.includes('bigList')&&li>=4,`한눈에 목록화 (문장 ${li}개)`);
 ok(s.includes('성취수준 <b>A(지식·이해)</b>'),'출처·수준 표기 추가');

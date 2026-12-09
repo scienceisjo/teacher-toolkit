@@ -17,7 +17,7 @@ DEST = (os.path.abspath(sys.argv[1]) if len(sys.argv) > 1
 data = json.load(open(os.path.join(HERE, 'curriculum.json'), encoding='utf-8'))
 unit_ids = {u['id'] for u in data['units']}
 
-# ---------- 간단히 보기용: "여기까지만"(범위 제한) 문장 자동 추출 ----------
+# ---------- 수업 준비 탭의 범위 카드용: "여기까지만"(범위 제한) 문장 자동 추출 ----------
 import re
 LIMIT_STRICT = re.compile(r'[^.]*?(?:다루지\s*않|다루지는\s*않|포함하지\s*않|제외하|지양)[^.]*\.')
 LIMIT_SOFT   = re.compile(
@@ -241,7 +241,7 @@ for u in data['units']:
     elif u['focus']: nfoc += 1
     elif u['guide']: ngui += 1
     else: nnone += 1
-print(f'간단히보기 범위 안내: 제한 {nlim} / 중점 {nfoc} / 해설대체 {ngui} / 없음 {nnone}단원')
+print(f'범위 카드 안내: 제한 {nlim} / 중점 {nfoc} / 해설대체 {ngui} / 없음 {nnone}단원')
 
 items = {}
 for f in sorted(glob.glob(os.path.join(HERE, 'items_*.json'))):

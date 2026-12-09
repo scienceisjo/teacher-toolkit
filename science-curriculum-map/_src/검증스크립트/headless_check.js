@@ -2,8 +2,8 @@
 const { boot, reporter } = require('./harness');
 const { B, els } = boot(
   'DATA,byId,ITEMS,LEVELS,LINKS,INSIGHTS,HOOKS,REALLIFE,renderLineage,renderPanel,' +
-  'briefSimple,preCheck,AREA_BY,linkInfo,insightsOf,unitMiscons,miscList,renderHub,' +
-  'goHub,goMap,select,clearSel,setMode,buildMap,setArea,setCol,setYear,clearFilters'
+  'unitHtml,preCheck,AREA_BY,linkInfo,insightsOf,unitMiscons,miscList,renderHub,' +
+  'goHub,goMap,select,clearSel,setTab,buildMap,setArea,setCol,setYear,clearFilters'
 );
 const { ok, done } = reporter();
 const U = B.DATA.units;
@@ -35,11 +35,11 @@ let errL = 0, errP = 0, errB = 0;
 for (const u of U) {
   try { B.renderLineage(u); } catch (e) { errL++; if (errL === 1) console.log('   renderLineage:', u.id, e.message); }
   try { B.renderPanel(u); }   catch (e) { errP++; if (errP === 1) console.log('   renderPanel:', u.id, e.message); }
-  try { B.briefSimple(u, B.AREA_BY[u.area]); } catch (e) { errB++; if (errB === 1) console.log('   briefSimple:', u.id, e.message); }
+  try { B.unitHtml(u, B.AREA_BY[u.area]); } catch (e) { errB++; if (errB === 1) console.log('   unitHtml:', u.id, e.message); }
 }
 ok(errL === 0, `renderLineage ${U.length - errL}/${U.length}`);
 ok(errP === 0, `renderPanel ${U.length - errP}/${U.length}`);
-ok(errB === 0, `briefSimple ${U.length - errB}/${U.length}`);
+ok(errB === 0, `unitHtml ${U.length - errB}/${U.length}`);
 
 // 연계 요약 — 모든 연결에 설명이 있는지
 let tot = 0, noWhy = 0;
