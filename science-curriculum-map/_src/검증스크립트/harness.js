@@ -22,6 +22,7 @@ function makeEl() {
     querySelector: () => null, querySelectorAll: () => [],
     addEventListener() {}, removeEventListener() {}, dispatchEvent() {},
     setAttribute(k, v) { this['_' + k] = v; }, getAttribute(k) { return this['_' + k]; },
+    removeAttribute(k) { delete this['_' + k]; }, blur() {}, select() {},
     getBoundingClientRect: () => ({ top: 0, left: 0, width: 390, height: 120, bottom: 120, right: 390 }),
     scrollIntoView() {}, focus() {}, appendChild() {}, closest: () => null, contains: () => false,
   };

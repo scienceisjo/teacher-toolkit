@@ -36,7 +36,7 @@ header h1{font-size:18px; line-height:1.3; letter-spacing:-.3px; white-space:now
 header h1 .spiral{display:inline-block; margin:0 4px 0 0; line-height:1}
 header .tagline{font-size:12px; color:#6b7280; white-space:nowrap}
 body:not(.v-hub) header .tagline{display:none}
-.hSearch{display:flex; align-items:center; gap:8px; flex:1 1 240px; max-width:440px; min-width:0}
+.hSearch{display:flex; align-items:center; gap:8px; flex:1 1 240px; max-width:440px; min-width:150px; position:relative}
 .hTools{display:flex; align-items:center; gap:6px; margin-left:auto; flex:none}
 header .hbtn{display:inline-flex; align-items:center; min-height:34px; text-decoration:none; flex:none}
 /* 담당 학년 프리셋 + 도구 버튼 */
@@ -54,6 +54,68 @@ select.hbtn{appearance:auto; padding:6px 8px}
 #q:focus{border-color:var(--blue)}
 #qCount{font-size:12px; color:#6b7280; white-space:nowrap; flex:none}
 #qCount:empty{display:none}
+#findBtn{display:none}
+/* ---------- 검색 결과: 검색창 바로 아래에 뜨는 목록 ---------- */
+#sPanel{
+  position:absolute; top:calc(100% + 8px); left:0; width:620px; max-height:640px; z-index:40;
+  display:flex; flex-direction:column; overflow:hidden; text-align:left;
+  background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 14px 40px rgba(0,0,0,.18);
+}
+#sPanel[hidden]{display:none}
+.sHead{padding:11px 16px 4px; font-size:12.5px; color:#6b7280}
+.sHead b{color:var(--ink)}
+.sGrp{display:flex; gap:6px; padding:6px 12px 10px; overflow-x:auto; scrollbar-width:none; border-bottom:1px solid var(--line); flex:none}
+.sGrp::-webkit-scrollbar{display:none}
+.sGrp button{
+  flex:none; display:inline-flex; align-items:center; gap:5px; min-height:30px; padding:3px 11px; border-radius:15px;
+  border:1.5px solid var(--line); background:#fff; font:inherit; font-size:12.5px; color:var(--ink); cursor:pointer; white-space:nowrap;
+}
+.sGrp button small{font-size:11px; color:#868e96}
+.sGrp button.on{background:#212529; border-color:#212529; color:#fff}
+.sGrp button.on small{color:#ced4da}
+.sGrp button:disabled{opacity:.4; cursor:default}
+.sList{overflow-y:auto; overscroll-behavior:contain; padding:4px 6px 8px}
+.sUnit{padding:4px 0}
+.sUnit + .sUnit{border-top:1px solid #f1f3f5}
+.sOpt{
+  display:flex; align-items:baseline; gap:8px; width:100%; padding:7px 10px; border:0; border-radius:8px;
+  background:none; font:inherit; color:var(--ink); text-align:left; cursor:pointer;
+}
+.sOpt:hover, .sOpt.act{background:#f1f3f5}
+.sU{align-items:center; font-size:14px}
+.sU i{width:10px; height:10px; border-radius:50%; flex:none}
+.sU b{font-weight:700; min-width:0}
+.sU .sG{font-size:12px; color:#6b7280; white-space:nowrap}
+.sU .sN{margin-left:auto; font-size:11.5px; color:#868e96; white-space:nowrap}
+.sHit{font-size:13px; line-height:1.55; padding-left:28px}
+.sK{flex:none; min-width:62px; text-align:center; font-size:11px; font-weight:700; padding:1px 7px; border-radius:10px; background:#eef1f4; color:#495057; white-space:nowrap}
+.sK.g-mis{background:#fff0f0; color:#c92a2a}
+.sK.g-tamgu{background:#e7f5ff; color:#1864ab}
+.sK.g-idea{background:#fff9db; color:#7a5600}
+.sK.g-item{background:#ebfbee; color:#2b8a3e}
+.sT{min-width:0; color:#495057; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.sT i{font-style:normal; font-weight:700; color:#868e96; font-size:11.5px}
+.sT .sLead{color:#868e96}
+.sT em{font-style:normal; font-weight:700; color:var(--ink); font-size:12px}
+#sPanel mark{background:#ffec99; color:inherit; border-radius:2px}
+.sMore{
+  display:block; margin:0 0 2px 28px; padding:5px 10px; border:0; background:none; border-radius:8px;
+  font:inherit; font-size:12.5px; color:#1971c2; cursor:pointer;
+}
+.sMore:hover{background:#e7f5ff}
+.sEmpty{padding:16px 18px 18px; font-size:13.5px; color:#495057; line-height:1.7}
+.sEmpty b{color:var(--ink)}
+.sEmpty p{margin-top:10px; font-size:12.5px; color:#6b7280}
+.sEx{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.sEx button{
+  min-height:32px; padding:4px 12px; border-radius:16px; border:1.5px solid var(--line); background:#fff;
+  font:inherit; font-size:13px; color:var(--ink); cursor:pointer;
+}
+.sEx button:hover{border-color:#868e96; background:var(--bg)}
+/* 검색 결과를 눌러 도착한 자리: 잠깐 노랗게 */
+.hitSpot{scroll-margin-top:calc(var(--stick,100px) + 6px); animation:hitSpot 2.4s ease-out}
+@keyframes hitSpot{0%,40%{background-color:#fff3bf; box-shadow:0 0 0 4px #fff3bf} 100%{box-shadow:0 0 0 4px transparent}}
+@media print{ #sPanel{display:none !important} }
 /* ---------- 지도 위 한 줄: 볼 범위 고르기 (영역 · 학년 · 고교 갈래) ---------- */
 .legend{display:flex; gap:4px; flex-wrap:nowrap}
 .legend button, .yrBtn, .fbtn{
@@ -84,8 +146,9 @@ body.v-hub #hubView{display:block}
 body:not(.v-map) #browseView{display:none}
 #focusView{flex:1; display:flex; overflow:hidden}
 body:not(.v-focus) #focusView{display:none !important}
-/* 허브에서는 지도용 헤더 도구를 감춤 */
-body.v-hub .hSearch, body.v-hub #miscBtn{display:none}
+/* 허브에서는 지도용 헤더 도구를 감춤 (검색은 어느 화면에나 둔다) */
+body.v-hub #miscBtn{display:none}
+@media (max-width:1000px){ header .tagline{display:none} }
 body.v-hub #homeBtn{display:none}
 #homeBtn{font-weight:700}
 
@@ -945,14 +1008,19 @@ details li.linkline{background:#fff9db; border-radius:8px; padding:6px 8px; list
 @media (max-width:640px){
   .hubWrap{padding:20px 16px 40px}
   .hubHead h2{font-size:20px}
-  /* 머리글: 첫 줄에 제목과 아이콘 단추, 지도에서만 둘째 줄에 검색 */
+  /* 머리글: 첫 줄에 제목과 아이콘 단추, 둘째 줄에 검색. 단원 화면에서는 🔍 단추를 눌러야 검색 줄이 나온다 */
   header{flex-wrap:wrap; gap:8px; padding:8px 12px}
   .hMain{flex:1 1 0; order:1; gap:8px}
   header h1{font-size:16px}
   header .tagline{display:none}
   .hTools{order:2; margin-left:0}
   .hSearch{order:3; flex:1 1 100%; max-width:none}
-  body.v-focus .hSearch{display:none}
+  body.v-focus:not(.sShow) .hSearch{display:none}
+  body.v-focus #findBtn{display:inline-flex}
+  body.v-focus.sShow #findBtn{background:#212529; border-color:#212529}
+  .sHit{padding-left:10px}
+  .sMore{margin-left:10px}
+  .sK{min-width:0}
   header .hbtn{min-width:38px; min-height:38px; padding:0 9px; justify-content:center; font-size:15px}
   header .hbtn .lb{display:none}
   body:not(.v-hub) #aboutBtn{display:none}
@@ -1202,11 +1270,14 @@ footer#app-credit{flex:none}
     <span class="tagline">2022 개정 · 초3 ~ 고3 전 과정</span>
     <button class="hbtn" id="homeBtn" onclick="goHub()" title="첫 화면으로" aria-label="첫 화면으로">🏠<span class="lb"> 허브</span></button>
   </div>
-  <div class="hSearch" role="search">
-    <input id="q" type="search" aria-label="단원 검색" placeholder="단원명·성취기준 코드·키워드 검색 (예: 빛, 4과01, 밀도)">
+  <div class="hSearch" id="sBox" role="search">
+    <input id="q" type="search" autocomplete="off" aria-label="검색" role="combobox" aria-expanded="false" aria-controls="sPanel"
+           aria-autocomplete="list" placeholder="단원, 코드, 낱말로 찾기 (예: 밀도, 9과10)">
     <span id="qCount"></span>
+    <div id="sPanel" role="listbox" aria-label="검색 결과" hidden></div>
   </div>
   <div class="hTools">
+    <button class="hbtn" id="findBtn" onclick="toggleFind()" title="검색" aria-label="검색">🔍</button>
     <button class="hbtn" id="miscBtn" onclick="openMisc()" title="모든 단원의 오개념 지도 포인트를 한 번에" aria-label="오개념 모아보기">⚠️<span class="lb"> 오개념</span></button>
     <button class="hbtn" id="tipBtn" onclick="openTip()" title="이 지도의 핵심 사용법" aria-label="사용법">❓<span class="lb"> 사용법</span></button>
     <a class="hbtn" id="aboutBtn" href="about/" title="이 지도 소개 · 함께 만들기" aria-label="소개">🤝<span class="lb"> 소개</span></a>
@@ -1216,7 +1287,7 @@ footer#app-credit{flex:none}
 <div id="main">
   <!-- 허브: 첫 화면. 저작권 줄과 방문자 수는 여기에만 둔다. -->
   <div id="hubView"><div class="hubWrap" id="hubBody"></div>
-    <footer id="app-credit" style="width:100%;box-sizing:border-box;margin:0;padding:10px 12px;text-align:center;font-size:12.5px;line-height:1.6;color:#8a8f98;font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;border-top:1px solid rgba(128,128,128,.25);background:#fff;">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-12-09</span></footer>
+    <footer id="app-credit" style="width:100%;box-sizing:border-box;margin:0;padding:10px 12px;text-align:center;font-size:12.5px;line-height:1.6;color:#8a8f98;font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;border-top:1px solid rgba(128,128,128,.25);background:#fff;">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-12-21</span></footer>
   </div>
   <!-- 탐색 모드: 지도 전체 폭 -->
   <div id="browseView">
@@ -1311,6 +1382,7 @@ footer#app-credit{flex:none}
       <li><span class="n">2</span>단원을 누르면 지도가 사라지고 <b>연계된 단원만</b> 개념도로 남습니다.</li>
       <li><span class="n">3</span><b>선을 누르면</b> 두 단원이 무엇으로 이어지는지 뜹니다. 칸을 누르면 그 단원으로 갑니다.</li>
       <li><span class="n">4</span>왼쪽 <b>⇤</b>로 개념도를 접거나, 가운데 경계를 끌어 좌우 비율을 바꿀 수 있습니다.</li>
+      <li><span class="n">5</span>위쪽 <b>검색창</b>에 낱말을 넣으면 단원 이름뿐 아니라 오개념, 탐구, 문항에서도 찾습니다. 결과를 누르면 그 자리로 갑니다.</li>
     </ol>
     <div id="tipFoot">
       <label><input type="checkbox" id="tipNever"> 다시 보지 않기</label>
@@ -1469,6 +1541,7 @@ function goMap(area){
   setView('map');
   buildMap();
   document.getElementById('wires').innerHTML = '';
+  applyDim();
   nav(fArea ? '#area=' + fArea : '#map');
 }
 
@@ -1902,8 +1975,7 @@ function refresh(){
   buildMap();
   if(selected && document.querySelector(`.st[data-id="${selected}"]`)) select(selected);
   else { document.getElementById('wires').innerHTML=''; }
-  const qEl2 = document.getElementById('q');
-  if(qEl2.value.trim()) qEl2.dispatchEvent(new Event('input'));
+  applyDim();   // 지도를 다시 그렸으니 검색에 걸린 단원 표시도 다시 입힌다
 }
 function pill(u, compact){
   const c = AREA_BY[u.area].color;
@@ -1931,8 +2003,8 @@ function select(id, tab){
 function clearSel(){
   selected = null;
   setView('map');
-  document.querySelectorAll('.st').forEach(b=>b.className=baseCls(b));
   document.getElementById('wires').innerHTML='';
+  applyDim();
   nav(fArea ? '#area=' + fArea : '#map');
 }
 /* 계보 = 개념도 (노드-엣지 그래프 + 연계 요약) */
@@ -2379,6 +2451,7 @@ function goSec(tab, id){ setTab(tab); requestAnimationFrame(()=>jump(id)); }
 
 /* ---------- 구역 목차: 지금 보고 있는 구역에 표시 ---------- */
 let tocPin = null, tocPinTimer = null, spyRaf = 0;
+let tocPick = null;   // 목차나 검색 결과로 고른 구역. 두 구역이 한 줄에 나란히 있을 때 어느 쪽을 표시할지 여기서 정한다
 function spyToc(){
   const nav = document.querySelector('.uNav'), toc = document.querySelector(`.uToc[data-tab="${uTab}"]`);
   if(!nav || !toc) return;
@@ -2388,7 +2461,13 @@ function spyToc(){
   if(tocPin && secs.some(s=>s.id===tocPin)) cur = tocPin;   // 목차를 눌러 이동하는 동안은 누른 구역을 그대로 표시
   else {
     const line = nav.getBoundingClientRect().bottom + 24;
-    for(const s of secs) if(s.getBoundingClientRect().top <= line) cur = s.id;
+    let top = null;
+    for(const s of secs){                      // 한 줄에 나란히 있으면 왼쪽 구역을 고른다
+      const t = s.getBoundingClientRect().top;
+      if(t <= line && (top === null || t > top + 2)){ cur = s.id; top = t; }
+    }
+    const pick = tocPick && secs.find(s=>s.id===tocPick);
+    if(pick && top !== null && Math.abs(pick.getBoundingClientRect().top - top) <= 2) cur = tocPick;   // 직접 고른 쪽이 같은 줄이면 그쪽
     const sc = briefScroller();
     // 맨 아래까지 내렸는데 마지막 구역이 짧아 탭 줄에 닿지 못하는 경우
     if(sc && sc.scrollTop > 0 && sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2) cur = secs[secs.length-1].id;
@@ -2814,7 +2893,7 @@ function jump(id){
   const el = document.getElementById(id);
   if(!el) return;
   syncStick();                     // 고정된 탭 줄에 제목이 가리지 않도록 여백을 먼저 맞춘다
-  tocPin = id; clearTimeout(tocPinTimer); tocPinTimer = setTimeout(()=>{ tocPin = null; spyToc(); }, 900);
+  tocPin = tocPick = id; clearTimeout(tocPinTimer); tocPinTimer = setTimeout(()=>{ tocPin = null; spyToc(); }, 900);
   spyToc();
   el.scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -3203,35 +3282,369 @@ function toast(msg){
 }
 
 /* ---------- 검색 ---------- */
+// 색인 한 줄은 단원 화면의 한 구역에 있는 글 한 덩이다. 결과를 누르면 그 단원의 그 탭, 그 구역으로 간다.
+// 여기 적은 탭과 구역은 unitPanes 가 실제로 그리는 것과 같아야 한다 (chk_search.js 가 108단원 전부를 대조한다).
+const SKIND = {
+  title:{name:'단원',        grp:'doc',   w:100, tab:'prep', sec:''},
+  std:  {name:'성취기준',    grp:'doc',   w:60,  tab:'doc',  sec:'sec-std'},
+  lim:  {name:'범위',        grp:'doc',   w:42,  tab:'prep', sec:'sec-lim'},
+  foc:  {name:'중점',        grp:'doc',   w:38,  tab:'prep', sec:'sec-lim'},
+  gui:  {name:'유의점',      grp:'doc',   w:38,  tab:'prep', sec:'sec-lim'},
+  cs:   {name:'내용 요소',   grp:'doc',   w:36,  tab:'doc',  sec:'sec-cs'},
+  hae:  {name:'해설',        grp:'doc',   w:34,  tab:'doc',  sec:'sec-hae'},
+  gor:  {name:'고려사항',    grp:'doc',   w:30,  tab:'doc',  sec:'sec-gor'},
+  tamgu:{name:'탐구',        grp:'tamgu', w:48,  tab:'prep', sec:'sec-tamgu'},
+  mis:  {name:'오개념',      grp:'mis',   w:46,  tab:'prep', sec:'sec-mis'},
+  hook: {name:'도입 발문',   grp:'idea',  w:26,  tab:'prep', sec:'sec-hook'},
+  real: {name:'실생활 예시', grp:'idea',  w:24,  tab:'prep', sec:'sec-real'},
+  diag: {name:'진단 문항',   grp:'item',  w:22,  tab:'eval', sec:'sec-q'},
+  form: {name:'형성 문항',   grp:'item',  w:22,  tab:'eval', sec:'sec-form'},
+  self: {name:'자가 점검',   grp:'item',  w:14,  tab:'eval', sec:'sec-self'},
+};
+const SGRP = [
+  {id:'all', name:'전체'}, {id:'doc', name:'교육과정'}, {id:'mis', name:'오개념'},
+  {id:'tamgu', name:'탐구'}, {id:'idea', name:'발문과 예시'}, {id:'item', name:'문항'},
+];
+const S_EXAMPLES = ['밀도', '9과10', '광합성 오개념', '중2 전기', '지진 탐구'];
+const S_SHOW = 3;      // 단원마다 먼저 보여 주는 줄 수
+const S_MAX = 96;      // 한 줄에 보여 주는 글자 수 (앞머리를 붙이면 그만큼 줄인다)
+const sNorm = s => String(s).toLowerCase().replace(/\s+/g, '');
+// 문항과 오개념 글에는 <b> 가 섞여 있다. 화면에 찍히는 글자만 남긴다 (수식의 < 는 건드리지 않는다)
+const sPlain = s => String(s == null ? '' : s).replace(/<\/?[a-zA-Z][^>]*>/g, '').trim();
+const sGrade = u => u.year || (DATA.gradeNames || {})[u.grade] || gLabel(u);
+
+let SIDX = null;
+function searchIndex(){
+  if(SIDX) return SIDX;
+  const out = [];
+  DATA.units.forEach((u, ui) => {
+    // 단원 이름, 학년, 영역, 구역 이름은 '어디서 찾을지'를 좁히는 말로 쓴다 (예: 「중2 전기」, 「광합성 오개념」)
+    const ctx = sNorm([u.title, sGrade(u), gLabel(u), (AREA_BY[u.area] || {}).name || ''].join(' '));
+    const add = (k, parts, code) => {
+      const p = parts.map(x => typeof x === 'string' ? {t: sPlain(x)} : {l: x.l, t: sPlain(x.t)}).filter(x => x.t);
+      if(!p.length) return;
+      out.push({u: u.id, ui, k, p, code: code || '',
+        n: sNorm(p.map(x => x.t).join(' ') + ' ' + (code || '')),
+        c: ctx + sNorm(SKIND[k].name)});
+    };
+    add('title', [u.title]);
+    u.standards.forEach(s => add('std', [s.text], s.code));
+    // 범위 구역은 제한 문장이 없으면 중점, 그것도 없으면 유의점을 보여 준다 (unitPanes 와 같은 규칙)
+    const lim = u.limits || [], foc = u.focus || [], gui = u.guide || [];
+    if(lim.length) lim.forEach(x => add('lim', [x]));
+    else if(foc.length) foc.forEach(x => add('foc', [x]));
+    else gui.forEach(x => add('gui', [x]));
+    unitMiscons(u.id).forEach(m => add('mis', [m.text, {l:'확인 개념', t:m.checks}]));
+    const hk = HOOKS[u.id];
+    if(hk && hk.question) add('hook', [hk.question, hk.why || '',
+      hk.material && !/없음/.test(hk.material) ? {l:'준비물', t:hk.material} : '']);
+    u.tamgu.forEach(t => add('tamgu', [t]));
+    (REALLIFE[u.id] || []).forEach(x => add('real', [x.ex, x.link, x.caution || '']));
+    u.haeseol.forEach(x => add('hae', [x.text], x.code));
+    u.goryeo.forEach(x => add('gor', [x]));
+    // 내용 요소는 고교 선택과목에서만 넣는다. 초등과 중학교, 통합과학은 한 갈래의 목록을 여러 단원이 함께 써서
+    // 그 낱말을 가르치지 않는 단원까지 걸린다.
+    const st = strandOf(u);
+    if(st && csOf(u).scope !== 'common') add('cs', st.cols[0] || []);
+    const sc = SELFCHK[u.id];
+    if(sc && sc.items) sc.items.forEach(x => add('self', [x.text], x.code));
+    const it = ITEMS[u.id];
+    if(it && it.diag) it.diag.items.forEach(q => add('diag',
+      [q.q, {l:'선택지', t:(q.choices || []).join(' ')}, {l:'정답', t:q.answer}]));
+    if(it && it.form) it.form.items.forEach(q => add('form',
+      [q.q, {l:'정답', t:q.answer}, {l:'채점 기준', t:q.rubric}], q.code));
+  });
+  return SIDX = out;
+}
+
+// 띄어 쓴 낱말을 모두 담은 줄만 고른다. 낱말 가운데 적어도 하나는 그 줄의 글 안에 있어야 한다.
+function searchRun(q){
+  const toks = String(q).trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if(!toks.length) return null;
+  const hits = [];
+  for(const e of searchIndex()){
+    let inText = false, ok = true;
+    for(const t of toks){
+      if(e.n.includes(t)) inText = true;
+      else if(!e.c.includes(t)){ ok = false; break; }
+    }
+    if(ok && inText) hits.push(e);
+  }
+  return {q: String(q).trim(), toks, hits};
+}
+
+// 단원별로 묶고, 단원 이름과 성취기준에 걸린 단원을 위로 올린다
+function searchGroups(res, grp){
+  const es = grp === 'all' ? res.hits : res.hits.filter(e => SKIND[e.k].grp === grp);
+  const m = new Map();
+  for(const e of es){
+    let s = SKIND[e.k].w;
+    if(e.k === 'title'){
+      const tn = sNorm(e.p[0].t);
+      if(res.toks.some(t => tn.startsWith(t))) s += 20;
+      if(res.toks.join('') === tn) s += 60;
+    }
+    if(e.code && res.toks.some(t => sNorm(e.code).includes(t))) s += (e.k === 'std' ? 60 : 10);
+    if(!m.has(e.u)) m.set(e.u, {u: byId[e.u], ui: e.ui, es: [], best: 0});
+    const g = m.get(e.u);
+    g.es.push({e, s});
+    if(s > g.best) g.best = s;
+  }
+  const units = [...m.values()];
+  // 가장 세게 걸린 줄이 순서를 정하고, 위 세 줄의 무게를 조금 보탠다. 같으면 배우는 순서(초 → 중 → 고)대로.
+  for(const g of units){
+    g.es.sort((a, b) => b.s - a.s);
+    g.score = g.best + g.es.slice(0, 3).reduce((s, x) => s + x.s, 0) / 10;
+  }
+  units.sort((a, b) => b.score - a.score || a.ui - b.ui);
+  return {units, n: es.length};
+}
+
+// 낱말 사이에 띄어쓰기가 끼어 있어도 칠할 수 있게, 글자 사이에 공백을 허용하는 정규식으로 바꾼다
+const sRx = tok => new RegExp([...tok].map(c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*'), 'gi');
+function sMark(t, rxs){
+  const spans = [];
+  for(const rx of rxs){
+    rx.lastIndex = 0;
+    let m;
+    while((m = rx.exec(t))){
+      if(!m[0]){ rx.lastIndex++; continue; }
+      spans.push([m.index, m.index + m[0].length]);
+    }
+  }
+  spans.sort((a, b) => a[0] - b[0]);
+  let out = '', pos = 0;
+  for(const [a, b] of spans){
+    if(b <= pos) continue;
+    const s = Math.max(a, pos);
+    out += esc(t.slice(pos, s)) + '<mark>' + esc(t.slice(s, b)) + '</mark>';
+    pos = b;
+  }
+  return out + esc(t.slice(pos));
+}
+// 한 줄에 보여 줄 글: 낱말이 처음 걸린 덩이를 골라, 걸린 자리 둘레만 잘라 낸다.
+// key 는 단원 화면에서 그 자리를 다시 찾는 데 쓴다.
+function sSnip(e, toks){
+  const rxs = toks.map(sRx);
+  let part = e.p[0], at = -1;
+  for(const p of e.p){
+    let first = -1;
+    for(const rx of rxs){
+      rx.lastIndex = 0;
+      const m = rx.exec(p.t);
+      if(m && (first < 0 || m.index < first)) first = m.index;
+    }
+    if(first >= 0){ part = p; at = first; break; }
+  }
+  const key = sNorm(part.t).slice(0, 28);
+  let t = part.t, pre = '', post = '';
+  if(e.k === 'cs'){ t = e.p.map(x => x.t).join(', '); at = t.indexOf(part.t); }   // 내용 요소는 짧아서 한 줄에 이어 보여 준다
+  // 정답이나 확인 개념처럼 뒤쪽 덩이에 걸렸으면, 무슨 문항·오개념인지 알 수 있게 첫 덩이의 앞머리를 흐리게 붙인다
+  let lead = '';
+  if(part !== e.p[0] && e.k !== 'cs'){
+    const f = e.p[0].t;
+    lead = `<span class="sLead">${esc(f.length > 34 ? f.slice(0, 34) + '…' : f)}</span> `;
+  }
+  const S_LEN = lead ? 60 : S_MAX;
+  if(t.length > S_LEN){
+    let s = at > 30 ? at - 22 : 0;
+    if(s + S_LEN > t.length) s = Math.max(0, t.length - S_LEN);
+    if(s > 0){
+      const sp = t.indexOf(' ', s);          // 낱말 중간에서 끊지 않는다
+      if(sp > 0 && sp < at && sp - s < 12) s = sp + 1;
+      pre = '…';
+    }
+    if(s + S_LEN < t.length) post = '…';
+    t = t.slice(s, s + S_LEN);
+  }
+  return {key, html: (e.code ? `<em>${sMark(e.code, rxs)}</em> ` : '') + lead +
+    (part.l && e.k !== 'cs' ? `<i>${part.l}</i> ` : '') + pre + sMark(t, rxs) + post};
+}
+
 const qEl = document.getElementById('q');
-qEl.addEventListener('input', ()=>{
-  if(document.body.classList.contains('v-focus')) clearSel();
-  const q = qEl.value.trim().toLowerCase().replace(/\s+/g,'');
-  const cnt = document.getElementById('qCount');
-  if(!q){
-    cnt.textContent='';
-    if(selected) select(selected); else document.querySelectorAll('.st').forEach(b=>b.className=baseCls(b));
+const sBox = document.getElementById('sBox'), sPanel = document.getElementById('sPanel');
+let sRes = null;            // 지금 검색 결과 (검색어가 비면 null)
+let sGrp = 'all';           // 결과 위 묶음 고르기 (전체, 교육과정, 오개념, …)
+let sOpts = [];             // 화면에 그린 줄이 가리키는 곳. 누르거나 Enter 를 치면 여기로 간다
+let sAct = -1, sFirst = 0;  // 화살표로 고른 줄, Enter 만 쳤을 때 갈 줄
+const sWide = new Set();    // 「더 보기」를 누른 단원
+
+function renderSearch(){
+  sOpts = []; sAct = -1; sFirst = 0;
+  qEl.removeAttribute('aria-activedescendant');
+  if(!sRes){
+    sPanel.innerHTML = `<div class="sEmpty"><b>이렇게 찾아보세요</b>
+      <div class="sEx">${S_EXAMPLES.map(x => `<button type="button" onclick="setQuery('${x}')">${x}</button>`).join('')}</div>
+      <p>단원 이름, 성취기준, 해설, 범위, 오개념, 탐구, 도입 발문, 실생활 예시, 예시 문항에서 찾습니다.
+         낱말을 띄어 쓰면 그 낱말이 모두 들어간 곳만 나옵니다.</p></div>`;
     return;
   }
-  document.getElementById('wires').innerHTML='';
-  let n=0;
-  document.querySelectorAll('.st').forEach(b=>{
-    const u = byId[b.dataset.id];
-    const hay = (u.title + u.standards.map(s=>s.code+s.text).join('') ).toLowerCase().replace(/\s+/g,'');
-    const hit = hay.includes(q);
-    b.className = baseCls(b) + (hit ? '' : ' dim');
-    if(hit) n++;
+  if(!sRes.hits.length){
+    sPanel.innerHTML = `<div class="sEmpty"><b>찾는 말이 들어간 곳이 없습니다.</b>
+      <p>낱말을 줄이거나 다른 말로 찾아보세요. 성취기준 코드는 「9과10」처럼 앞부분만 써도 됩니다.</p></div>`;
+    return;
+  }
+  const cnt = {all: sRes.hits.length};
+  for(const e of sRes.hits){ const g = SKIND[e.k].grp; cnt[g] = (cnt[g] || 0) + 1; }
+  const G = searchGroups(sRes, sGrp);
+  const rxs = sRes.toks.map(sRx);
+  const opt = (cls, to, inner) => {
+    sOpts.push(to);
+    const i = sOpts.length - 1;
+    return `<button type="button" role="option" id="sOpt${i}" class="sOpt ${cls}" onclick="openHit(${i})">${inner}</button>`;
+  };
+  let h = `<div class="sHead">단원 <b>${G.units.length}개</b>에서 <b>${G.n}곳</b></div>
+    <div class="sGrp">` + SGRP.map(g => `<button type="button" class="${g.id === sGrp ? 'on' : ''}"${cnt[g.id] ? '' : ' disabled'}
+      onclick="setGrp('${g.id}')">${g.name} <small>${cnt[g.id] || 0}</small></button>`).join('') + `</div>
+    <div class="sList">`;
+  G.units.forEach((g, gi) => {
+    const u = g.u, a = AREA_BY[u.area] || {};
+    const inTitle = g.es.some(x => x.e.k === 'title');
+    // 먼저 보이는 줄은 종류가 겹치지 않게 고른다 (성취기준만 세 줄 나오면 다른 데도 있다는 것을 알 수 없다)
+    const all = g.es.filter(x => x.e.k !== 'title');
+    const lead = [], seen = new Set();
+    for(const x of all) if(lead.length < S_SHOW && !seen.has(x.e.k)){ seen.add(x.e.k); lead.push(x); }
+    for(const x of all) if(lead.length < S_SHOW && !lead.includes(x)) lead.push(x);
+    const rest = [...lead, ...all.filter(x => !lead.includes(x))];
+    const show = sWide.has(u.id) ? rest : lead;
+    h += `<div class="sUnit">` + opt('sU', {u: u.id, tab: 'prep', sec: '', key: ''},
+      `<i style="background:${a.color || '#868e96'}"></i><b>${inTitle ? sMark(u.title, rxs) : esc(u.title)}</b>
+       <span class="sG">${esc(sGrade(u))}</span>${rest.length ? `<span class="sN">${rest.length}곳</span>` : ''}`);
+    if(gi === 0 && !inTitle && show.length) sFirst = sOpts.length;   // 단원 이름에 안 걸렸으면 Enter 는 첫 줄로 간다
+    for(const x of show){
+      const K = SKIND[x.e.k], sn = sSnip(x.e, sRes.toks);
+      h += opt('sHit', {u: u.id, tab: K.tab, sec: K.sec, key: sn.key},
+        `<span class="sK g-${K.grp}">${K.name}</span><span class="sT">${sn.html}</span>`);
+    }
+    if(rest.length > show.length)
+      h += `<button type="button" class="sMore" onclick="sWiden('${u.id}')">이 단원에서 ${rest.length - show.length}곳 더 보기</button>`;
+    h += `</div>`;
   });
-  cnt.textContent = `${n}개 단원`;
+  sPanel.innerHTML = h + `</div>`;
+}
+function placePanel(){
+  if(sPanel.hidden) return;
+  const r = sBox.getBoundingClientRect(), de = document.documentElement || {};
+  const vw = de.clientWidth || window.innerWidth;
+  const w = Math.min(620, vw - 24);
+  sPanel.style.width = w + 'px';
+  sPanel.style.left = Math.min(0, vw - 12 - r.left - w) + 'px';   // 오른쪽으로 넘치면 왼쪽으로 당긴다
+  const vh = window.visualViewport ? window.visualViewport.height : (de.clientHeight || window.innerHeight);   // 휴대폰 자판이 올라오면 그만큼 줄어든다
+  sPanel.style.maxHeight = Math.max(180, Math.min(640, vh - r.bottom - 16)) + 'px';
+}
+function openSearch(){ sPanel.hidden = false; qEl.setAttribute('aria-expanded', 'true'); placePanel(); }
+function closeSearch(){ sPanel.hidden = true; qEl.setAttribute('aria-expanded', 'false'); sAct = -1; }
+// 지도에서는 걸린 단원만 또렷하게 남긴다
+function applyDim(){
+  const tiles = document.querySelectorAll('.st'), cnt = document.getElementById('qCount');
+  if(!sRes){
+    cnt.textContent = '';
+    tiles.forEach(b => b.className = baseCls(b));
+    return;
+  }
+  const on = new Set((sGrp === 'all' ? sRes.hits : sRes.hits.filter(e => SKIND[e.k].grp === sGrp)).map(e => e.u));
+  document.getElementById('wires').innerHTML = '';
+  tiles.forEach(b => b.className = baseCls(b) + (on.has(b.dataset.id) ? '' : ' dim'));
+  cnt.textContent = `${on.size}개 단원`;
+}
+function searchInput(){
+  sRes = searchRun(qEl.value);
+  sWide.clear();
+  if(!sRes || !sRes.hits.some(e => SKIND[e.k].grp === sGrp)) sGrp = 'all';   // 고른 묶음에 결과가 없으면 전체로 돌아간다
+  renderSearch(); openSearch(); applyDim();
+}
+function setQuery(v){ qEl.value = v; searchInput(); qEl.focus(); }
+function setGrp(g){ sGrp = g; renderSearch(); applyDim(); const l = sPanel.querySelector('.sList'); if(l) l.scrollTop = 0; }
+function sWiden(id){
+  const l = sPanel.querySelector('.sList'), y = l ? l.scrollTop : 0;
+  sWide.add(id); renderSearch();
+  const l2 = sPanel.querySelector('.sList'); if(l2) l2.scrollTop = y;
+}
+function sMove(d){
+  const n = sOpts.length;
+  if(!n) return;
+  sAct = sAct < 0 ? (d > 0 ? 0 : n - 1) : (sAct + d + n) % n;
+  sPanel.querySelectorAll('.sOpt.act').forEach(b => b.classList.remove('act'));
+  const b = document.getElementById('sOpt' + sAct);
+  if(b){ b.classList.add('act'); b.scrollIntoView({block:'nearest'}); qEl.setAttribute('aria-activedescendant', b.id); }
+}
+// 결과를 누르면: 그 단원의 그 탭을 열고, 그 줄이 있는 자리까지 내려가 잠깐 표시한다
+function openHit(i){
+  const to = sOpts[i];
+  if(!to) return;
+  closeSearch(); qEl.blur();
+  document.body.classList.remove('sShow');
+  select(to.u, to.tab);
+  if(to.sec) requestAnimationFrame(() => hitJump(to.sec, to.key));
+}
+const S_SPOT = 'li, .std, .qitem, .qbody, .qchoices, .qmeta > div, .hookQ, .hookWhy, .hookMat, .spI span';
+function hitSpot(sec, key){
+  let el = null;
+  if(key) for(const c of sec.querySelectorAll(S_SPOT)){
+    if((!el || el.contains(c)) && sNorm(c.textContent).includes(key)) el = c;   // 가장 안쪽 것까지 좁힌다
+  }
+  return el ? (el.closest('.qitem, .tgItem, .std') || el) : null;
+}
+function hitJump(secId, key){
+  const sec = document.getElementById(secId);
+  if(!sec) return;
+  const el = hitSpot(sec, key);
+  syncStick();
+  tocPin = tocPick = secId; clearTimeout(tocPinTimer); tocPinTimer = setTimeout(() => { tocPin = null; spyToc(); }, 900);
+  if(!el){ sec.scrollIntoView({block:'start'}); spyToc(); return; }
+  el.classList.add('hitSpot');
+  el.scrollIntoView({block:'start'});
+  spyToc();
+  setTimeout(() => el.classList.remove('hitSpot'), 2600);
+}
+// 휴대폰 단원 화면: 🔍 단추로 검색 줄을 펴고 접는다
+function toggleFind(){
+  if(document.body.classList.toggle('sShow')) focusSearch();
+  else closeSearch();
+}
+function focusSearch(){ qEl.focus(); qEl.select(); renderSearch(); openSearch(); }
+
+qEl.addEventListener('input', searchInput);
+qEl.addEventListener('focus', () => {
+  renderSearch(); openSearch();
+  setTimeout(searchIndex, 0);   // 첫 글자를 칠 때 멈칫하지 않게 색인을 미리 만든다
 });
+qEl.addEventListener('keydown', e => {
+  if(e.isComposing || e.keyCode === 229) return;   // 한글을 조합하는 동안의 Enter 와 화살표는 글자 확정에 쓰인다
+  if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+    if(sPanel.hidden){ renderSearch(); openSearch(); }
+    if(!sOpts.length) return;
+    e.preventDefault();
+    sMove(e.key === 'ArrowDown' ? 1 : -1);
+  } else if(e.key === 'Enter' && sOpts.length){
+    e.preventDefault();
+    if(sPanel.hidden){ openSearch(); return; }
+    openHit(sAct >= 0 ? sAct : sFirst);
+  }
+});
+document.addEventListener('pointerdown', e => { if(!sPanel.hidden && !sBox.contains(e.target)) closeSearch(); });
+window.addEventListener('resize', placePanel);
+if(window.visualViewport) window.visualViewport.addEventListener('resize', placePanel);
+
 document.addEventListener('keydown', e=>{
+  // 「/」 를 누르면 검색창으로 간다 (글을 쓰는 중이 아닐 때)
+  if(e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey){
+    const t = e.target || {};
+    if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || '') || t.isContentEditable) return;
+    if(document.getElementById('tipView').classList.contains('open') || document.getElementById('miscView').classList.contains('open')) return;
+    e.preventDefault();
+    document.body.classList.add('sShow');
+    focusSearch();
+    return;
+  }
   if(e.key !== 'Escape') return;
+  if(!sPanel.hidden){ closeSearch(); return; }
   if(document.body.classList.contains('railBig')){ setBig(false); return; }
   if(document.getElementById('tipView').classList.contains('open')){ closeTip(); return; }
   if(document.getElementById('miscView').classList.contains('open')){ closeMisc(); return; }
   if(document.getElementById('edgePop').classList.contains('on')){ hideEdge(); return; }
   if(document.body.classList.contains('v-focus')){ clearSel(); return; }
-  qEl.value=''; qEl.dispatchEvent(new Event('input'));
+  if(qEl.value){ qEl.value = ''; searchInput(); closeSearch(); return; }   // 검색어부터 지우고, 한 번 더 누르면 첫 화면으로
   if(document.body.classList.contains('v-map')) goHub();
 });
 
