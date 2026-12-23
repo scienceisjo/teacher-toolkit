@@ -190,7 +190,7 @@ body.v-hub #homeBtn{display:none}
 .hubHead .nums{
   display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:16px;
 }
-.hubHead .nums span{
+.hubHead .nums > span{
   background:#fff; border:1px solid var(--line); border-radius:20px; padding:5px 14px;
   font-size:12.5px; color:var(--sub);
 }
@@ -213,7 +213,7 @@ body.v-hub #homeBtn{display:none}
 .visit .cell .k{font-size:9.5px; font-weight:800; color:#868e96; letter-spacing:.12em}
 .visit .cell .v{font-size:12.5px; font-weight:800; color:var(--ink)}
 /* 허브 스트립 안에서는 다른 통계 칩과 어울리게 살짝 크게 */
-.hubHead .nums #visitHub{font-size:12px}
+.hubHead .nums > #visitHub{font-size:12px; padding:0; border-radius:14px; border-color:color-mix(in srgb, var(--earth) 32%, #fff)}
 @media (max-width:640px){
   .visit{font-size:11px}
   .visit .lbl{padding:4px 7px; font-size:10px}
@@ -335,7 +335,8 @@ body.v-hub #homeBtn{display:none}
 }
 #hint .fg{display:flex; align-items:center; gap:4px; flex:none}
 #hint .fl{font-size:11.5px; font-weight:700; color:#6b7280; margin-right:3px; white-space:nowrap}
-#hint .fsp{flex:1 1 0}
+#hint .fsp{display:none}
+#wideBtn{margin-left:auto}   /* 오른쪽 끝으로. 빈칸 요소를 두면 간격이 두 번 들어가 1280px에서 줄이 넘어간다 */
 /* 일반·진로·융합은 고2~3을 골랐을 때만 그 옆에 나온다 */
 #hint .trkGroup{display:inline-flex; align-items:center; gap:4px; padding-left:8px; margin-left:4px; border-left:1px solid var(--line)}
 #hint .trkGroup[hidden]{display:none}
@@ -444,6 +445,33 @@ body.railHid #railOpen{display:flex}
 #cmap .tierMore:focus-visible .chip{stroke:var(--blue); stroke-width:2}
 /* 개념도 범례·요약 */
 #lnLegend{margin-top:6px}
+/* 좁은 화면용 연계 요약 (넓은 화면에서는 왼쪽 개념도가 대신한다) */
+#lnMini, .pBack{display:none}
+.pBack{
+  align-items:center; flex:none; min-height:36px; padding:0 12px 0 10px; margin:-4px 0 0 -4px;
+  border:1.5px solid var(--line); border-radius:18px; background:#fff; font:inherit; font-size:13px; font-weight:700;
+  color:var(--ink); cursor:pointer; white-space:nowrap;
+}
+.lmRow{margin-top:8px}
+.lmH{font-size:11.5px; font-weight:800; color:var(--k); letter-spacing:.02em; margin-bottom:5px}
+.lmH b{color:var(--sub); font-weight:700}
+.lmChips{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; margin:0 -14px; padding:1px 14px 3px}
+.lmChips::-webkit-scrollbar{display:none}
+.lmChips button{
+  flex:none; display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:4px 13px 4px 9px;
+  border:1.5px solid color-mix(in srgb, var(--k) 55%, #fff); border-radius:20px; background:#fff;
+  font:inherit; font-size:13.5px; font-weight:600; color:var(--ink); cursor:pointer; white-space:nowrap;
+}
+.lmChips .gb{margin:0}
+.lmNone{font-size:12.5px; color:var(--sub); padding:10px 0 2px}
+.lmTools{display:flex; gap:8px; margin-top:10px}
+.lmMore, .lmBig{
+  min-height:40px; padding:0 14px; border:1.5px solid var(--line); border-radius:12px; background:var(--bg);
+  font:inherit; font-size:13px; font-weight:700; color:#343a40; cursor:pointer;
+}
+.lmMore{flex:1; text-align:left}
+.lmMore small{font-weight:500; color:var(--sub); font-size:12px; margin-left:4px}
+.lmBig{flex:none}
 .cmCore{
   background:color-mix(in srgb, var(--c) 8%, #fff); border:1px solid color-mix(in srgb, var(--c) 22%, #fff);
   border-radius:11px; padding:11px 13px; font-size:12.5px; line-height:1.65; color:#343a40; margin-bottom:10px;
@@ -689,15 +717,45 @@ body.railHid #railOpen{display:flex}
 }
 .areaLabel:hover{background:#fff; border-color:var(--line)}
 .areaLabel.on{background:color-mix(in srgb, var(--c) 10%, #fff); border-color:var(--c)}
-.areaLabel b{font-size:13px; letter-spacing:-.3px}
+.areaLabel b{font-size:13px; letter-spacing:-.3px; word-break:keep-all}
 .areaLabel i{width:34px; height:6px; border-radius:3px; display:block}
-/* 컴팩트 밀도 */
-#mapGrid.compact .cell{padding:8px 8px; min-height:52px; gap:5px 7px}
-#mapGrid.compact .st{font-size:12px; padding:4px 9px 4px 6px}
-#mapGrid.compact .st.cmp{font-size:10.5px; padding:2px 7px 2px 5px}
-#mapGrid.compact .ecell{gap:6px; padding:8px 8px 8px 12px}
-#mapGrid.compact .esubh{font-size:10px; margin-bottom:3px}
-#mapGrid.compact #hcell{gap:6px; padding:10px 8px}
+/* 한 화면 보기(기본): 열 폭을 화면에 맞추고, 줄 높이는 남는 세로를 나눠 갖는다.
+   글자 크기(--fs)는 fitMap()이 세로로 넘치지 않는 가장 큰 값으로 정한다. 901px부터만 쓴다(그 아래는 목록 모드). */
+@media (min-width:901px){
+  #mapWrap.fit{padding:8px 14px 10px; display:flex; flex-direction:column}
+  #mapWrap.fit #mapInner{flex:1 0 auto; display:flex; flex-direction:column; width:100%}
+  /* 남는 세로는 영역 줄(auto)만 나눠 갖는다. 학년 머리줄은 max-content 라 늘어나지 않는다 */
+  #mapGrid.fit{--fs:12px; flex:1 0 auto; gap:0 8px; align-content:stretch; grid-template-rows:max-content}
+  #mapGrid.fit .gradeHead{font-size:13px; padding:3px 4px 5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  #mapGrid.fit .gradeHead small{display:inline; margin:0 0 0 6px; font-size:10.5px}
+  #mapGrid.fit .gradeHead.gh-hcell:not(.on) small{display:none}
+  #mapGrid.fit .areaLabel{padding:4px 2px 4px 4px; gap:4px}
+  #mapGrid.fit .areaLabel b{font-size:12.5px; line-height:1.3}
+  #mapGrid.fit .areaLabel i{width:26px; height:5px}
+  #mapGrid.fit .cell{padding:4px 6px; min-height:0; gap:4px 5px}
+  #mapGrid.fit .st{
+    font-size:var(--fs); padding:.22em .7em .22em .45em; gap:.4em; border-width:1.3px; border-radius:1.2em;
+    max-width:100%; white-space:normal; box-shadow:none;
+  }
+  #mapGrid.fit .st .dot{width:.66em; height:.66em; border-width:1.5px; outline-width:1.5px}
+  #mapGrid.fit .st .pf, #mapGrid.fit .st.hasq::after{display:none}
+  #mapGrid.fit .st .yr{font-size:.74em; padding:1px 3px}
+  #mapGrid.fit .st.cmp{font-size:calc(var(--fs) - .5px); padding:.16em .6em .16em .4em; gap:.35em}
+  #mapGrid.fit .ecell{gap:4px; padding:4px 6px 4px 10px; margin:3px 0}
+  #mapGrid.fit .ecell::before{top:6px; bottom:6px}
+  /* 선택과목: 과목 이름과 단원을 한 줄에 흘려 담는다 (넘치면 그 과목 안에서 줄을 바꾼다) */
+  #mapGrid.fit .esub{display:flex; flex-wrap:wrap; align-items:center; gap:3px 4px}
+  #mapGrid.fit .esubh{margin:0 2px 0 0; font-size:calc(var(--fs) - 1px); gap:4px; white-space:nowrap}
+  #mapGrid.fit .epills{display:contents}
+  #mapGrid.fit .trk{font-size:8.5px; padding:1px 4px}
+  #mapGrid.fit #hcell{gap:5px; padding:8px 6px; border-radius:12px}
+  #mapGrid.fit #hcell .subhead{font-size:11px}
+}
+/* 태블릿 가로·작은 노트북: 열이 좁으니 머리줄의 단원 수를 빼고 가장자리 여백을 줄인다 */
+@media (min-width:901px) and (max-width:1180px){
+  #mapWrap.fit{padding:4px 8px 4px}
+  #mapGrid.fit .gradeHead small{display:none}
+}
 .cell{
   position:relative; display:flex; flex-wrap:wrap; align-content:center; gap:7px 9px;
   padding:14px 12px; min-height:76px;
@@ -805,7 +863,8 @@ body.railHid #railOpen{display:flex}
   position:relative; display:inline-flex; align-items:center; gap:7px;
   background:var(--card); border:1.6px solid var(--line); border-radius:20px;
   padding:6px 12px 6px 8px; font-size:13px; font-family:inherit; cursor:pointer;
-  transition:all .15s; line-height:1.25; text-align:left; color:var(--ink);
+  transition:border-color .15s, background-color .15s, color .15s, box-shadow .15s, transform .15s, opacity .15s, filter .15s;
+  line-height:1.25; text-align:left; color:var(--ink);
   box-shadow:0 1px 2px rgba(0,0,0,.05);
 }
 .st .dot{width:10px; height:10px; border-radius:50%; background:var(--c); flex:none; border:2px solid #fff; outline:2px solid var(--c)}
@@ -996,18 +1055,108 @@ details li.linkline{background:#fff9db; border-radius:8px; padding:6px 8px; list
 @media (max-width:900px){
   #focusView{flex-direction:column; overflow-y:auto}
   /* 세로로 쌓이므로 좌우 비율·접기는 의미가 없다 */
-  #splitter, #railOpen{display:none !important}
+  #splitter, #railOpen, #foldBtn{display:none !important}
   body.railHid #lineage{display:block}
-  #lineage{width:auto !important; border-right:none; border-bottom:1px solid var(--line);
-    padding:12px 14px 16px; overflow:visible; flex:none}
-  #briefWrap{overflow:visible}
+  /* 차례: 단원 제목 → 연계 요약 → 탭 → 내용.
+     제목은 #brief 안에, 개념도는 그 앞 #lineage 에 있어서 상자 두 겹(#briefWrap, #brief)을 풀고 order 로 다시 놓는다. */
+  #briefWrap, #brief{display:contents}
   #brief{--bp:14px}
+  .pTop{order:1; flex:none; margin:0; padding:12px var(--bp) 2px}
+  #lineage{order:2; flex:none; width:auto !important; border-right:none; border-bottom:1px solid var(--line);
+    padding:2px 14px 10px; overflow:visible; background:#fff}
+  .uNav{order:3; flex:none; margin:0 0 14px}   /* 아래 14px 은 setTab 이 탭을 바꿀 때 맞추는 간격과 같아야 한다 */
+  #uPanes{order:4; flex:none; padding:0 var(--bp)}
+  #brief > .contribCard{order:5; flex:none; margin:14px var(--bp) 50px}
   .uPane{grid-template-columns:1fr}
+  .pBack{display:inline-flex}
+  #brief .coderange{margin-bottom:8px}
+  /* 개념도와 연결 목록은 접어 두고 요약만 보인다. 「크게」(railBig)일 때는 전부 보인다 */
+  #lnMini{display:block}
+  body:not(.railBig) .lnTools{display:none}
+  body:not(.lnOpen):not(.railBig) #cmapBox,
+  body:not(.lnOpen):not(.railBig) #lnLegend{display:none}
+  .escHint{display:none}                 /* ESC 안내는 자판이 있는 화면에서만 */
+  body.railBig #lnMini{display:none}
+  /* 크게 보기에서 돌아가는 단추에 글자를 붙인다 (기호만으로는 무엇인지 알기 어렵다) */
+  body.railBig .lnTools .lnFold:not(#foldBtn){width:auto; padding:0 13px; white-space:nowrap}
+  body.railBig .lnTools button{min-height:40px}
+  body.railBig .lnTools .lnFold:not(#foldBtn)::after{content:' 닫기'; font-size:13px; font-weight:700}
+  body.lnOpen:not(.railBig) #cmapBox{margin-top:10px}
 }
-/* 폰: 지도는 가로 스크롤 대신 '목록 모드'를 안내 */
+/* 좁은 화면(태블릿 세로·휴대폰): 지도를 옆으로 넘기는 표 대신 영역별 목록으로 */
+@media (max-width:900px){
+  #wideBtn{display:none !important}
+  #mapWrap{padding:10px 10px 30px}
+  #mapInner{min-width:0 !important}
+  #mapGrid{display:block !important}
+  #mapGrid .gradeHead{display:none}
+  /* 영역 이름은 넘기는 동안 맨 위에 붙어 있다 */
+  #mapGrid .areaLabel{
+    display:flex !important; flex-direction:row; align-items:center; gap:8px;
+    margin:10px 0 6px; padding:6px 12px; min-height:42px; background:#fff; border:1px solid var(--line); border-radius:10px; width:100%;
+    position:sticky; top:-10px; z-index:3;   /* 위 여백(10px)만큼 올려 붙여야 화면 맨 위에 딱 붙는다 */
+  }
+  #mapGrid .areaLabel.on{border-color:var(--c)}
+  #mapGrid .areaLabel b{font-size:14.5px}
+  #mapGrid .areaLabel i{width:16px; height:16px; border-radius:50%}
+  #mapGrid .cell, #mapGrid .ecell, #mapGrid #hcell{
+    display:flex !important; flex-direction:row; flex-wrap:wrap; justify-content:flex-start; gap:7px; padding:2px 2px 10px !important;
+    min-height:0 !important; background:none !important; border:none !important; margin:0 !important;
+    grid-column:auto !important; grid-row:auto !important;
+  }
+  /* 줄마다 어느 학년인지 적는다 (표의 학년 머리줄이 없어진 자리) */
+  #mapGrid .cell::before, #mapGrid .ecell::before, #mapGrid #hcell::before{
+    content:attr(data-gl); position:static; display:block; flex:0 0 100%; width:auto; height:auto; margin:2px 0 0;
+    background:none; opacity:1; border-radius:0; font-size:12px; font-weight:800; color:#6b7280; letter-spacing:-.2px;
+  }
+  #mapGrid #hcell::before{
+    margin:10px -2px 4px; padding:6px 12px; min-height:42px; display:flex; align-items:center; justify-content:center; box-sizing:border-box;
+    background:#fff; border:1px solid var(--line); border-radius:10px; font-size:14.5px; color:var(--integrated);
+  }
+  #mapGrid #hcell .subhead{flex:0 0 100%; text-align:left; margin-top:0 !important; font-size:12px}
+  #mapGrid .st{font-size:13.5px; min-height:40px; padding:5px 13px 5px 9px}
+  #mapGrid .st.cmp{font-size:13px; min-height:38px; padding:4px 11px 4px 8px; border-radius:19px}
+  #mapGrid .st .pf, #mapGrid .st.hasq::after{display:none}   /* 문항 표시(✓)는 108단원 모두에 붙어 있어 목록에서는 뺀다 */
+  #mapGrid .esub{width:100%}
+  #mapGrid .esubh{font-size:12px; margin-bottom:6px}
+  #mapGrid .epills{gap:7px}
+  #wires{display:none}
+}
+/* 휴대폰 */
 @media (max-width:640px){
-  .hubWrap{padding:20px 16px 40px}
-  .hubHead h2{font-size:20px}
+  .hubWrap{padding:16px 14px 40px}
+  /* 첫 화면: 제목 → 세 질문(한 줄씩) → 영역 카드 → 나머지. 카드까지 한 화면에 들어오게 차례를 바꾼다 */
+  #hubBody{display:flex; flex-direction:column}
+  .hubHead{display:contents}
+  .hubHead::before{display:none}
+  .hubHead h2{order:1; font-size:19px; text-align:center; margin:0}
+  .q3{order:2; grid-template-columns:1fr; gap:7px; margin:12px 0 14px; max-width:none}
+  .q3i{padding:9px 12px 9px 42px; border-top:1px solid var(--line); border-left:3px solid var(--c); border-radius:12px}
+  .q3i .qn{top:50%; left:10px; margin-top:-11px}
+  .q3i b{margin:0; font-size:14px}
+  .q3i span:not(.qn){display:none}
+  .hubCards{order:3; grid-template-columns:1fr; gap:8px; margin-bottom:10px}
+  .hubCard{display:grid; grid-template-columns:76px 1fr; column-gap:13px; align-content:center; padding:10px 14px 10px 17px; border-radius:15px}
+  .hubCard .art{grid-row:1 / span 3; align-self:center; height:68px; margin:0; border-radius:10px}
+  .hubCard h3{font-size:16.5px; margin:0 0 1px}
+  .hubCard .cnt{margin:0 0 2px}
+  .hubCard p{display:none}
+  .hubCard p:first-of-type{display:block; font-size:12.5px; line-height:1.45}
+  .hubCard .go{display:none}
+  .hubCard.all{display:flex; flex-direction:row; align-items:center; gap:12px; padding:16px 16px 14px}
+  .hubCard.all h3{font-size:16px; margin:0}
+  .hubCard.all p:first-of-type{display:none}
+  .hubCard.all .ic{margin:0; font-size:22px}
+  .hubCard.all::after{content:'→'; flex:none; font-size:17px; font-weight:700; color:#fff}
+  .hubExtra{order:4}
+  .hubExtra button{min-height:44px}
+  .hubHead > p{order:5; font-size:13.5px; line-height:1.75; text-align:center; margin:18px 0 0}
+  .hubHead .nums{order:6; margin:12px 0 26px; gap:6px}
+  .hubHead .nums > span{padding:4px 11px; font-size:12px}
+  .hubHead .nums > #visitHub{padding:0}
+  .hubSec{order:7}
+  .hubFoot{order:8}
+  .hubFoot a{min-height:44px; display:inline-flex; align-items:center}
   /* 머리글: 첫 줄에 제목과 아이콘 단추, 둘째 줄에 검색. 단원 화면에서는 🔍 단추를 눌러야 검색 줄이 나온다 */
   header{flex-wrap:wrap; gap:8px; padding:8px 12px}
   .hMain{flex:1 1 0; order:1; gap:8px}
@@ -1021,36 +1170,28 @@ details li.linkline{background:#fff9db; border-radius:8px; padding:6px 8px; list
   .sHit{padding-left:10px}
   .sMore{margin-left:10px}
   .sK{min-width:0}
-  header .hbtn{min-width:38px; min-height:38px; padding:0 9px; justify-content:center; font-size:15px}
+  .sGrp button{min-height:38px; padding-left:13px; padding-right:13px}
+  .sU, .sHit, .sMore{min-height:42px}
+  .sEx button{min-height:38px}
+  header .hbtn{min-width:42px; min-height:42px; padding:0 9px; justify-content:center; font-size:15px}
   header .hbtn .lb{display:none}
   body:not(.v-hub) #aboutBtn{display:none}
-  #q{font-size:16px; padding:7px 12px}   /* 16px 미만이면 아이폰이 입력할 때 화면을 확대한다 */
+  #q{font-size:16px; padding:7px 12px; min-height:42px}   /* 16px 미만이면 아이폰이 입력할 때 화면을 확대한다 */
   /* 범위 고르기: 칩 대신 선택 상자 두 개 */
   #hint{flex-wrap:nowrap; gap:10px; padding:6px 12px}
-  #hint .fg, #hint .fsp, #denseBtn{display:none}
+  #hint .fg, #hint .fsp{display:none}
   .fsel{display:flex}
+  .fsel select{height:42px}
   #mapWrap{padding:10px 8px 30px}
-  #mapInner{min-width:0 !important}
-  #mapGrid{display:block !important}
-  #mapGrid .gradeHead{display:none}
-  #mapGrid .areaLabel{
-    display:flex !important; flex-direction:row; align-items:center; gap:8px;
-    margin:14px 0 6px; padding:6px 10px; background:var(--bg); border-radius:10px; width:100%;
-  }
-  #mapGrid .areaLabel i{width:16px; height:16px; border-radius:50%}
-  #mapGrid .cell, #mapGrid .ecell, #mapGrid #hcell{
-    display:flex !important; flex-wrap:wrap; gap:6px; padding:2px 0 8px !important;
-    min-height:0 !important; background:none !important; border:none !important; margin:0 !important;
-    grid-column:auto !important; grid-row:auto !important;
-  }
-  #mapGrid .cell::before, #mapGrid .ecell::before, #mapGrid #hcell::before{display:none}
-  #mapGrid .st{font-size:12.5px}
-  #mapGrid .esub{width:100%}
-  #wires{display:none}
-  #lineage{padding:10px 12px 14px}
   .preCard, .bCard, .bigIdea{padding:14px 15px}
   .uTabs button{flex:1; min-height:44px; padding:0 6px; font-size:14px}
-  .uToc button{min-height:34px; padding:4px 12px; font-size:13px}
+  .uToc button{min-height:38px; padding:4px 13px; font-size:13px}
+  .pActs .hbtn{min-height:36px; padding:5px 12px}
+  .contribBtn{min-height:44px}
+  /* 본문 안의 단추와 펼침 줄도 손가락으로 누를 크기로. 펼침 줄은 모양은 그대로 두고 누르는 자리만 위아래로 넓힌다 */
+  .qtools button, .scBtn, .lvtabs button{min-height:40px}
+  .obCopy{min-height:36px}
+  #focusView summary{padding-top:9px; padding-bottom:9px; margin-top:-9px; margin-bottom:-9px}
 }
 /* 인쇄: 지금 보는 탭 하나 */
 @media print{
@@ -1327,7 +1468,8 @@ footer#app-credit{flex:none}
         <option value="t:융합선택">고2~3 융합선택</option>
       </select></label>
       <span class="fsp"></span>
-      <button class="fbtn" id="denseBtn" onclick="toggleDense()" title="단원 사이 간격을 줄여 한 화면에 더 많이 봅니다">⇕ 촘촘히</button>
+      <button class="fbtn" id="wideBtn" onclick="setFit(!mapFit)" aria-pressed="false"
+        title="간격을 넓히고 성취기준 코드까지 봅니다. 화면보다 넓어서 옆으로 넘겨 봅니다. 다시 누르면 한 화면 보기로 돌아옵니다">⇔ 넓게</button>
     </div>
     <div id="mapWrap"><div id="mapInner">
       <svg id="wires"></svg>
@@ -1344,6 +1486,7 @@ footer#app-credit{flex:none}
           title="개념도 크게 보기 (연결을 전부 그립니다)">⛶</button>
         <button class="lnFold" id="foldBtn" onclick="setRail(false)" title="개념도 접고 내용을 넓게 보기">⇤</button>
       </div>
+      <div id="lnMini"></div>
       <div id="cmapBox"><svg id="cmap"></svg><div id="edgePop"></div></div>
       <div class="escHint">⛶ 를 누르면 개념도를 크게 봅니다 · ESC 로 돌아갑니다</div>
       <div id="lnLegend"></div>
@@ -1436,7 +1579,7 @@ const LS = {
 };
 let fArea = LS.get('fArea', null);   // 영역 필터
 let fCol  = LS.get('fCol', null);    // 열(담당 학년) 필터 = 프리셋
-let dense = LS.get('dense', false);  // 지도 밀도
+let mapFit = LS.get('mapFit', true);  // 지도 크기: true = 한 화면에 맞춤(기본), false = 넓게 보기
 let fYear = LS.get('fYear', null);   // 중학교 학년 필터(중1/중2/중3)
 let fTrack = LS.get('fTrack', null); // 고교 선택과목 갈래(일반/진로/융합)
 /* ===== 기여 받기 설정 =====
@@ -1527,8 +1670,17 @@ function setView(v){
   b.toggle('v-hub', v === 'hub');
   b.toggle('v-map', v === 'map');
   b.toggle('v-focus', v === 'focus');
+  if(v === 'map') fitMap();   // 가려져 있던 지도가 보이는 순간 화면에 맞춘다
+}
+// 좁은 화면에서 개념도 「크게」는 그 단원을 보는 동안만 쓴다.
+// (넓은 화면처럼 기억해 두면 다음 단원을 열었을 때 내용 없이 개념도만 보인다.)
+function leaveBig(){
+  if(listMode() && document.body.classList.contains('railBig')){
+    document.body.classList.remove('railBig'); LS.set('railBig', false);
+  }
 }
 function goHub(){
+  leaveBig();
   selected = null;
   setView('hub');
   renderHub();
@@ -1537,6 +1689,7 @@ function goHub(){
 }
 function goMap(area){
   if(area !== undefined){ fArea = area; LS.set('fArea', fArea); }
+  leaveBig();
   selected = null;
   setView('map');
   buildMap();
@@ -1891,10 +2044,11 @@ function buildMap(){
   const g = document.getElementById('mapGrid');
   const cols = COLS.filter(c => !fCol || c.id === fCol);
   const areas = AREAS.filter(a => !fArea || a.id === fArea);
-  g.style.gridTemplateColumns = `72px ${cols.map(c=>c.w).join(' ')}`;
-  g.classList.toggle('compact', dense);
+  g.style.gridTemplateColumns = mapFit ? fitCols(cols, FIT_W[0]) : `72px ${cols.map(c=>c.w).join(' ')}`;
+  g.classList.toggle('fit', mapFit);
+  document.getElementById('mapWrap').classList.toggle('fit', mapFit);
   const inner = document.getElementById('mapInner');
-  inner.style.minWidth = (72 + cols.reduce((s,c)=>s + (c.w.includes('minmax') ? 300 : parseInt(c.w)), 0) + cols.length*10) + 'px';
+  inner.style.minWidth = mapFit ? '0' : (72 + cols.reduce((s,c)=>s + (c.w.includes('minmax') ? 300 : parseInt(c.w)), 0) + cols.length*10) + 'px';
 
   const H = [];
   H.push('<div style="grid-row:1;grid-column:1"></div>');
@@ -1902,8 +2056,8 @@ function buildMap(){
     const n = c.kind === 'grade' ? DATA.units.filter(u=>u.grade===c.id).length
             : c.kind === 'hcell' ? DATA.units.filter(u=>u.grade==='h1'||u.grade==='h2').length
             : DATA.units.filter(u=>u.grade in SUBJECTS).length;
-    H.push(`<button class="gradeHead${fCol===c.id?' on':''}" style="grid-row:1;grid-column:${2+ci}"
-      onclick="setCol('${c.id}')" title="이 학년만 보기">${c.label}<small>${c.sub || n+'개 단원'}</small></button>`);
+    H.push(`<button class="gradeHead gh-${c.kind}${fCol===c.id?' on':''}" style="grid-row:1;grid-column:${2+ci}"
+      onclick="setCol('${c.id}')" title="이 학년만 보기${c.sub ? ' (' + c.sub + ')' : ''}">${c.label}<small>${c.sub || n+'개 단원'}</small></button>`);
   });
   areas.forEach((a,i)=>{
     const row = 2+i;
@@ -1912,20 +2066,20 @@ function buildMap(){
     cols.forEach((c,ci)=>{
       const col = 2+ci;
       if(c.kind === 'grade'){
-        H.push(`<div class="cell" style="--c:${a.color};grid-row:${row};grid-column:${col}">${unitsOf(c.id,a.id).map(u=>pill(u)).join('')}</div>`);
+        H.push(`<div class="cell" data-gl="${c.label}" style="--c:${a.color};grid-row:${row};grid-column:${col}">${unitsOf(c.id,a.id).map(u=>pill(u)).join('')}</div>`);
       } else if(c.kind === 'elective'){
         let s2='';
         for(const s of subjectsOf(a.id)){
           s2 += `<div class="esub"><div class="esubh"><span class="trk trk-${TRACK_CLASS[s.track]}">${TRACK_SHORT[s.track]}</span>${s.name}</div>`
              +  `<div class="epills">${unitsOf(s.key).map(u=>pill(u,true)).join('')}</div></div>`;
         }
-        H.push(`<div class="ecell" style="--c:${a.color};grid-row:${row};grid-column:${col}">${s2}</div>`);
+        H.push(`<div class="ecell" data-gl="${c.label}과목" style="--c:${a.color};grid-row:${row};grid-column:${col}">${s2}</div>`);
       }
     });
   });
   const hIdx = cols.findIndex(c=>c.kind==='hcell');
   if(hIdx >= 0){
-    H.push(`<div id="hcell" style="--c:var(--integrated);grid-column:${2+hIdx};grid-row:2 / span ${areas.length}">
+    H.push(`<div id="hcell" data-gl="고1 공통 · 통합과학" style="--c:var(--integrated);grid-column:${2+hIdx};grid-row:2 / span ${areas.length}">
       <div class="subhead">통합과학 1</div>${unitsOf('h1').map(u=>pill(u)).join('')}
       <div class="subhead" style="margin-top:6px">통합과학 2</div>${unitsOf('h2').map(u=>pill(u)).join('')}
     </div>`);
@@ -1935,7 +2089,8 @@ function buildMap(){
   document.querySelectorAll('#hint .yrBtn').forEach(b=>b.classList.toggle('on', b.dataset.y===fYear));
   document.querySelectorAll('#hint .bdBtn').forEach(b=>b.classList.toggle('on', b.dataset.b===fCol));
   document.querySelectorAll('#hint .trkBtn').forEach(b=>b.classList.toggle('on', b.dataset.t===fTrack));
-  document.getElementById('denseBtn').classList.toggle('on', dense);
+  document.getElementById('wideBtn').classList.toggle('on', !mapFit);
+  document.getElementById('wideBtn').setAttribute('aria-pressed', !mapFit);
   // 「전체」 칩은 data-area 가 비어 있다 — 영역을 고르지 않았을 때 켜진다
   document.querySelectorAll('#legend button').forEach(b=>b.classList.toggle('on', (b.dataset.area || null)===fArea));
   // 일반·진로·융합은 고2~3 열을 볼 때만 뜻이 있으므로 그때만 보인다
@@ -1944,6 +2099,7 @@ function buildMap(){
   // 휴대폰용 선택 상자도 같은 상태를 보여 준다
   document.getElementById('selArea').value = fArea || '';
   document.getElementById('selGrade').value = fTrack ? 't:' + fTrack : fYear ? 'y:' + fYear : fCol ? 'b:' + fCol : '';
+  fitMap();   // 범위 고르기 줄까지 다 바뀐 뒤에 맞춘다 (그 줄 높이만큼 지도 높이가 달라진다)
 }
 function setArea(id){ fArea = (fArea === id ? null : id); LS.set('fArea', fArea); refresh(); }
 // 선택 상자·「전체」 칩에서 고른 값을 그대로 넣는다 (칩처럼 껐다 켜지 않는다)
@@ -1970,7 +2126,39 @@ function setBand(id){ fCol = (fCol === id ? null : id); LS.set('fCol', fCol);
 // 문서가 실제로 나눠 놓은 것은 일반/진로/융합 세 갈래라 그것으로 좁힌다.
 function setTrack(t){ fTrack = (fTrack === t ? null : t); LS.set('fTrack', fTrack);
   if(fTrack){ fCol = 'sel'; fYear = null; LS.set('fCol','sel'); LS.set('fYear',null); } refresh(); }
-function toggleDense(){ dense = !dense; LS.set('dense', dense); refresh(); }
+function setFit(on){ mapFit = !!on; LS.set('mapFit', mapFit); refresh(); }
+// 한 화면 보기: 글자 크기를 큰 것부터 대 보고, 세로로 넘치지 않는 첫 크기를 쓴다.
+// 가장 작은 크기로도 넘치면 그 크기로 두고 세로로만 넘겨 본다.
+const FIT_FS = [15, 14, 13, 12.5, 12, 11.5, 11, 10.5];
+// 열 비율 후보. 앞쪽이 고른 배분이고, 뒤로 갈수록 단원이 가장 많은 고2~3 열(47단원)에 폭을 더 준다.
+const FIT_W = [
+  {e34:.92, e56:.92, m13:1.16, h:.56, sel:1.6},
+  {e34:.85, e56:.85, m13:1.1,  h:.56, sel:1.9},
+  {e34:.8,  e56:.8,  m13:1.05, h:.56, sel:2.2},
+  {e34:.74, e56:.74, m13:.98,  h:.54, sel:2.6},
+];
+const fitCols = (cols, w) => `64px ${cols.map(c=>`minmax(0,${w[c.id]}fr)`).join(' ')}`;
+const listMode = () => !!(window.matchMedia && window.matchMedia('(max-width:900px)').matches);
+function fitMap(){
+  const g = document.getElementById('mapGrid'), wrap = document.getElementById('mapWrap');
+  if(!g || !wrap || !g.style.setProperty) return;
+  if(!mapFit || listMode()){ g.style.setProperty('--fs', ''); return; }
+  if(!wrap.clientHeight) return;            // 지도가 가려져 있을 때는 잴 수 없다. 보일 때(setView) 다시 부른다
+  const cols = COLS.filter(c => !fCol || c.id === fCol);
+  const sets = cols.length > 1 ? FIT_W : FIT_W.slice(0, 1);
+  let best = null;
+  for(const fs of FIT_FS){
+    g.style.setProperty('--fs', fs + 'px');
+    for(const w of sets){
+      g.style.gridTemplateColumns = fitCols(cols, w);
+      const over = wrap.scrollHeight - wrap.clientHeight;
+      if(over <= 1) return;                 // 들어간다: 가장 큰 글자, 그중 가장 고른 비율
+      if(!best || over < best.over) best = {fs, w, over};
+    }
+  }
+  // 어느 조합도 안 들어가면 가장 덜 넘치는 조합으로 두고 세로로 넘겨 본다
+  if(best){ g.style.setProperty('--fs', best.fs + 'px'); g.style.gridTemplateColumns = fitCols(cols, best.w); }
+}
 function refresh(){
   buildMap();
   if(selected && document.querySelector(`.st[data-id="${selected}"]`)) select(selected);
@@ -1982,7 +2170,8 @@ function pill(u, compact){
   const pf = (!compact && u.standards[0]) ? u.standards[0].code.split('-')[0] : '';
   const base = (compact?'cmp ':'') + (ITEMS[u.id]?'hasq':'');
   const yr = u.year ? `<span class="yr">${u.year}</span>` : '';
-  return `<button class="st ${base}" data-cls="${base.trim()}" data-id="${u.id}" style="--c:${c}"><span class="dot"></span>${yr}${esc(u.title)}${pf?`<span class="pf">${pf}</span>`:''}</button>`;
+  const tip = u.standards.length ? ` title="[${u.standards[0].code}] 부터 성취기준 ${u.standards.length}개"` : '';
+  return `<button class="st ${base}" data-cls="${base.trim()}" data-id="${u.id}"${tip} style="--c:${c}"><span class="dot"></span>${yr}${esc(u.title)}${pf?`<span class="pf">${pf}</span>`:''}</button>`;
 }
 const baseCls = b => 'st ' + (b.dataset.cls || '');
 
@@ -1998,9 +2187,11 @@ function select(id, tab){
   renderBrief(u);
   document.getElementById('briefWrap').scrollTop = 0;
   document.getElementById('lineage').scrollTop = 0;
+  document.getElementById('focusView').scrollTop = 0;   // 좁은 화면에서는 이 상자가 통째로 스크롤된다
   nav(uHash(id));
 }
 function clearSel(){
+  leaveBig();
   selected = null;
   setView('map');
   document.getElementById('wires').innerHTML='';
@@ -2056,7 +2247,7 @@ function whoOf(ids){
   return s.size === 1 ? [...s][0] : '여러 학년';
 }
 const railBig = () => document.body.classList.contains('railBig');
-if(LS.get('railBig', false)) document.body.classList.add('railBig');
+if(LS.get('railBig', false) && !listMode()) document.body.classList.add('railBig');   // 좁은 화면에서는 기억해 둔 「크게」로 시작하지 않는다
 function setBig(on){
   document.body.classList.toggle('railBig', on);
   LS.set('railBig', on);
@@ -2316,6 +2507,26 @@ function renderLineage(u){
   if(!nRow) h += `<div class="lnNone">이 단원과 연계된 단원이 교육과정 문서에 명시되어 있지 않습니다.</div>`;
   h += `<div class="cmHint">칸을 누르면 그 단원으로 이동 · <b>아래 목록에 이 단원의 연결이 전부</b> 있습니다</div>`;
   document.getElementById('lnLegend').innerHTML = h;
+
+  /* ---- 좁은 화면용 요약: 앞뒤 단원만 칩으로. 개념도와 목록은 접어 두고 단추로 편다 ---- */
+  const chips = g => g.ids.length ? `<div class="lmRow" style="--k:${g.c}">
+      <div class="lmH">${g.ar} ${g.label} <b>${g.ids.length}</b></div>
+      <div class="lmChips">${g.ids.map(id => byId[id] ? `<button onclick="select('${id}')"><span class="gb">${esc(gBadge(byId[id]))}</span>${esc(byId[id].title)}</button>` : '').join('')}</div>
+    </div>` : '';
+  const more = GRP[2].ids.length + GRP[3].ids.length;
+  document.getElementById('lnMini').innerHTML = chips(GRP[0]) + chips(GRP[1]) +
+    (nRow ? '' : `<div class="lmNone">이 단원과 연계된 단원이 교육과정 문서에 명시되어 있지 않습니다.</div>`) +
+    `<div class="lmTools">
+      <button class="lmMore" onclick="toggleRail()" aria-expanded="${lnOpen}">${lnOpen ? '▴ 개념도 접기' : '▾ 개념도와 연결 설명 보기'}${!lnOpen && more ? ` <small>다른 연결 ${more}개</small>` : ''}</button>
+      <button class="lmBig" onclick="setBig(true)" title="연결을 전부 그려서 화면 가득 봅니다">⛶ 크게</button>
+    </div>`;
+}
+// 좁은 화면에서 개념도를 펴고 접는다 (기본은 접힘. 단원을 옮겨도 고른 상태가 남는다)
+let lnOpen = false;
+function toggleRail(on){
+  lnOpen = on === undefined ? !lnOpen : !!on;
+  document.body.classList.toggle('lnOpen', lnOpen);
+  if(selected) renderLineage(byId[selected]);
 }
 function renderBrief(u){ renderPanel(u); }
 // 이 단원 진단 문항에 담긴 오개념
@@ -2377,6 +2588,7 @@ function renderPanel(u){
   const on = t => t.id === uTab;
   document.getElementById('brief').innerHTML = `<div class="pTop">
     <div class="pTopRow">
+      <button class="pBack" onclick="clearSel()" aria-label="지도로 돌아가기">← 지도</button>
       <div class="chips">
         <span class="chip" style="background:${a.color}">${a.name}</span>
         <span class="chip gr">${gLabel(u)}</span>
@@ -3673,7 +3885,9 @@ window.addEventListener('popstate', ()=>{ routing = true; applyHash(); routing =
 
 buildMap();
 applyHash();   // 해시가 없으면 허브로 진입
-window.addEventListener('resize', ()=>requestAnimationFrame(drawWires));
+// 창 크기가 바뀌면 지도를 다시 맞춘다. 끌어서 바꾸는 동안에는 멈춘 뒤 한 번만.
+let fitT = 0;
+window.addEventListener('resize', ()=>{ clearTimeout(fitT); fitT = setTimeout(()=>{ fitMap(); drawWires(); }, 90); });
 </script>
 </body>
 </html>
