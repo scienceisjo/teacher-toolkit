@@ -1816,7 +1816,7 @@ function renderHub(){
 // 실제 보안은 RLS와 함수 실행 권한으로 걸어둔다(테이블 직접 접근 불가, bump/get 함수만 anon에 grant).
 const VISITS = {
   url:     'https://vbvtnmnodeoocbbjauap.supabase.co',
-  anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZidnRubW5vZGVvb2NiYmphdWFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0OTQ0OTYsImV4cCI6MjA5NTA3MDQ5Nn0.dvuRrt3qw2Tya_QwGbcXrmGPdfDgI4xmgyH8UjU73Nc',
+  anonKey: 'sb_publishable_ErWOtUHnPmpi-_895tj7ww_IwEZmAPN',
   site:    'science-curriculum-map',      // Supabase의 site 컬럼 값 (앱마다 다르게 두면 한 테이블에서 앱별 카운트 가능)
 };
 let visitData = null;                     // { today, total }
@@ -1830,7 +1830,6 @@ async function fetchVisits(bump){
       headers: {
         'Content-Type': 'application/json',
         'apikey': VISITS.anonKey,
-        'Authorization': 'Bearer ' + VISITS.anonKey,
       },
       body: JSON.stringify({ p_site: VISITS.site }),
     });
