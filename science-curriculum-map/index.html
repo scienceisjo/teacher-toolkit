@@ -386,25 +386,54 @@ body.railHid #railOpen{display:flex}
 /* 연결선 클릭 → 어떤 부분이 이어지는지 */
 #cmap .ehit{fill:none; stroke:transparent; stroke-width:26; cursor:pointer}
 #cmap .elabel[data-e]{cursor:pointer}          /* 라벨도 그 선의 클릭 대상 */
-#cmap .edge.hl{stroke-width:4.5}
+#cmap path.edge.hl{stroke-width:7.5; opacity:1}
 /* 고정 헤더에 섹션 제목이 가리지 않게 */
 #brief section[id^="sec-"]{scroll-margin-top:var(--stick,100px)}
+/* 카드는 개념도 옆 작은 말풍선(250px, 12px)이 아니라 화면 가운데에 크게 띄운다 */
+#edgeView{
+  position:fixed; inset:0; z-index:80; display:none; align-items:center; justify-content:center;
+  padding:20px; background:rgba(15,23,32,.34);
+}
+#edgeView.on{display:flex}
 #edgePop{
-  position:absolute; z-index:20; width:250px; max-width:96%; background:#fff;
-  border:1.5px solid var(--k,#adb5bd); border-radius:12px; padding:11px 13px;
-  box-shadow:0 10px 28px rgba(0,0,0,.16); font-size:12px; line-height:1.62; display:none;
+  position:relative; width:min(640px,100%); max-height:100%; overflow:hidden; background:#fff;
+  border:2px solid var(--k,#adb5bd); border-radius:18px; flex-direction:column;
+  box-shadow:0 24px 60px rgba(0,0,0,.28); font-size:15.5px; line-height:1.75; display:none; outline:none;
 }
-#edgePop.on{display:block; animation:nodeIn .16s ease}
-#edgePop .eKind{font-size:10px; font-weight:800; color:var(--k,#868e96); letter-spacing:.03em}
-#edgePop .ePair{font-size:12.5px; font-weight:700; margin:3px 0 5px; color:var(--ink)}
-#edgePop .ePair i{font-style:normal; color:var(--sub); font-weight:400}
-#edgePop .eWhy{color:#495057}
-#edgePop .eBtns{display:flex; gap:5px; margin-top:9px}
+#edgePop.on{display:flex; animation:nodeIn .18s ease}
+/* 내용이 길면 내용만 스크롤하고, 아래 단추 줄은 늘 보인다 */
+#edgePop .eBody{
+  flex:1 1 auto; min-height:0; overflow-y:auto; padding:22px 24px 16px;
+  scrollbar-width:thin; overscroll-behavior:contain;
+}
+#edgePop .eKind{font-size:13px; font-weight:800; color:var(--k,#868e96); letter-spacing:.02em; padding-right:46px}
+#edgePop .ePair{
+  font-size:21px; font-weight:800; line-height:1.4; letter-spacing:-.4px; margin:4px 0 12px; padding-right:46px;
+  color:var(--ink); word-break:keep-all;
+}
+#edgePop .ePair i{font-style:normal; color:var(--k,#868e96); font-weight:700; margin:0 3px}
+#edgePop .eWhy{color:#343a40}
+#edgePop .eWhy b{font-size:17px; color:var(--ink)}
+#edgePop .eX{
+  position:absolute; top:12px; right:12px; width:40px; height:40px; border:none; border-radius:50%;
+  background:var(--bg); font-size:17px; line-height:1; cursor:pointer; color:#495057; font-family:inherit;
+}
+#edgePop .eX:hover{background:#e9ecef}
+#edgePop .eBtns{display:flex; gap:8px; flex:none; padding:12px 24px 18px; border-top:1px solid var(--line)}
 #edgePop .eBtns button{
-  flex:1; font-size:11px; padding:5px 6px; border:1px solid var(--line); background:var(--bg);
-  border-radius:8px; font-family:inherit; cursor:pointer; color:#495057;
+  flex:1; min-height:44px; font-size:14.5px; font-weight:700; padding:8px 10px; border:1.5px solid var(--line);
+  background:var(--bg); border-radius:11px; font-family:inherit; cursor:pointer; color:#343a40; word-break:keep-all;
 }
-#edgePop .eBtns button:hover{border-color:#868e96; background:#fff}
+#edgePop .eBtns button.go{flex:2; background:#212529; border-color:#212529; color:#fff}
+#edgePop .eBtns button:hover{border-color:#868e96}
+#edgePop .eBtns button.go:hover{background:#000; border-color:#000}
+@media (max-width:640px){
+  #edgeView{padding:10px}
+  #edgePop{font-size:15px; border-radius:16px}
+  #edgePop .eBody{padding:18px 16px 14px}
+  #edgePop .eBtns{padding:10px 16px 14px}
+  #edgePop .ePair{font-size:19px}
+}
 #cmapBox{position:relative}
 #cmap{width:100%; display:block; overflow:visible}
 @keyframes edgeDraw{ from{ stroke-dashoffset:var(--len) } to{ stroke-dashoffset:0 } }
@@ -414,9 +443,9 @@ body.railHid #railOpen{display:flex}
   stroke-dasharray:var(--len); stroke-dashoffset:var(--len);
   animation:edgeDraw .55s cubic-bezier(.4,0,.2,1) forwards;
 }
-#cmap .edge.p{stroke:var(--amber); stroke-width:2.4}
-#cmap .edge.n{stroke:var(--blue); stroke-width:2.4}
-#cmap .edge.r{stroke:#adb5bd; stroke-width:2; stroke-dasharray:5 4 !important; animation:none; opacity:.85}
+#cmap .edge.p{stroke:var(--amber); stroke-width:4}
+#cmap .edge.n{stroke:var(--blue); stroke-width:4}
+#cmap .edge.r{stroke:#adb5bd; stroke-width:3.2; stroke-dasharray:7 6 !important; animation:none; opacity:.9}
 #cmap .elabel{
   font-size:11px; fill:#6b7280; font-family:inherit; paint-order:stroke;
   stroke:#fff; stroke-width:3.5px; stroke-linejoin:round;
@@ -499,7 +528,7 @@ body.railHid #railOpen{display:flex}
 .cmRow span{color:#5c636a}
 .cmHint{font-size:10.5px; color:var(--sub); text-align:center; margin:8px 0 4px}
 /* 교사 통찰 연결 (문서에 없는 개념 연결) */
-#cmap .edge.i{stroke:#9c36b5; stroke-width:2; stroke-dasharray:1 5 !important; animation:none; opacity:.75}
+#cmap .edge.i{stroke:#9c36b5; stroke-width:3.4; stroke-dasharray:1 7 !important; animation:none; opacity:.8}
 #cmap .node.i rect{stroke:#9c36b5; stroke-dasharray:3 3}
 .insBox{
   margin-top:12px; background:#faf5ff; border:1px solid #e9d5ff; border-left:3px solid #9c36b5;
@@ -1198,7 +1227,7 @@ details li.linkline{background:#fff9db; border-radius:8px; padding:6px 8px; list
   *{animation:none !important; transition:none !important}
   body{overflow:visible; height:auto}
   header, #browseView, #hubView, footer, #miscView, .lnBack, .pActs, .uToc, .qtools, .lvtabs,
-  #splitter, #railOpen, .lnFold, #edgePop, #tipView, .contribCard, #sec-ai{display:none !important}
+  #splitter, #railOpen, .lnFold, #edgeView, #edgePop, #tipView, .contribCard, #sec-ai{display:none !important}
   /* 탭 줄은 지금 탭 이름만 작은 제목으로 남긴다 */
   .uNav{position:static; margin:0 0 8px; padding:0; border:none}
   .uTabs{border:none}
@@ -1296,13 +1325,13 @@ details li.linkline{background:#fff9db; border-radius:8px; padding:6px 8px; list
 .spRow.on .spI>span{background:#fff; border-color:color-mix(in srgb, var(--ac) 30%, #fff); color:var(--ink); font-weight:600}
 .spI>i{font-size:11.5px; color:#adb5bd}
 .spI.wide{margin-top:2px}
-/* 연결선 팝오버의 같은 아이디어 */
+/* 연결선 카드의 같은 아이디어 */
 #edgePop .eIdea{
-  margin-top:7px; padding:7px 9px; border-radius:9px;
+  margin-top:12px; padding:11px 14px; border-radius:12px;
   background:#f8f9fa; border:1px solid var(--line);
-  font-size:11px; line-height:1.6; color:#495057;
+  font-size:14px; line-height:1.7; color:#495057;
 }
-#edgePop .eIdea b{display:block; margin-bottom:3px; color:var(--k); font-size:10.5px}
+#edgePop .eIdea b{display:block; margin-bottom:4px; color:var(--k); font-size:13px}
 @media print{ .ideaRest{display:block} .ideaRest>summary{display:none} }
 
 /* ===== 과정·기능 / 가치·태도 ===== */
@@ -1351,11 +1380,13 @@ details li.linkline{background:#fff9db; border-radius:8px; padding:6px 8px; list
 }
 /* 연결이 잇는 성취기준 */
 #edgePop .eStd{
-  margin-top:7px; padding:7px 9px; border-radius:9px;
+  margin-top:12px; padding:11px 14px; border-radius:12px;
   background:#fff; border:1px solid var(--line);
 }
-#edgePop .eStd>b{display:block; font-size:10.5px; color:var(--k); margin-bottom:4px}
-#edgePop .eArrow{font-size:10px; color:var(--sub); margin:4px 0 3px}
+#edgePop .eStd>b{display:block; font-size:13px; color:var(--k); margin-bottom:6px}
+#edgePop .eArrow{font-size:12.5px; font-weight:700; color:var(--sub); margin:8px 0 5px}
+#edgePop .stdL{font-size:14px; line-height:1.65; margin-bottom:6px}
+#edgePop .stdL i{font-size:11.5px; padding:2px 6px}
 .stdL{display:block; font-size:11px; line-height:1.55; color:#495057; margin-bottom:3px}
 .stdL i{
   font-style:normal; font-weight:800; font-size:9.5px; color:var(--sub);
@@ -1428,7 +1459,7 @@ footer#app-credit{flex:none}
 <div id="main">
   <!-- 허브: 첫 화면. 저작권 줄과 방문자 수는 여기에만 둔다. -->
   <div id="hubView"><div class="hubWrap" id="hubBody"></div>
-    <footer id="app-credit" style="width:100%;box-sizing:border-box;margin:0;padding:10px 12px;text-align:center;font-size:12.5px;line-height:1.6;color:#8a8f98;font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;border-top:1px solid rgba(128,128,128,.25);background:#fff;">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-12-23</span></footer>
+    <footer id="app-credit" style="width:100%;box-sizing:border-box;margin:0;padding:10px 12px;text-align:center;font-size:12.5px;line-height:1.6;color:#8a8f98;font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;border-top:1px solid rgba(128,128,128,.25);background:#fff;">© 2026 조승재(과학이조선생) · 해누리중학교 · All rights reserved<br><span style="font-size:11px;opacity:.85;">최종 업데이트: 2026-12-24</span></footer>
   </div>
   <!-- 탐색 모드: 지도 전체 폭 -->
   <div id="browseView">
@@ -1487,13 +1518,18 @@ footer#app-credit{flex:none}
         <button class="lnFold" id="foldBtn" onclick="setRail(false)" title="개념도 접고 내용을 넓게 보기">⇤</button>
       </div>
       <div id="lnMini"></div>
-      <div id="cmapBox"><svg id="cmap"></svg><div id="edgePop"></div></div>
+      <div id="cmapBox"><svg id="cmap"></svg></div>
       <div class="escHint">⛶ 를 누르면 개념도를 크게 봅니다 · ESC 로 돌아갑니다</div>
       <div id="lnLegend"></div>
     </aside>
     <div id="splitter" title="드래그하면 좌우 비율이 바뀝니다 · 더블클릭하면 기본값"></div>
     <div id="briefWrap"><div id="brief"></div></div>
   </div>
+</div>
+
+<!-- 연결선을 누르면 뜨는 카드: 화면 가운데에 크게. 바깥을 누르거나 ESC 로 닫는다 -->
+<div id="edgeView" onclick="if(event.target===this)hideEdge()">
+  <div id="edgePop" role="dialog" aria-modal="true" aria-label="두 단원이 이어지는 내용" tabindex="-1"></div>
 </div>
 
 <!-- 첫 방문 안내: 연결선을 눌러 보라는 것만 확실히 알리는 게 목적 -->
@@ -1792,6 +1828,7 @@ function renderHub(){
     <button style="--c:${AREA_BY.society.color}" onclick="goMap('society')"><img class="tart" src="${CARD_ART.society}" alt="">과학과 사회 ${areaCount('society')}단원</button>
     <button onclick="goMap(null)">＋ 통합과학(고1) ${areaCount('integrated')}단원</button>
     <button onclick="openMisc()">⚠️ 오개념 ${miscList().length}개 모아보기</button>
+    <button onclick="location.href='flow/'">📈 영역별 흐름 · 초3부터 진로선택까지</button>
   </div>`;
 
   h += hubPedagogy();
@@ -2323,7 +2360,7 @@ function renderLineage(u){
   const tier = (label, kind, total, shown, ids) =>
     tiers.push({label, kind, total, shown, y: y - 4, who: whoOf(ids.slice(shown))});
 
-  if(P.length){ tier('학생이 배우고 오는 곳', 'p', u.prev.length, P.length, ordPrev(u.prev)); y += 12; }
+  if(P.length){ tier('선수 단원', 'p', u.prev.length, P.length, ordPrev(u.prev)); y += 12; }
   const pn = layTier(P, 'p', 'up', labOf(P));
   if(pn.length) y += 8;
   const cur = {id: u.id, x: (W - (big?260:210))/2, y, w: big?260:210, h: CH, cls: 'cur'};
@@ -2333,9 +2370,9 @@ function renderLineage(u){
     y += 12; tier(label, kind, all.length, ids.length, kind==='i' ? ins.map(k=>k.other) : ordNext(all)); y += 12;
     return layTier(ids, cls, 'down', texts);
   };
-  const nn = mk(N, 'n', '여기서 이어지는 곳', 'n', u.next, labOf(N));
+  const nn = mk(N, 'n', '후속 단원', 'n', u.next, labOf(N));
   const rn = mk(R, 'r', '같은 시기 연계', 'r', u.related, labOf(R));
-  const inNodes = mk(I, 'i', '문서엔 없지만 이어지는 곳', 'i', ins, insLab);
+  const inNodes = mk(I, 'i', '문서에 없는 연결', 'i', ins, insLab);
   const H = y + 6;
   const drawn = new Set(nodes.map(n=>n.id));
 
@@ -2367,11 +2404,12 @@ function renderLineage(u){
   const EI = (kind, aId, bId, other, li, color) => li && ({
     kind, a: byId[aId].title, b: byId[bId].title, to: other,
     label: li.label || '', why: li.why || '', color,
-    codes: li.codes || [], codesTo: li.codesTo || [],
+    codes:   (aId === u.id ? li.codes   : li.codesTo) || [],
+    codesTo: (aId === u.id ? li.codesTo : li.codes)   || [],
   });
   pn.forEach((n, i) => {
     const li = linkInfo(u.id, n.id);
-    edge(n, cur, 'p', n.id, EI('학생이 배우고 오는 곳', n.id, u.id, n.id, li, 'var(--amber)'),
+    edge(n, cur, 'p', n.id, EI('선수 단원', n.id, u.id, n.id, li, 'var(--amber)'),
          {toX: spread(cur, i, pn.length)});
   });
   const down = [...nn.map(n=>({n,k:'n'})), ...rn.map(n=>({n,k:'r'})), ...inNodes.map(n=>({n,k:'i'}))];
@@ -2380,13 +2418,13 @@ function renderLineage(u){
     if(d.k === 'i'){
       const k = ins.find(x => x.other === d.n.id);
       edge(cur, d.n, 'i', d.n.id, k && {
-        kind: '문서엔 없지만 이어지는 개념', a: u.title, b: byId[d.n.id].title, to: d.n.id,
+        kind: '문서에 없는 연결', a: u.title, b: byId[d.n.id].title, to: d.n.id,
         label: k.concept || '', why: k.why || '', color: '#9c36b5',
       }, {fromX});
     } else {
       const li = linkInfo(u.id, d.n.id);
       edge(cur, d.n, d.k, d.n.id,
-           EI(d.k === 'n' ? '여기서 이어지는 곳' : '같은 시기 연계', u.id, d.n.id, d.n.id, li,
+           EI(d.k === 'n' ? '후속 단원' : '같은 시기 연계', u.id, d.n.id, d.n.id, li,
               d.k === 'n' ? 'var(--blue)' : '#adb5bd'), {fromX});
     }
   });
@@ -2472,10 +2510,10 @@ function renderLineage(u){
   const gBadge = t => t.year || ({e34:'초3·4', e56:'초5·6', h1:'고1', h2:'고1'}[t.grade])
     || (SUBJECTS[t.grade] ? SUBJECTS[t.grade].name : t.grade);
   const GRP = [
-    {k:'p', label:'학생이 배우고 오는 곳', ar:'↑', c:'var(--amber)', ids: ordPrev(u.prev)},
-    {k:'n', label:'여기서 이어지는 곳',   ar:'↓', c:'var(--blue)',  ids: ordNext(u.next)},
+    {k:'p', label:'선수 단원', ar:'↑', c:'var(--amber)', ids: ordPrev(u.prev)},
+    {k:'n', label:'후속 단원',   ar:'↓', c:'var(--blue)',  ids: ordNext(u.next)},
     {k:'r', label:'같은 시기 연계',       ar:'≈', c:'#adb5bd',      ids: ordNext(u.related)},
-    {k:'i', label:'문서엔 없지만 이어지는 곳', ar:'◇', c:'#9c36b5', ids: ins.map(x=>x.other)},
+    {k:'i', label:'문서에 없는 연결', ar:'◇', c:'#9c36b5', ids: ins.map(x=>x.other)},
   ];
   let nRow = 0;
   for(const g of GRP){
@@ -3178,6 +3216,7 @@ let EDGES = [];
 function hideEdge(){
   const p = document.getElementById('edgePop');
   p.classList.remove('on');
+  document.getElementById('edgeView').classList.remove('on');
   document.querySelectorAll('#cmap .edge.hl').forEach(e=>e.classList.remove('hl'));
 }
 function showEdge(i, px, py){
@@ -3189,7 +3228,8 @@ function showEdge(i, px, py){
   if(path) path.classList.add('hl');
   pop.style.setProperty('--k', e.color);
   pop.innerHTML =
-    `<div class="eKind">${esc(e.kind)}</div>` +
+    `<button class="eX" onclick="hideEdge()" aria-label="닫기">✕</button>` +
+    `<div class="eBody"><div class="eKind">${esc(e.kind)}</div>` +
     `<div class="ePair">${esc(e.a)} <i>→</i> ${esc(e.b)}</div>` +
     (e.label ? `<div class="eWhy"><b>${esc(e.label)}</b></div>` : '') +
     `<div class="eWhy">${esc(e.why)}</div>` +
@@ -3202,13 +3242,12 @@ function showEdge(i, px, py){
       const si = sharedIdea(byId[selected], byId[e.to]);
       return si ? `<div class="eIdea"><b>🧭 같은 핵심 아이디어를 향합니다</b>${esc(si)}</div>` : '';
     })() +
-    `<div class="eBtns"><button onclick="hideEdge();select('${e.to}')">그 단원 열기</button>` +
+    `</div><div class="eBtns"><button class="go" onclick="hideEdge();select('${e.to}')">「${esc(byId[e.to] ? byId[e.to].title : '그')}」 단원 열기</button>` +
     `<button onclick="hideEdge()">닫기</button></div>`;
-  const box = document.getElementById('cmapBox').getBoundingClientRect();
-  const w = 250;
-  pop.style.left = Math.max(2, Math.min(box.width - w - 2, px - w/2)) + 'px';
-  pop.style.top  = Math.max(2, py + 10) + 'px';
+  // 누른 자리 옆이 아니라 화면 가운데에 크게 띄운다 (px, py 는 이제 쓰지 않는다)
   pop.classList.add('on');
+  document.getElementById('edgeView').classList.add('on');
+  if(pop.focus) pop.focus();
 }
 document.addEventListener('click', e=>{
   const pop = document.getElementById('edgePop');

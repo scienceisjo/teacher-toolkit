@@ -91,6 +91,56 @@ for (const u of U) {
 }
 ok(tried > 0 && shown === tried, `팝오버에 성취기준이 뜬 연결 ${shown}/${tried}`);
 
+// 7-1) 카드는 a 의 기준, 「↓ b」, b 의 기준 순서로 찍는다. 선수 단원 카드에서도 위가 앞 단원 것이어야 한다
+{
+  const title2id = {};
+  for (const u of U) title2id[u.title] = u.id;
+  let nEdge = 0, wrongA = 0, wrongB = 0, prevWith = 0;
+  for (const u of U) {
+    B.renderLineage(u);
+    B.EDGES.forEach(e => {
+      if (!e || !/단원|연계/.test(e.kind)) return;
+      const a = e.kind === '선수 단원' ? e.to : u.id;
+      const b = e.kind === '선수 단원' ? u.id : e.to;
+      if (!(e.codes || []).length && !(e.codesTo || []).length) return;
+      nEdge++;
+      if (e.kind === '선수 단원') prevWith++;
+      if ((e.codes || []).some(c => !codesOf[a].has(c))) wrongA++;
+      if ((e.codesTo || []).some(c => !codesOf[b].has(c))) wrongB++;
+    });
+  }
+  ok(nEdge > 0 && prevWith > 0, `성취기준이 실린 카드 ${nEdge}장 (선수 단원 ${prevWith}장)`);
+  ok(wrongA === 0, `카드 위쪽 기준은 모두 앞 단원 것 (어긋난 카드 ${wrongA}장)`);
+  ok(wrongB === 0, `「↓」 아래 기준은 모두 뒤 단원 것 (어긋난 카드 ${wrongB}장)`);
+}
+
+// 7-2) 카드는 화면 가운데에 크게 뜬다
+{
+  const u = byId['e56-05'];
+  B.renderLineage(u);
+  B.showEdge(0, 0, 0);
+  const h = els.edgePop.innerHTML || '';
+  ok(els.edgeView.classList.contains('on') && els.edgePop.classList.contains('on'), '선을 누르면 화면 전체 위에 카드가 뜬다');
+  ok(/class="eX"[^>]*aria-label="닫기"/.test(h), '카드에 닫기 버튼(✕)');
+  ok(/<div class="eBody">[\s\S]*<\/div><div class="eBtns">/.test(h), '내용 칸과 단추 줄이 따로 있다 (내용만 스크롤)');
+  ok(h.includes(`「${byId[B.EDGES[0].to].title}」 단원 열기`), '여는 단추에 단원 이름이 적힌다');
+  ok(!/배우고 오는 곳|이어지는 곳/.test(h + (els.cmap.innerHTML || '') + (els.lnLegend.innerHTML || '')), '옛 이름(배우고 오는 곳, 이어지는 곳)이 남지 않음');
+  ok(/선수 단원/.test(els.cmap.innerHTML || '') && /후속 단원/.test(els.cmap.innerHTML || ''), '개념도 층 이름은 선수 단원, 후속 단원');
+  ctx.hideEdge();
+  ok(!els.edgeView.classList.contains('on') && !els.edgePop.classList.contains('on'), '닫으면 카드와 바탕이 함께 사라진다');
+
+  const css = require('fs').readFileSync(require('path').join(__dirname, '..', 'app_template.html'), 'utf8');
+  const num = (re) => { const m = css.match(re); return m ? parseFloat(m[1]) : NaN; };
+  ok(/#edgeView\{\s*position:fixed; inset:0;/.test(css), '카드 바탕은 화면 전체(fixed)');
+  ok(/#edgePop\{\s*position:relative; width:min\(640px,100%\)/.test(css), '카드 폭 640px (예전 250px)');
+  ok(num(/#edgePop\{[^}]*?font-size:([\d.]+)px/) >= 15, `카드 글자 ${num(/#edgePop\{[^}]*?font-size:([\d.]+)px/)}px (예전 12px)`);
+  ok(num(/#cmap \.edge\.p\{[^}]*stroke-width:([\d.]+)/) >= 4 && num(/#cmap \.edge\.n\{[^}]*stroke-width:([\d.]+)/) >= 4, '선수, 후속 연결선 4px 이상 (예전 2.4px)');
+  ok(num(/#cmap \.edge\.r\{[^}]*stroke-width:([\d.]+)/) >= 3 && num(/#cmap \.edge\.i\{[^}]*stroke-width:([\d.]+)/) >= 3, '점선 연결선 3px 이상 (예전 2px)');
+  ok(/#cmap path\.edge\.hl\{stroke-width:7\.5/.test(css), '누른 선 강조는 종류별 굵기보다 우선한다');
+  ok(/#edgeView, #edgePop, #tipView/.test(css), '인쇄에는 카드가 나오지 않는다');
+  ok(/#edgePop \.eBody\{[^}]*overflow-y:auto/.test(css) && /#edgePop \.eBtns\{[^}]*flex:none/.test(css), '긴 카드에서도 단추 줄은 늘 보인다');
+}
+
 // 8) 목록 행에도 코드가 붙는가
 B.renderLineage(byId['h2-02']);
 const leg = els.lnLegend.innerHTML || '';

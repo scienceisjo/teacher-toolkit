@@ -203,7 +203,7 @@ body.viewer.recording #back{display:none}
     <svg id="cmap" viewBox="0 0 960 1180" xmlns="http://www.w3.org/2000/svg"></svg>
     <div id="tap"></div>
     <div id="pop">
-      <div class="k">여기서 이어지는 곳</div>
+      <div class="k">후속 단원</div>
       <div class="pair">물질의 상태 변화 <i>→</i> 화학 변화의 자발성</div>
       <div class="lb">열에너지 출입 → 엔탈피</div>
       <div class="why">상태 변화에서 열에너지가 출입함을 이해했다면, 선택과목에서는 이를 엔탈피와 엔트로피로 정량화한다</div>
@@ -337,8 +337,8 @@ function build(){
       <text class="t" x="${cx(n)}" y="${n.y + (n.cls === 'cur' ? 100 : 88)}" text-anchor="middle">${n.t}</text>
     </g>`;
   });
-  const tiers = `<text class="tier" x="4" y="34">학생이 배우고 오는 곳</text>
-                 <text class="tier" x="4" y="800">여기서 이어지는 곳</text>`;
+  const tiers = `<text class="tier" x="4" y="34">선수 단원</text>
+                 <text class="tier" x="4" y="800">후속 단원</text>`;
   document.getElementById('cmap').innerHTML = tiers + ed + lb + nd;
 }
 build();

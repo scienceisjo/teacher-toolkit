@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>영역별 흐름 · 과학 나선 교육과정 지도</title>
+<meta name="description" content="운동과 에너지, 물질, 생명, 지구와 우주. 같은 개념이 초등부터 고등 진로선택까지 학년마다 무엇이 더해지고 어느 수준으로 다뤄지는지 정리했습니다.">
+<meta property="og:title" content="영역별 흐름 · 과학 나선 교육과정 지도">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://scienceisjo.github.io/teacher-toolkit/science-curriculum-map/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#1b1d20; --sub:#6b7280; --line:#e5e7eb; --brand:#17395c;
+  --energy:#e03131; --matter:#f08c00; --life:#2f9e44; --earth:#1971c2;
+  --c:var(--energy);
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased; line-height:1.7; font-size:16px;
+}
+a{color:inherit}
+button{font:inherit; color:inherit; cursor:pointer}
+.rainbow{height:5px; background:linear-gradient(90deg,
+  var(--energy) 0 25%, var(--matter) 25% 50%, var(--life) 50% 75%, var(--earth) 75% 100%)}
+.wrap{max-width:1180px; margin:0 auto; padding:0 22px}
+
+/* 머리 */
+header.top{background:#fff; border-bottom:1px solid var(--line); padding:26px 0 0}
+.back{display:inline-block; font-size:14px; color:var(--sub); text-decoration:none; margin-bottom:10px}
+.back:hover{color:var(--ink)}
+h1{font-family:'Nanum Myeongjo',serif; font-size:clamp(26px,4.4vw,36px); color:var(--brand); letter-spacing:-.5px}
+.top .lead{color:#495057; font-size:16.5px; margin:8px 0 18px; max-width:760px}
+
+/* 영역 고르기 */
+.areas{display:flex; gap:6px; flex-wrap:wrap}
+.areas button{
+  border:1px solid var(--line); border-bottom:none; background:#f1f3f5; color:#495057;
+  padding:11px 20px; border-radius:12px 12px 0 0; font-size:16.5px; font-weight:700;
+  display:flex; align-items:center; gap:8px; min-height:48px;
+}
+.areas button i{width:11px; height:11px; border-radius:50%; background:var(--ac); flex:none}
+.areas button[aria-selected="true"]{background:var(--bg); color:var(--ink); box-shadow:inset 0 3px 0 var(--ac)}
+
+main{padding:26px 0 70px}
+.overview{font-size:17px; color:#343a40; max-width:860px; margin-bottom:18px}
+
+/* 수준 안내 */
+.legend{
+  background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; margin-bottom:22px;
+  display:flex; flex-wrap:wrap; gap:8px 22px; align-items:center; font-size:14px; color:#495057;
+}
+.legend b{color:var(--ink); font-size:14.5px}
+.legend .lv{display:inline-flex; align-items:center; gap:7px}
+.meter{display:inline-flex; gap:2px; vertical-align:middle}
+.meter i{width:7px; height:13px; border-radius:2px; background:#e9ecef}
+.meter i.on{background:var(--c)}
+.meter.none i{background:repeating-linear-gradient(45deg,#dee2e6 0 3px,#f8f9fa 3px 6px)}
+
+/* 갈래 바로 가기 */
+.jump{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px}
+.jump a{
+  text-decoration:none; font-size:14.5px; font-weight:700; padding:7px 14px; border-radius:999px;
+  background:#fff; border:1px solid color-mix(in srgb, var(--c) 35%, #fff); color:color-mix(in srgb, var(--c) 78%, #000);
+}
+
+/* 갈래 */
+section.strand{padding:34px 0 8px; border-top:1px solid var(--line); margin-top:26px}
+section.strand:first-of-type{border-top:none; margin-top:0}
+h2{font-family:'Nanum Myeongjo',serif; font-size:clamp(22px,3.4vw,28px); color:var(--brand); display:flex; align-items:center; gap:10px}
+h2::before{content:''; width:8px; height:26px; border-radius:3px; background:var(--c); flex:none}
+.strand > .lead{color:#495057; margin:6px 0 16px; max-width:860px}
+.two{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:26px}
+.two > div{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px}
+.two h3{font-size:15px; color:color-mix(in srgb, var(--c) 78%, #000); margin-bottom:4px}
+.two p{font-size:15.5px; color:#343a40}
+h3.sub{font-size:17px; margin:26px 0 12px; color:var(--ink)}
+h3.sub small{font-weight:400; color:var(--sub); font-size:14px; margin-left:6px}
+
+/* 개념별 흐름 (계단) */
+.thread{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px 18px; margin-bottom:14px}
+.thread h4{font-size:17px; margin-bottom:12px}
+.steps{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(146px,1fr); gap:10px; align-items:end; overflow-x:auto; padding-bottom:2px}
+.st{display:flex; flex-direction:column; min-width:0}
+.st .box{
+  border:1px solid color-mix(in srgb, var(--c) 30%, #e5e7eb); border-bottom:none;
+  border-radius:10px 10px 0 0; padding:10px 12px 11px; background:#fff;
+}
+.st .when{font-size:13px; font-weight:800; color:color-mix(in srgb, var(--c) 80%, #000)}
+.st .unit{display:block; font-size:13px; color:var(--sub); text-decoration:none; margin-bottom:5px; line-height:1.45}
+.st .unit:hover{color:var(--ink); text-decoration:underline}
+.st .lvl{font-size:12.5px; font-weight:700; color:#495057; display:flex; align-items:center; gap:6px; margin-bottom:5px}
+.st p{font-size:14.5px; line-height:1.6; color:#212529}
+.st .riser{
+  height:calc(var(--lv) * 15px + 8px);
+  background:color-mix(in srgb, var(--c) calc(10% + var(--lv) * 11%), #fff);
+  border-radius:0 0 10px 10px;
+}
+.st.none .box{border-style:dashed; background:#fafafa}
+.st.none p{color:#6b7280}
+.st.none .riser{background:repeating-linear-gradient(45deg,#eceef0 0 5px,#f8f9fa 5px 10px)}
+.fx{
+  display:inline-block; font-family:'Cambria Math','Times New Roman',serif; font-size:15px;
+  background:#f8f9fa; border:1px solid var(--line); border-radius:6px; padding:1px 8px; margin:6px 4px 0 0; color:#212529;
+  max-width:100%; overflow-wrap:anywhere;
+}
+
+/* 학년별 단원 */
+.band{display:grid; grid-template-columns:96px 1fr; gap:12px; padding:12px 0; border-top:1px dashed var(--line)}
+.band:first-child{border-top:none}
+.band .bn{font-size:15px; font-weight:800; color:#343a40; padding-top:10px}
+.band .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:10px}
+.cardU{background:#fff; border:1px solid var(--line); border-left:4px solid var(--c); border-radius:10px; padding:11px 14px 12px; min-width:0}
+.cardU .ut{font-weight:800; font-size:16px; text-decoration:none; display:inline-block}
+.cardU .ut:hover{text-decoration:underline}
+.cardU .co{font-size:13px; color:var(--sub); margin-left:6px}
+.cardU .lvl{font-size:13px; font-weight:700; color:#495057; display:flex; align-items:center; gap:6px; margin:4px 0 6px}
+.chips{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:7px}
+.chips span{font-size:13px; background:color-mix(in srgb, var(--c) 9%, #fff); color:#343a40; border-radius:6px; padding:1px 8px}
+.cardU p{font-size:14.5px; line-height:1.6; color:#343a40}
+.basis{font-size:12px; color:var(--sub); margin-top:7px}
+
+/* 알아 둘 점, 근거 */
+.notes{background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:34px}
+.notes h3{font-size:16px; margin-bottom:8px}
+.notes ul{padding-left:20px; font-size:15px; color:#343a40}
+.notes li{margin-bottom:5px}
+footer{border-top:1px solid var(--line); background:#fff; padding:22px 0 30px; font-size:14px; color:var(--sub)}
+footer p{max-width:860px; margin-bottom:6px}
+
+@media (max-width:760px){
+  .wrap{padding:0 14px}
+  .areas button{padding:9px 13px; font-size:15px}
+  .two{grid-template-columns:1fr}
+  .steps{grid-auto-flow:row; grid-auto-columns:auto; align-items:stretch}
+  .st{flex-direction:row}
+  .st .riser{order:-1; flex:none; height:auto; width:calc(var(--lv) * 5px + 8px); border-radius:10px 0 0 10px}
+  .st .box{flex:1; min-width:0; border:1px solid color-mix(in srgb, var(--c) 30%, #e5e7eb); border-left:none; border-radius:0 10px 10px 0}
+  .band{grid-template-columns:1fr; gap:6px}
+  .band .bn{padding-top:0}
+  .band .cards{grid-template-columns:1fr}
+}
+@media print{
+  header.top .areas, .jump, .back{display:none}
+  body{background:#fff}
+  .thread, .cardU, .two > div{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="rainbow"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="../">과학 나선 교육과정 지도</a>
+    <h1>영역별 흐름</h1>
+    <p class="lead">초등 3학년부터 고등학교 진로선택까지, 한 영역의 내용이 학년마다 무엇이 더해지고 어느 수준으로 다뤄지는지 정리했습니다.</p>
+    <div class="areas" role="tablist" aria-label="영역" id="areas"></div>
+  </div>
+</header>
+<main>
+  <div class="wrap" id="view"></div>
+</main>
+<footer>
+  <div class="wrap">
+    <p><b>근거</b> 중학교와 통합과학은 비상교육 교과서(2022 개정)를, 고등학교 선택과목은 비상교육 참고서를 읽고 정리했습니다. 초등학교는 교과서를 보지 않았고 성취기준만 근거로 썼습니다.</p>
+    <p>출판사에 따라 다루는 수준이 다를 수 있습니다. 참고서에는 교과서에 없는 내용이 섞여 있어서, 선택과목의 수준은 실제 수업보다 높게 적혔을 수 있습니다.</p>
+    <p>단원 이름을 누르면 지도에서 그 단원이 열립니다.</p>
+  </div>
+</footer>
+<script>
+const FLOW = /*__DATA__*/null;
+const BANDS = [['e34','초3~4'],['e56','초5~6'],['m1','중1'],['m2','중2'],['m3','중3'],['h','통합과학'],['s1','일반선택'],['s2','진로선택']];
+const BAND_NAME = Object.fromEntries(BANDS);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const U = id => FLOW.units[id] || {t:id, c:''};
+const unitHref = id => '../#u=' + encodeURIComponent(id);
+
+function meter(lv){
+  if(!lv) return '<span class="meter none" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
+  let s = '<span class="meter" aria-hidden="true">';
+  for(let i = 1; i <= 6; i++) s += `<i class="${i <= lv ? 'on' : ''}"></i>`;
+  return s + '</span>';
+}
+function lvName(area, lv){ return lv ? FLOW.levels[area][lv - 1] : '다루지 않음'; }
+
+function renderThread(area, t){
+  const steps = t.steps.map(s => `
+    <div class="st${s.level ? '' : ' none'}" style="--lv:${s.level || 0}">
+      <div class="box">
+        <div class="when">${esc(BAND_NAME[s.band])}</div>
+        <a class="unit" href="${unitHref(s.unit)}" title="지도에서 이 단원 열기">${esc(U(s.unit).c)} · ${esc(U(s.unit).t)}</a>
+        <div class="lvl">${meter(s.level)}${esc(lvName(area, s.level))}</div>
+        <p>${esc(s.text)}</p>
+        ${s.formula ? `<span class="fx">${esc(s.formula)}</span>` : ''}
+      </div>
+      <div class="riser"></div>
+    </div>`).join('');
+  return `<div class="thread"><h4>${esc(t.concept)}</h4><div class="steps">${steps}</div></div>`;
+}
+
+function renderStages(area, stages){
+  return BANDS.map(([b, name]) => {
+    const list = stages.filter(s => s.band === b);
+    if(!list.length) return '';
+    const cards = list.map(s => `
+      <div class="cardU">
+        <a class="ut" href="${unitHref(s.unit)}" title="지도에서 이 단원 열기">${esc(U(s.unit).t)}</a><span class="co">${esc(U(s.unit).c)}</span>
+        <div class="lvl">${meter(s.level)}${esc(lvName(area, s.level))}</div>
+        <div class="chips">${(s.scope || []).map(x => `<span>${esc(x)}</span>`).join('')}</div>
+        <p>${esc(s.how)}</p>
+        ${(s.formulas || []).map(f => `<span class="fx">${esc(f)}</span>`).join('')}
+        <div class="basis">근거: ${esc(s.basis)}</div>
+      </div>`).join('');
+    return `<div class="band"><div class="bn">${esc(name)}</div><div class="cards">${cards}</div></div>`;
+  }).join('');
+}
+
+function render(areaId){
+  const a = FLOW.areas.find(x => x.area === areaId) || FLOW.areas[0];
+  document.documentElement.style.setProperty('--c', `var(--${a.area})`);
+  document.querySelectorAll('#areas button').forEach(b => b.setAttribute('aria-selected', b.dataset.a === a.area ? 'true' : 'false'));
+  const legend = FLOW.levels[a.area].map((n, i) => `<span class="lv">${meter(i + 1)}${esc(n)}</span>`).join('');
+  const jump = a.strands.map(s => `<a href="#${a.area}/${s.id}">${esc(s.name)}</a>`).join('');
+  const strands = a.strands.map(s => `
+    <section class="strand" id="s-${esc(s.id)}">
+      <h2>${esc(s.name)}</h2>
+      <p class="lead">${esc(s.lead)}</p>
+      <div class="two">
+        <div><h3>넓어지는 내용</h3><p>${esc(s.wider)}</p></div>
+        <div><h3>깊어지는 수준</h3><p>${esc(s.deeper)}</p></div>
+      </div>
+      <h3 class="sub">개념별 흐름<small>같은 개념을 학년마다 어느 수준으로 다루는지</small></h3>
+      ${s.threads.map(t => renderThread(a.area, t)).join('')}
+      <h3 class="sub">학년별 단원<small>이 갈래에 드는 단원과 다루는 수준</small></h3>
+      <div class="bands">${renderStages(a.area, s.stages)}</div>
+    </section>`).join('');
+  const cautions = (a.cautions || []).length
+    ? `<div class="notes"><h3>알아 둘 점</h3><ul>${a.cautions.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>` : '';
+  document.getElementById('view').innerHTML = `
+    <p class="overview">${esc(a.overview)}</p>
+    <div class="legend"><b>다루는 수준</b>${legend}<span class="lv">${meter(0)}다루지 않음</span></div>
+    <nav class="jump" aria-label="갈래">${jump}</nav>
+    ${strands}${cautions}`;
+  document.title = `${a.name} · 영역별 흐름 · 과학 나선 교육과정 지도`;
+}
+
+function applyHash(){
+  const m = (location.hash || '').replace(/^#/, '').split('/');
+  const areaId = FLOW.areas.some(x => x.area === m[0]) ? m[0] : FLOW.areas[0].area;
+  render(areaId);
+  const el = m[1] && document.getElementById('s-' + m[1]);
+  if(el) el.scrollIntoView();
+  else window.scrollTo(0, 0);
+}
+
+document.getElementById('areas').innerHTML = FLOW.areas.map(a =>
+  `<button role="tab" data-a="${a.area}" style="--ac:var(--${a.area})" aria-selected="false"><i></i>${esc(a.name)}</button>`).join('');
+document.getElementById('areas').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if(b){ location.hash = b.dataset.a; }
+});
+window.addEventListener('hashchange', applyHash);
+applyHash();
+</script>
+</body>
+</html>

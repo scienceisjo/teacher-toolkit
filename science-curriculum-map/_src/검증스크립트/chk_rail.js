@@ -97,6 +97,6 @@ B.renderLineage(B.byId['m13-16']);
 ok(!/<details/.test(legend()), '목록에 접힌 부분 없음 (인쇄 손실 해소)');
 ok(count(legend(), /class="cmRow/g) === 14, `화학 반응의 규칙성 목록 ${count(legend(), /class="cmRow/g)}행 (연결 14개)`);
 ok(/cmRow off/.test(legend()), '그림 밖 연결이 목록에 점선으로 표시됨');
-ok(/cmg-i/.test(legend()), '통찰(문서엔 없지만 이어지는 곳)도 목록에 들어감');
+ok(/cmg-i/.test(legend()), '통찰(문서에 없는 연결)도 목록에 들어감');
 
 done();
