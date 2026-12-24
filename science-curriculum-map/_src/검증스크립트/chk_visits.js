@@ -17,7 +17,8 @@ ctx.fetch = (url, opts) => { calls.push({ url, opts });
   const c = calls[0];
   ok(c.url.endsWith('/rest/v1/rpc/bump_visit'), `첫 방문은 bump_visit (${c.url.split('/').pop()})`);
   ok(c.opts.headers.apikey === B.VISITS.anonKey, 'apikey 헤더 정확');
-  ok(c.opts.headers.Authorization === 'Bearer ' + B.VISITS.anonKey, 'Bearer 헤더 정확');
+  // publishable 키(sb_publishable_…)는 JWT 가 아니라서 apikey 헤더로만 보낸다.
+  ok(!('Authorization' in c.opts.headers), 'Authorization 헤더는 보내지 않음');
   ok(JSON.parse(c.opts.body).p_site === 'science-curriculum-map', 'site 파라미터 정확');
   const full = h => /VISIT/.test(h) && /TOTAL/.test(h) && /TODAY/.test(h) && /5,340/.test(h) && />12</.test(h);
   // 방문자 수는 첫 화면 통계 줄에만 둔다. 머리글 배지는 지도·단원 화면의 높이를 가져가서 뺐다.
