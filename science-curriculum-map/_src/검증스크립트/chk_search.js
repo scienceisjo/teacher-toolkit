@@ -30,6 +30,7 @@ const want = {
   hook: sum(u => (B.DATA.hooks[u.id] || {}).question ? 1 : 0),
   real: sum(u => (B.DATA.reallife[u.id] || []).length),
   self: sum(u => ((B.DATA.selfcheck[u.id] || {}).items || []).length),
+  con: sum(u => B.DATA.concepts[u.id].items.length),
 };
 const off = Object.keys(want).filter(k => by[k] !== want[k]);
 ok(off.length === 0, `색인 ${IDX.length}줄 — 단원 ${by.title}, 성취기준 ${by.std}, 해설 ${by.hae}, 고려사항 ${by.gor}, 탐구 ${by.tamgu}, 오개념 ${by.mis}, ` +

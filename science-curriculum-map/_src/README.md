@@ -8,7 +8,7 @@
 1. 화면은 `app_template.html`, 내용은 `*.json` 을 고친다.
 2. `python build.py` 로 `../index.html` 을 다시 만든다.
    배포본을 건드리지 않고 비교만 하려면 `python build.py 다른경로.html`.
-3. `검증스크립트/README.md` 의 19개 점검과 `python audit_links.py` 를 돌린다.
+3. `검증스크립트/README.md` 의 20개 점검과 `python audit_links.py` 를 돌린다.
 4. 전부 통과하면 `index.html` 과 고친 원본을 함께 커밋한다.
 
 ## 파일
@@ -18,7 +18,9 @@
 | `app_template.html` | 화면 코드. `__CURRICULUM_DATA__` 자리에 데이터가 들어간다. |
 | `build.py` | json 을 합쳐 `../index.html` 을 만든다. |
 | `curriculum.json` | 108단원 성취기준, 해설, 고려사항, 탐구 활동, 연계 |
-| `items_*.json` | 진단 문항과 형성 문항 |
+| `items_*.json` | 진단 문항과 형성 문항. `con` 은 그 문항이 묻는 핵심개념 (`개념` 또는 `단원id\|개념`) |
+| `concepts.json` | 단원별 핵심개념: 이름, 뜻, 다루는 수준, 식, 성취기준. `basis` 는 무엇을 보고 썼는지(교과서, 참고서, 성취기준) |
+| `concept_link.json` | 연결마다 이어지는 핵심개념의 짝 (`앞단원\|뒤단원`). 이름은 `concepts.json` 과 글자까지 같아야 하고, 다르면 빌드가 멈춘다 |
 | `links.json`, `pair_link.json`, `link_add.json`, `insights.json` | 단원 사이 연결과 그 설명 |
 | `standards.json` | 성취수준 A~E |
 | `content.json` | 도입 발문, 실생활 예시 |

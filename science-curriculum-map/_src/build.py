@@ -314,6 +314,41 @@ else:
     data['insights'] = []
     print('통찰 연결 파일 없음 - 건너뜀')
 
+# 단원별 핵심개념과, 연결마다 이어지는 핵심개념의 짝
+# concepts.json       단원id → {basis, items:[{name, text, how, formula, codes}]}
+# concept_link.json   '앞단원|뒤단원' → [{a, b, add}]   a, b 는 핵심개념 이름과 글자까지 같아야 한다
+con_path, cl_path = os.path.join(HERE, 'concepts.json'), os.path.join(HERE, 'concept_link.json')
+data['concepts'], data['conceptLinks'] = {}, {}
+if os.path.exists(con_path):
+    _con = json.load(open(con_path, encoding='utf-8'))
+    _names = {k: {x['name'] for x in v['items']} for k, v in _con.items()}
+    _err = [f'알 수 없는 단원 {k}' for k in _con if k not in unit_ids]
+    _err += [f'핵심개념 없는 단원 {k}' for k in sorted(unit_ids) if k not in _con]
+    for _u in data['units']:
+        _codes = {s['code'] for s in _u['standards']}
+        for _x in _con.get(_u['id'], {}).get('items', []):
+            _err += [f"{_u['id']} 「{_x['name']}」: 이 단원 것이 아닌 성취기준 {c}" for c in _x['codes'] if c not in _codes]
+    _cl = json.load(open(cl_path, encoding='utf-8')) if os.path.exists(cl_path) else {}
+    for _k, _rows in _cl.items():
+        _a, _b = _k.split('|')
+        for _r in _rows:
+            if _r['a'] not in _names.get(_a, ()): _err.append(f"연결 {_k}: {_a} 에 없는 핵심개념 「{_r['a']}」")
+            if _r['b'] not in _names.get(_b, ()): _err.append(f"연결 {_k}: {_b} 에 없는 핵심개념 「{_r['b']}」")
+    for _uid, _it in items.items():
+        for _kind in ('diag', 'form'):
+            for _i, _q in enumerate(_it[_kind]['items']):
+                for _c in _q.get('con', []):
+                    _p, _, _n = _c.rpartition('|')
+                    if _n not in _names.get(_p or _uid, ()): _err.append(f'문항 {_uid} {_kind}[{_i}]: 없는 핵심개념 「{_c}」')
+    if _err:
+        print('  !! 핵심개념 자료 검사 실패')
+        for _e in _err[:30]: print('     ' + _e)
+        sys.exit(1)
+    data['concepts'], data['conceptLinks'] = _con, _cl
+    print(f"핵심개념: {len(_con)}단원 / {sum(len(v['items']) for v in _con.values())}개 · 연결 {len(_cl)}개에 짝 {sum(len(v) for v in _cl.values())}개")
+else:
+    print('핵심개념 파일 없음 - 건너뜀')
+
 # 도입 방안·실생활 예시 병합 (content.json)
 content_path = os.path.join(HERE, 'content.json')
 if os.path.exists(content_path):

@@ -132,7 +132,7 @@ ok(tried > 0 && shown === tried, `팝오버에 성취기준이 뜬 연결 ${show
   const css = require('fs').readFileSync(require('path').join(__dirname, '..', 'app_template.html'), 'utf8');
   const num = (re) => { const m = css.match(re); return m ? parseFloat(m[1]) : NaN; };
   ok(/#edgeView\{\s*position:fixed; inset:0;/.test(css), '카드 바탕은 화면 전체(fixed)');
-  ok(/#edgePop\{\s*position:relative; width:min\(640px,100%\)/.test(css), '카드 폭 640px (예전 250px)');
+  ok(/#edgePop\{\s*position:relative; width:min\(860px,100%\)/.test(css), '카드 폭 860px (핵심개념을 두 칸으로 나란히 놓는다)');
   ok(num(/#edgePop\{[^}]*?font-size:([\d.]+)px/) >= 15, `카드 글자 ${num(/#edgePop\{[^}]*?font-size:([\d.]+)px/)}px (예전 12px)`);
   ok(num(/#cmap \.edge\.p\{[^}]*stroke-width:([\d.]+)/) >= 4 && num(/#cmap \.edge\.n\{[^}]*stroke-width:([\d.]+)/) >= 4, '선수, 후속 연결선 4px 이상 (예전 2.4px)');
   ok(num(/#cmap \.edge\.r\{[^}]*stroke-width:([\d.]+)/) >= 3 && num(/#cmap \.edge\.i\{[^}]*stroke-width:([\d.]+)/) >= 3, '점선 연결선 3px 이상 (예전 2px)');

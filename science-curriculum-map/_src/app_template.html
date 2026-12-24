@@ -89,6 +89,7 @@ select.hbtn{appearance:auto; padding:6px 8px}
 .sU .sN{margin-left:auto; font-size:11.5px; color:#868e96; white-space:nowrap}
 .sHit{font-size:13px; line-height:1.55; padding-left:28px}
 .sK{flex:none; min-width:62px; text-align:center; font-size:11px; font-weight:700; padding:1px 7px; border-radius:10px; background:#eef1f4; color:#495057; white-space:nowrap}
+.sK.g-con{background:#fff4e0; color:#a35200}
 .sK.g-mis{background:#fff0f0; color:#c92a2a}
 .sK.g-tamgu{background:#e7f5ff; color:#1864ab}
 .sK.g-idea{background:#fff9db; color:#7a5600}
@@ -396,7 +397,7 @@ body.railHid #railOpen{display:flex}
 }
 #edgeView.on{display:flex}
 #edgePop{
-  position:relative; width:min(640px,100%); max-height:100%; overflow:hidden; background:#fff;
+  position:relative; width:min(860px,100%); max-height:100%; overflow:hidden; background:#fff;
   border:2px solid var(--k,#adb5bd); border-radius:18px; flex-direction:column;
   box-shadow:0 24px 60px rgba(0,0,0,.28); font-size:15.5px; line-height:1.75; display:none; outline:none;
 }
@@ -526,6 +527,11 @@ body.railHid #railOpen{display:flex}
 .cmRow .ar{color:var(--k); font-weight:800; flex:none; font-size:12px}
 .cmRow b{display:block; color:#212529; font-size:12px; margin-bottom:1px}
 .cmRow span{color:#5c636a}
+.cmCon{
+  display:inline-block; margin-top:4px; padding:3px 10px; border:1px solid color-mix(in srgb, var(--k) 45%, #fff); border-radius:20px;
+  background:#fff; font-family:inherit; font-size:11.5px; font-weight:700; color:#495057; cursor:pointer;
+}
+.cmCon:hover{background:color-mix(in srgb, var(--k) 10%, #fff)}
 .cmHint{font-size:10.5px; color:var(--sub); text-align:center; margin:8px 0 4px}
 /* 교사 통찰 연결 (문서에 없는 개념 연결) */
 #cmap .edge.i{stroke:#9c36b5; stroke-width:3.4; stroke-dasharray:1 7 !important; animation:none; opacity:.8}
@@ -1227,7 +1233,7 @@ details li.linkline{background:#fff9db; border-radius:8px; padding:6px 8px; list
   *{animation:none !important; transition:none !important}
   body{overflow:visible; height:auto}
   header, #browseView, #hubView, footer, #miscView, .lnBack, .pActs, .uToc, .qtools, .lvtabs,
-  #splitter, #railOpen, .lnFold, #edgeView, #edgePop, #tipView, .contribCard, #sec-ai{display:none !important}
+  #splitter, #railOpen, .lnFold, .cmCon, #edgeView, #edgePop, #tipView, .contribCard, #sec-ai{display:none !important}
   /* 탭 줄은 지금 탭 이름만 작은 제목으로 남긴다 */
   .uNav{position:static; margin:0 0 8px; padding:0; border:none}
   .uTabs{border:none}
@@ -1378,6 +1384,59 @@ details li.linkline{background:#fff9db; border-radius:8px; padding:6px 8px; list
   #lnLegend .cmGroup{break-inside:avoid}
   body.railBig #lineage{position:static; padding:0}
 }
+/* 연결선 카드의 핵심개념: 앞 단원과 뒤 단원의 개념을 나란히 놓고, 그 아래에 달라지는 점을 적는다 */
+#edgePop .eCon{margin-top:16px}
+#edgePop .eConH{display:flex; align-items:baseline; gap:8px; font-size:16px; font-weight:800; color:var(--ink); margin-bottom:8px}
+#edgePop .eConH small{font-size:12px; font-weight:500; color:var(--sub)}
+#edgePop .ecRow{border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-bottom:10px}
+#edgePop .ecPair{display:grid; grid-template-columns:1fr 30px 1fr; align-items:stretch}
+#edgePop .ecBox{padding:12px 15px 13px; min-width:0}
+#edgePop .ecAr{display:flex; align-items:center; justify-content:center; color:var(--k); font-weight:800; font-size:18px}
+#edgePop .ecU{font-size:12.5px; font-weight:700; color:var(--sub)}
+#edgePop .ecN{font-size:17px; font-weight:800; line-height:1.4; color:var(--ink); margin:1px 0 5px; word-break:keep-all}
+#edgePop .ecBox p{font-size:14.5px; line-height:1.65; color:#343a40}
+#edgePop .ecBox p.conHow{font-size:13.5px; color:#5c636a; margin-top:5px}
+#edgePop .ecSame{font-size:13px; color:var(--sub)}
+#edgePop .ecAdd{
+  padding:10px 15px 11px; border-top:1px solid var(--line); font-size:14.5px; line-height:1.65; color:var(--ink);
+  background:color-mix(in srgb, var(--k) 8%, #fff);
+}
+#edgePop .ecAdd b{margin-right:7px; font-size:13px}
+#edgePop .ecRest{font-size:13.5px; line-height:1.7; color:#495057; margin-top:2px}
+#edgePop .ecRest b{display:block; font-size:13px; color:var(--sub)}
+#edgePop .ecRest span{
+  display:inline-block; margin:3px 5px 2px 0; padding:1px 10px; border:1px solid var(--line); border-radius:20px;
+  font-size:13px; background:#fff; word-break:keep-all;
+}
+@media (max-width:640px){
+  #edgePop .ecPair{grid-template-columns:1fr}
+  #edgePop .ecAr{height:22px}
+  #edgePop .ecAr span{transform:rotate(90deg)}
+}
+/* 식 */
+.cfx{
+  display:inline-block; font-family:'Cambria Math','Times New Roman',serif; font-size:15px; line-height:1.5;
+  background:#f8f9fa; border:1px solid var(--line); border-radius:6px; padding:0 8px; color:#212529;
+  max-width:100%; overflow-wrap:anywhere;
+}
+.cfx sub, .cfx sup{font-size:.72em; line-height:0}
+/* 단원 화면의 핵심개념 카드 */
+.conList{list-style:none; counter-reset:con}
+.conList li{counter-increment:con; position:relative; padding:12px 0 12px 34px; border-top:1px solid var(--line)}
+.conList li:first-child{border-top:none; padding-top:4px}
+.conList li:last-child{padding-bottom:2px}
+.conList li::before{
+  content:counter(con); position:absolute; left:0; top:14px; width:23px; height:23px; border-radius:50%;
+  background:color-mix(in srgb, var(--ac,#495057) 12%, #fff); color:var(--ac,#495057);
+  font-size:12.5px; font-weight:800; display:flex; align-items:center; justify-content:center;
+}
+.conList li:first-child::before{top:6px}
+.conTop{display:flex; flex-wrap:wrap; align-items:center; gap:5px 9px; margin-bottom:3px}
+.conTop>b{font-size:16px; color:var(--ink); word-break:keep-all}
+.conTop .conC{font-size:11.5px; color:var(--sub)}
+.conList p{font-size:14.5px; line-height:1.7; color:#343a40}
+.conList p.conHow{font-size:13.5px; color:#5c636a; margin-top:2px}
+.conHow b{font-size:12.5px; color:var(--sub); margin-right:5px}
 /* 연결이 잇는 성취기준 */
 #edgePop .eStd{
   margin-top:12px; padding:11px 14px; border-radius:12px;
@@ -1549,7 +1608,7 @@ footer#app-credit{flex:none}
               stroke-width="2.6" stroke-linecap="round"/>
         <circle class="dtap" cx="165" cy="66" r="7" fill="#1971c2"/>
         <rect x="45" y="88" width="240" height="44" rx="10" fill="#f08c00" stroke="#f08c00" stroke-width="2"/>
-        <text x="165" y="106" text-anchor="middle" font-size="9.5" fill="rgba(255,255,255,.85)">중2 · 지금 보는 단원</text>
+        <text x="165" y="106" text-anchor="middle" font-size="9.5" fill="rgba(255,255,255,.85)">중1 · 지금 보는 단원</text>
         <text x="165" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">물질의 상태 변화</text>
         <rect x="88" y="140" width="154" height="24" rx="7" fill="#fff" stroke="#1971c2" stroke-width="1.6"/>
         <text x="165" y="156" text-anchor="middle" font-size="10.5" fill="#1971c2" font-weight="700">물의 상태 변화 → 입자 모형</text>
@@ -1559,7 +1618,7 @@ footer#app-credit{flex:none}
     <ol class="tipSteps">
       <li><span class="n">1</span>영역 카드를 골라 지도를 엽니다. 위쪽 <b>중1·중2·중3</b> 버튼으로 담당 학년만 볼 수 있습니다.</li>
       <li><span class="n">2</span>단원을 누르면 지도가 사라지고 <b>연계된 단원만</b> 개념도로 남습니다.</li>
-      <li><span class="n">3</span><b>선을 누르면</b> 두 단원이 무엇으로 이어지는지 뜹니다. 칸을 누르면 그 단원으로 갑니다.</li>
+      <li><span class="n">3</span><b>선을 누르면</b> 두 단원에서 이어지는 핵심개념과 달라지는 점이 뜹니다. 칸을 누르면 그 단원으로 갑니다.</li>
       <li><span class="n">4</span>왼쪽 <b>⇤</b>로 개념도를 접거나, 가운데 경계를 끌어 좌우 비율을 바꿀 수 있습니다.</li>
       <li><span class="n">5</span>위쪽 <b>검색창</b>에 낱말을 넣으면 단원 이름뿐 아니라 오개념, 탐구, 문항에서도 찾습니다. 결과를 누르면 그 자리로 갑니다.</li>
     </ol>
@@ -2238,6 +2297,8 @@ function clearSel(){
 const LINKS = DATA.links || {};
 // 교사 통찰 연결: 교육과정 문서에는 없지만 실제로 이어지는 개념 연결
 const INSIGHTS = DATA.insights || [];
+const CONCEPTS = DATA.concepts || {};      // 단원id → {basis, items:[{name, text, how, formula, codes}]}
+const CLINK    = DATA.conceptLinks || {};  // '앞단원|뒤단원' → [{a, b, add}]  (a, b 는 두 단원의 핵심개념 이름)
 const HOOKS    = DATA.hooks || {};       // 단원id → {question, why, material}
 const REALLIFE = DATA.reallife || {};    // 단원id → [{ex, link, caution}]
 const SELFCHK  = DATA.selfcheck || {};   // 단원id → {basis, items:[{text, code}]}
@@ -2402,10 +2463,14 @@ function renderLineage(u){
     if(forId && LAB[forId]) LAB[forId].e = idx;
   };
   const EI = (kind, aId, bId, other, li, color) => li && ({
-    kind, a: byId[aId].title, b: byId[bId].title, to: other,
+    kind, a: byId[aId].title, b: byId[bId].title, aId, bId, to: other,
     label: li.label || '', why: li.why || '', color,
     codes:   (aId === u.id ? li.codes   : li.codesTo) || [],
     codesTo: (aId === u.id ? li.codesTo : li.codes)   || [],
+  });
+  const insE = (k, other) => k && ({
+    kind: '문서에 없는 연결', a: byId[k.from].title, b: byId[k.to].title, aId: k.from, bId: k.to, to: other,
+    label: k.concept || '', why: k.why || '', color: '#9c36b5',
   });
   pn.forEach((n, i) => {
     const li = linkInfo(u.id, n.id);
@@ -2417,10 +2482,7 @@ function renderLineage(u){
     const fromX = spread(cur, i, down.length);
     if(d.k === 'i'){
       const k = ins.find(x => x.other === d.n.id);
-      edge(cur, d.n, 'i', d.n.id, k && {
-        kind: '문서에 없는 연결', a: u.title, b: byId[d.n.id].title, to: d.n.id,
-        label: k.concept || '', why: k.why || '', color: '#9c36b5',
-      }, {fromX});
+      edge(cur, d.n, 'i', d.n.id, insE(k, d.n.id), {fromX});
     } else {
       const li = linkInfo(u.id, d.n.id);
       edge(cur, d.n, d.k, d.n.id,
@@ -2516,6 +2578,7 @@ function renderLineage(u){
     {k:'i', label:'문서에 없는 연결', ar:'◇', c:'#9c36b5', ids: ins.map(x=>x.other)},
   ];
   let nRow = 0;
+  ROWE = {};
   for(const g of GRP){
     if(!g.ids.length) continue;
     h += `<div class="cmGroup" id="cmg-${g.k}" style="--k:${g.c}"><div class="cmGH">${g.ar} ${g.label} <b>${g.ids.length}</b></div>`;
@@ -2525,11 +2588,13 @@ function renderLineage(u){
       if(g.k === 'i'){
         const kk = ins.find(x=>x.other===id);
         if(kk){ lab = kk.concept || ''; why = kk.why || ''; tag = `<span class="insTag">${esc(kk.value)}</span>`; }
+        ROWE[id] = insE(kk, id);
       } else {
         const li = linkInfo(u.id, id);
         if(li){
           lab = li.label || ''; why = li.why || '';
           const cc = [...(li.codes||[]), ...(li.codesTo||[])];
+          ROWE[id] = g.k === 'p' ? EI(g.label, id, u.id, id, li, g.c) : EI(g.label, u.id, id, id, li, g.c);
           if(cc.length) tag = cc.map(c=>`<span class="cdTag" title="${esc((STD[c]||'').slice(0,70))}">${esc(c)}</span>`).join('');
         }
       }
@@ -2537,7 +2602,8 @@ function renderLineage(u){
       h += `<div class="cmRow${drawn.has(id)?'':' off'}" style="--k:${g.c}" onclick="select('${id}')" role="button" tabindex="0"${drawn.has(id)?'':' title="그림에는 그려지지 않은 연결"'}>
         <span class="ar">${g.ar}</span>
         <div><b><span class="gb">${esc(gBadge(t))}</span> ${esc(t.title)}${lab?' · <i>'+esc(lab)+'</i>':''}</b>
-        <span>${tag}${esc(why)}</span></div></div>`;
+        <span>${tag}${esc(why)}</span>
+        ${ROWE[id] && conPairs(u.id, id).length ? `<button class="cmCon" onclick="event.stopPropagation();showEdge('${id}')">🔑 이어지는 핵심개념 ${conPairs(u.id, id).length}개</button>` : ''}</div></div>`;
     }
     h += `</div>`;
   }
@@ -2797,6 +2863,9 @@ function unitPanes(u, a){
 
   /* ===================== 수업 준비 ===================== */
   add(prep, 'sec-pre', '수업 전 확인', preCheck(u));
+
+  // 핵심개념: 무엇을 배우고 어디까지 다루는가
+  if(CONCEPTS[u.id]) add(prep, 'sec-con', '핵심개념', conceptCard(u));
 
   // 전체 그림: 영역별 성취수준 A(지식·이해).
   // 원문이 한 문단으로 길게 이어져 읽기 어렵다 → 문장 단위로 끊어 목록으로 보여준다.
@@ -3071,7 +3140,7 @@ function unitPanes(u, a){
       <button class="form" onclick="copyPrompt('form')">📝 형성평가 프롬프트 복사</button>
     </div>
     <div class="ainote">위 예시 문항과 <b>다른 문항</b>이 더 필요하거나, 우리 반 수준에 맞게 바꾸고 싶을 때 사용하세요.
-    진단평가 = 선수 학습 단원의 성취기준을 자동으로 묶어 생성 · 형성평가 = 해설의 범위 제한을 반영한 수준별 생성.</div></div>`);
+    진단평가 = 선수 학습 단원의 성취기준과 핵심개념을 자동으로 묶어 생성 · 형성평가 = 핵심개념과 해설의 범위 제한을 반영한 수준별 생성.</div></div>`);
 
   return {prep: layPane(prep), doc: layPane(doc), eval: layPane(ev)};
 }
@@ -3212,15 +3281,61 @@ applyRail();
 })();
 
 /* ---------- 연결선 클릭: 이 선이 무엇을 잇는지 ---------- */
-let EDGES = [];
+let EDGES = [];   // 그림에 그린 선
+let ROWE = {};    // 목록의 줄 (단원 id 로 찾는다). 그림에 그리지 않은 연결도 여기에는 있다
 function hideEdge(){
   const p = document.getElementById('edgePop');
   p.classList.remove('on');
   document.getElementById('edgeView').classList.remove('on');
   document.querySelectorAll('#cmap .edge.hl').forEach(e=>e.classList.remove('hl'));
 }
+/* ---- 핵심개념 ---- */
+const conOf = (uid, name) => ((CONCEPTS[uid] || {}).items || []).find(x => x.name === name);
+// 식의 첨자: 글자나 닫는 괄호 뒤의 숫자는 아래로, ^ 뒤는 위로. 글자 첨자는 쓰이는 것만 적는다
+const FX_SUB = /(λ)(max|n)\b|(ΔT)(b|f)\b|(E)([mnka])\b|(K)([wabf])\b|(v)([trS])\b|(V)([ps])\b|(P|X)(A\b|용매|용질)|(T)(d)\b|(A)([xy])\b|(P)(i)\b|(ΔS)(전체|계|주위)|(E°)(전지|환원 전극|산화 전극)/g;
+function fxHtml(s){
+  return esc(s)
+    .replace(FX_SUB, (...m) => { const g = m.slice(1, -2).filter(Boolean); return `${g[0]}<sub>${g[1]}</sub>`; })
+    .replace(/([A-Za-zλ)])(\d+)/g, '$1<sub>$2</sub>')
+    .replace(/\^([A-Za-z0-9]+)/g, '<sup>$1</sup>');
+}
+const conHow = x => `<p class="conHow"><b>다루는 범위</b>${esc(x.how)}</p>`;
+// 두 단원의 핵심개념 짝. 저장된 방향과 반대로 물으면 좌우를 바꿔 돌려준다
+function conPairs(aId, bId){
+  if(CLINK[aId + '|' + bId]) return CLINK[aId + '|' + bId];
+  return (CLINK[bId + '|' + aId] || []).map(r => ({a: r.b, b: r.a, add: r.add}));
+}
+function edgeConcepts(e){
+  const rows = conPairs(e.aId, e.bId);
+  if(!rows.length) return '';
+  const seen = new Set();
+  const box = (uid, name) => {
+    const x = conOf(uid, name), key = uid + '|' + name, again = seen.has(key), u = byId[uid];
+    seen.add(key);
+    return `<div class="ecBox"><div class="ecU">${esc(gLabel(u))} · ${esc(u.title)}</div><div class="ecN">${esc(name)}</div>` +
+      (!x ? '' : again ? `<div class="ecSame">위에 적은 개념입니다.</div>`
+        : `<p>${esc(x.text)}</p>${x.formula ? `<span class="cfx">${fxHtml(x.formula)}</span>` : ''}${conHow(x)}`) + `</div>`;
+  };
+  const rest = uid => {
+    const o = ((CONCEPTS[uid] || {}).items || []).filter(x => !seen.has(uid + '|' + x.name)).map(x => x.name);
+    return o.length ? `<div class="ecRest"><b>「${esc(byId[uid].title)}」의 다른 핵심개념</b>${o.map(n => `<span>${esc(n)}</span>`).join('')}</div>` : '';
+  };
+  return `<div class="eCon"><div class="eConH">이어지는 핵심개념 <small>AI 초안</small></div>` +
+    rows.map(r => `<div class="ecRow"><div class="ecPair">${box(e.aId, r.a)}<div class="ecAr"><span>${e.kind === '같은 시기 연계' ? '↔' : '→'}</span></div>${box(e.bId, r.b)}</div>` +
+      `<div class="ecAdd"><b>${e.kind === '같은 시기 연계' ? '맞물리는 점' : '달라지는 점'}</b>${esc(r.add)}</div></div>`).join('') +
+    rest(e.aId) + rest(e.bId) + `</div>`;
+}
+const CON_SRC = {'교과서':'비상교육 교과서를 읽고 정리', '참고서':'비상교육 참고서를 읽고 정리', '성취기준':'성취기준과 해설로 정리'};
+function conceptCard(u){
+  const c = CONCEPTS[u.id];
+  return `<div class="bCard conCard"><h3>🔑 핵심개념 <span class="cnt">${c.items.length}개 · ${CON_SRC[c.basis]} · AI 초안</span></h3>
+    <ol class="conList">` + c.items.map(x => `<li><div class="conTop"><b>${esc(x.name)}</b>` +
+      (x.formula ? `<span class="cfx">${fxHtml(x.formula)}</span>` : '') +
+      `<span class="conC">${x.codes.map(esc).join(', ')}</span></div><p>${esc(x.text)}</p>${conHow(x)}</li>`).join('') +
+    `</ol></div>`;
+}
 function showEdge(i, px, py){
-  const e = EDGES[i];
+  const e = typeof i === 'string' ? ROWE[i] : EDGES[i];
   if(!e) return;
   const pop = document.getElementById('edgePop');
   document.querySelectorAll('#cmap .edge.hl').forEach(x=>x.classList.remove('hl'));
@@ -3233,6 +3348,7 @@ function showEdge(i, px, py){
     `<div class="ePair">${esc(e.a)} <i>→</i> ${esc(e.b)}</div>` +
     (e.label ? `<div class="eWhy"><b>${esc(e.label)}</b></div>` : '') +
     `<div class="eWhy">${esc(e.why)}</div>` +
+    edgeConcepts(e) +
     ((e.codes||[]).length || (e.codesTo||[]).length
       ? `<div class="eStd"><b>이 연결이 잇는 성취기준</b>` +
         (e.codes||[]).map(c=>stdLine(c)).join('') +
@@ -3436,6 +3552,11 @@ function itemSecs(u){
   }
   return out;
 }
+// 문항이 묻는 핵심개념. 진단 문항은 앞 단원의 개념이라 단원 이름을 함께 적는다 ('단원id|개념')
+const qCon = q => (q.con || []).map(c => {
+  const [id, nm] = c.includes('|') ? c.split('|') : ['', c];
+  return id ? `${gLabel(byId[id])} 「${byId[id].title}」 ${nm}` : nm;
+}).join(' / ');
 function qCard(q, no){
   const lv = q.level ? `<span class="qlv qlv-${q.level}">${q.level}</span>` : '';
   const tp = q.type ? `<span class="qtype">${q.type}</span>` : '';
@@ -3443,6 +3564,7 @@ function qCard(q, no){
   const ch = q.choices ? `<div class="qchoices">${q.choices.join('<br>')}</div>` : '';
   let m = `<div class="qmeta"><div class="qans"><b>정답</b> ${q.answer}</div>`;
   if(q.checks) m += `<div><b>확인 개념</b> ${q.checks}</div>`;
+  if((q.con||[]).length) m += `<div><b>핵심개념</b> ${esc(qCon(q))}</div>`;
   if(q.rubric) m += `<div><b>채점 기준</b> ${q.rubric}</div>`;
   if(q.miscon) m += `<div class="qmis"><b>⚠ 오개념·지도 포인트</b> ${q.miscon}</div>`;
   m += `</div>`;
@@ -3467,6 +3589,7 @@ function copyItems(kind){
     if(q.choices) t += q.choices.map(c=>'   '+c).join('\n') + '\n';
     t += `   ▸ 정답: ${stripTags(q.answer)}\n`;
     if(q.checks) t += `   ▸ 확인 개념: ${q.checks}\n`;
+    if((q.con||[]).length) t += `   ▸ 핵심개념: ${qCon(q)}\n`;
     if(q.rubric) t += `   ▸ 채점 기준: ${q.rubric}\n`;
     if(q.miscon) t += `   ▸ 오개념·지도: ${q.miscon}\n`;
     t += '\n';
@@ -3475,12 +3598,15 @@ function copyItems(kind){
 }
 /* ---------- AI 프롬프트 ---------- */
 function stdLines(u){ return u.standards.map(s=>`- [${s.code}] ${s.text}`).join('\n'); }
+// 핵심개념과 다루는 범위. 문항이 단원의 범위를 벗어나지 않게 프롬프트에 함께 싣는다
+const conLines = u => ((CONCEPTS[u.id] || {}).items || [])
+  .map(x => `- ${x.name}: ${x.text}${x.formula ? ` (식: ${x.formula})` : ''} / 다루는 범위: ${x.how}`).join('\n');
 function buildPrompt(kind){
   const u = byId[selected];
   const head = `당신은 한국 2022 개정 과학과 교육과정에 정통한 평가 전문가입니다.\n\n[수업 단원] ${gLabel(u)} 「${u.title}」\n이 단원의 성취기준:\n${stdLines(u)}\n`;
   if(kind==='diag'){
     let prevTxt = u.prev.length
-      ? u.prev.map(id=>{const p=byId[id]; return `▶ ${gLabel(p)} 「${p.title}」\n${stdLines(p)}`;}).join('\n\n')
+      ? u.prev.map(id=>{const p=byId[id]; return `▶ ${gLabel(p)} 「${p.title}」\n${stdLines(p)}${conLines(p) ? `\n핵심개념:\n${conLines(p)}` : ''}`;}).join('\n\n')
       : '(공식 선수 단원 없음 — 이 개념의 첫 도입 단원입니다. 학생들이 일상 경험으로 갖고 있을 선개념·오개념을 진단 대상으로 삼아 주세요.)';
     return head + `\n[선수 학습] 학생들이 이전에 배운 연계 단원과 성취기준:\n${prevTxt}\n
 [요청] 위 단원 수업을 시작하기 전에 실시할 **진단평가**를 만들어 주세요.
@@ -3501,7 +3627,8 @@ function buildPrompt(kind){
     }
     if(parts.length) lvTxt = `\n[국가 성취수준 A~E] 교육부·한국교육과정평가원 공식 진술입니다. 문항의 난이도와 채점 기준을 반드시 이 진술에 맞추세요:\n${parts.join('\n')}\n`;
   }
-  return head + hae + lvTxt + `
+  const con = conLines(u) ? `\n[핵심개념과 다루는 범위]\n${conLines(u)}\n` : '';
+  return head + con + hae + lvTxt + `
 [요청] 이 단원의 **형성평가** 문항을 만들어 주세요.
 1. 성취기준별로 ${lvTxt ? '위 국가 성취수준의 A(상위)·C(중간)·E(기초) 각 1문항씩' : '성취수준 상/중/하 각 1문항씩'} (수준 차이가 분명하게)
 2. 위 해설에 명시된 범위 제한(다루지 않는 내용)을 반드시 지킬 것
@@ -3537,6 +3664,7 @@ function toast(msg){
 const SKIND = {
   title:{name:'단원',        grp:'doc',   w:100, tab:'prep', sec:''},
   std:  {name:'성취기준',    grp:'doc',   w:60,  tab:'doc',  sec:'sec-std'},
+  con:  {name:'핵심개념',    grp:'con',   w:56,  tab:'prep', sec:'sec-con'},
   lim:  {name:'범위',        grp:'doc',   w:42,  tab:'prep', sec:'sec-lim'},
   foc:  {name:'중점',        grp:'doc',   w:38,  tab:'prep', sec:'sec-lim'},
   gui:  {name:'유의점',      grp:'doc',   w:38,  tab:'prep', sec:'sec-lim'},
@@ -3552,7 +3680,7 @@ const SKIND = {
   self: {name:'자가 점검',   grp:'item',  w:14,  tab:'eval', sec:'sec-self'},
 };
 const SGRP = [
-  {id:'all', name:'전체'}, {id:'doc', name:'교육과정'}, {id:'mis', name:'오개념'},
+  {id:'all', name:'전체'}, {id:'con', name:'핵심개념'}, {id:'doc', name:'교육과정'}, {id:'mis', name:'오개념'},
   {id:'tamgu', name:'탐구'}, {id:'idea', name:'발문과 예시'}, {id:'item', name:'문항'},
 ];
 const S_EXAMPLES = ['밀도', '9과10', '광합성 오개념', '중2 전기', '지진 탐구'];
@@ -3579,6 +3707,7 @@ function searchIndex(){
     };
     add('title', [u.title]);
     u.standards.forEach(s => add('std', [s.text], s.code));
+    ((CONCEPTS[u.id] || {}).items || []).forEach(x => add('con', [x.name, x.text, {l:'다루는 범위', t:x.how}, x.formula ? {l:'식', t:x.formula.replace(/\^/g, '')} : '']));
     // 범위 구역은 제한 문장이 없으면 중점, 그것도 없으면 유의점을 보여 준다 (unitPanes 와 같은 규칙)
     const lim = u.limits || [], foc = u.focus || [], gui = u.guide || [];
     if(lim.length) lim.forEach(x => add('lim', [x]));
@@ -3725,7 +3854,7 @@ function renderSearch(){
   if(!sRes){
     sPanel.innerHTML = `<div class="sEmpty"><b>이렇게 찾아보세요</b>
       <div class="sEx">${S_EXAMPLES.map(x => `<button type="button" onclick="setQuery('${x}')">${x}</button>`).join('')}</div>
-      <p>단원 이름, 성취기준, 해설, 범위, 오개념, 탐구, 도입 발문, 실생활 예시, 예시 문항에서 찾습니다.
+      <p>단원 이름, 핵심개념, 성취기준, 해설, 범위, 오개념, 탐구, 도입 발문, 실생활 예시, 예시 문항에서 찾습니다.
          낱말을 띄어 쓰면 그 낱말이 모두 들어간 곳만 나옵니다.</p></div>`;
     return;
   }
