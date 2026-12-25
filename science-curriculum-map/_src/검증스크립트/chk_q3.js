@@ -48,7 +48,7 @@ ok(B.byId['m13-11'].next.includes('화학-01'),'역방향 대칭(물질의 구�
 const dirty=Object.values(B.LEVELS).flatMap(x=>Object.values(x.codes||{})).flatMap(v=>Object.values(v)).filter(t=>/\(\d+\)\s*[가-힣]/.test(t.slice(-30)));
 ok(dirty.length===0,`성취수준에 다음 단원 제목 딸림 ${dirty.length}건 (수정 전 26건)`);
 // 팝업
-ok(/id="tipView"/.test(html)&&/id="tipNever"/.test(html),'첫 방문 안내 팝업 존재');
-B.closeTip(); ok(B.LS.get('tipSeen',null)===false,'체크 안 하면 다음에 또 뜸');
-els.tipNever.checked=true; B.closeTip(); ok(B.LS.get('tipSeen',null)===true,'"다시 보지 않기" 저장');
+ok(/id="tipView"/.test(html)&&!/setTimeout\(openTip/.test(html),'사용법 창은 있고, 첫 방문에 저절로 뜨지 않는다');
+B.openTip(); ok(els.tipView.classList.contains('open')&&(els.tipAreas.innerHTML.match(/startTour/g)||[]).length===4,'사용법 창에 영역 안내 단추 4개');
+B.closeTip(); ok(!els.tipView.classList.contains('open'),'사용법 창 닫기');
 console.log(fail?`\n=== ${fail}건 실패 ===`:'\n=== 전체 통과 ===');process.exit(fail?1:0);

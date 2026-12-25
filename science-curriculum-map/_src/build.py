@@ -566,6 +566,14 @@ assert '__CURRICULUM_DATA__' in tpl, '플레이스홀더 없음'
 import datetime
 assert '__BUILD_DATE__' in tpl, '날짜 플레이스홀더 없음'
 tpl = tpl.replace('__BUILD_DATE__', datetime.date.today().isoformat())
+# 직접 그린 아이콘 (icons.svg.html) 을 페이지 맨 앞에 넣는다
+assert '__ICONS__' in tpl, '아이콘 플레이스홀더 없음'
+tpl = tpl.replace('__ICONS__', open(os.path.join(HERE, 'icons.svg.html'), encoding='utf-8').read().strip())
+# 핵심개념 그림: figs/_kit.js(공용 틀)를 앞에, 단원별 파일을 뒤에 이어 붙인다
+_figs = sorted(glob.glob(os.path.join(HERE, 'figs', '*.js')), key=lambda f: (not f.endswith('_kit.js'), f))
+assert '/*__FIGS__*/' in tpl, '그림 플레이스홀더 없음'
+tpl = tpl.replace('/*__FIGS__*/', '\n'.join(open(f, encoding='utf-8').read().strip() for f in _figs))
+print(f'핵심개념 그림: 단원 {len(_figs) - 1}개')
 payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<' + chr(92) + '/')
 
 # ---------- 화면에 두부(□)로 나오는 문자 정리 ----------

@@ -6,7 +6,7 @@
 <title>과학 나선 지도 — 홍보 영상용 데모</title>
 <style>
 :root{
-  --ink:#212529; --sub:#868e96; --line:#dee2e6; --bg:#f6f7f9;
+  --ink:#212529; --sub:#414954; --line:#dee2e6; --bg:#f6f7f9;
   --matter:#f08c00; --amber:#f59f00; --blue:#339af0; --earth:#1971c2;
 }
 *{box-sizing:border-box; margin:0; padding:0}
@@ -104,7 +104,7 @@ html,body{height:100%; background:#0d0f12; overflow:hidden;
 .card .txt{font-size:30px; line-height:1.62; color:#343a40; letter-spacing:-.4px}
 .card.hook{background:linear-gradient(135deg,#fffaf0,#fff); border-color:#ffd9a0}
 .card.mis li{list-style:none; font-size:29px; line-height:1.6; color:#343a40; padding-left:44px; text-indent:-44px; margin-bottom:14px}
-.card.mis li::before{content:'⚠ '; color:#e8590c; font-weight:800}
+.card.mis li::before{content:''; display:inline-block; width:1.1em; height:1.1em; margin-right:.3em; vertical-align:-.2em; background:#e8590c; -webkit-mask:var(--mk) center/contain no-repeat; mask:var(--mk) center/contain no-repeat}
 .card .fix{margin-top:20px; padding-top:20px; border-top:2px dashed var(--line);
   font-size:28px; line-height:1.6; color:#495057; letter-spacing:-.4px}
 .card .fix b{color:var(--matter)}
@@ -168,9 +168,19 @@ body.viewer.recording #back{display:none}
 #back a:hover, #back button:hover{background:#fff}
 #back .ghost{background:rgba(255,255,255,.16); color:#fff; font-weight:700}
 #back .ghost:hover{background:rgba(255,255,255,.26)}
+.ic{width:1.2em; height:1.2em; vertical-align:-.24em; flex:none}
+.card.mis{--mk:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath fill=%22%23000%22 fill-opacity=%22.15%22 d=%22M12 4.2 21 19.4H3z%22/%3E%3Cpath d=%22M12 10v4.4%22/%3E%3Ccircle fill=%22%23000%22 stroke=%22none%22 cx=%2212%22 cy=%2216.9%22 r=%221%22/%3E%3C/svg%3E')}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ic-think" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".15" d="M7.8 15.2a4 4 0 0 1-.6-7.9 5.2 5.2 0 0 1 9.9.8 3.6 3.6 0 0 1-.5 7.1z"/><path d="M10.4 9.1a1.8 1.8 0 1 1 2.5 1.7c-.6.3-.8.6-.8 1.1"/><circle fill="currentColor" stroke="none" cx="12.1" cy="13.4" r=".7"/><circle cx="7.6" cy="18" r="1.1"/><circle fill="currentColor" stroke="none" cx="5" cy="20.4" r=".8"/></symbol>
+<symbol id="ic-ask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".15" d="M4.8 4.8h14.4a1.2 1.2 0 0 1 1.2 1.2v9a1.2 1.2 0 0 1-1.2 1.2h-7.6L7.4 20v-3.8H4.8A1.2 1.2 0 0 1 3.6 15V6a1.2 1.2 0 0 1 1.2-1.2z"/><path d="M10 8.7a2 2 0 1 1 2.9 1.8c-.7.4-.9.7-.9 1.3"/><circle fill="currentColor" stroke="none" cx="12" cy="13.6" r=".8"/></symbol>
+<symbol id="ic-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".15" d="M4.6 9.4h11.2v6.8a3 3 0 0 1-3 3H7.6a3 3 0 0 1-3-3z"/><path d="M15.8 11h1.5a2.3 2.3 0 0 1 0 4.6h-1.5"/><path d="M8 6.8c0-1.2 1-1.2 1-2.6"/><path d="M12 6.8c0-1.2 1-1.2 1-2.6"/></symbol>
+<symbol id="ic-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".15" d="M8 5.2v13.6L19 12z"/></symbol>
+<symbol id="ic-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9V4.5H9"/><path d="M15 4.5h4.5V9"/><path d="M19.5 15v4.5H15"/><path d="M9 19.5H4.5V15"/></symbol>
+<symbol id="ic-again" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18.6 9A7.4 7.4 0 1 0 19.4 12.6"/><path d="M19.2 4.6V9.2h-4.6"/></symbol>
+</svg>
 
 <div id="stage">
   <div id="bar"></div>
@@ -214,18 +224,18 @@ body.viewer.recording #back{display:none}
   <section class="scene" id="s3">
     <div class="cap">단원을 열면 함께 나오는 것</div>
     <div class="card mis" style="--d:.05s">
-      <h4>🧠 학생이 갖고 들어오는 오개념</h4>
+      <h4><svg class="ic" aria-hidden="true"><use href="#ic-think"/></svg> 학생이 갖고 들어오는 오개념</h4>
       <ul>
         <li>불을 세게 하면 <b>끓는 물의 온도가 계속 올라간다</b>고 생각한다</li>
       </ul>
       <div class="fix">넣어 준 열은 온도를 올리는 데가 아니라 <b>기화</b>에 쓰인다. 세게 하면 온도가 아니라 <b>끓는 속도</b>가 빨라진다.</div>
     </div>
     <div class="card hook" style="--d:.35s">
-      <h4>🎣 그래서 이 발문으로 시작합니다</h4>
+      <h4><svg class="ic" aria-hidden="true"><use href="#ic-ask"/></svg> 그래서 이 발문으로 시작합니다</h4>
       <div class="big">“물이 팔팔 끓는 냄비를 센 불로 계속 가열하면, 온도가 120 ℃까지 올라갈까?”</div>
     </div>
     <div class="card" style="--d:.65s">
-      <h4>🏠 실생활 예시</h4>
+      <h4><svg class="ic" aria-hidden="true"><use href="#ic-cup"/></svg> 실생활 예시</h4>
       <div class="txt">편의점 냉동고 문을 열 때 하얀 김이 아래로 쏟아지는 것</div>
     </div>
     </section>
@@ -253,13 +263,13 @@ body.viewer.recording #back{display:none}
 
 <div id="back">
   <a href="../">지도 열어보기 →</a>
-  <button class="ghost" onclick="play()">↻ 다시 보기</button>
+  <button class="ghost" onclick="play()"><svg class="ic" aria-hidden="true"><use href="#ic-again"/></svg> 다시 보기</button>
 </div>
 
 <div id="ui">
-  <button onclick="play()">▶ 처음부터</button>
-  <button onclick="popout()">⬛ 9:16 창으로 열기</button>
-  <button onclick="rec()">● 녹화 준비</button>
+  <button onclick="play()"><svg class="ic" aria-hidden="true"><use href="#ic-play"/></svg> 처음부터</button>
+  <button onclick="popout()"><svg class="ic" aria-hidden="true"><use href="#ic-full"/></svg> 9:16 창으로 열기</button>
+  <button onclick="rec()">녹화 준비</button>
   <span class="hint" id="hint">스페이스: 재생 / R: 녹화 준비<br>세로 창으로 연 뒤 그 창을 녹화하면 자르지 않아도 됩니다</span>
 </div>
 

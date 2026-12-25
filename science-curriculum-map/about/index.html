@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f7f9; --card:#fff; --ink:#1b1d20; --sub:#6b7280; --line:#e5e7eb;
+  --bg:#f6f7f9; --card:#fff; --ink:#1b1d20; --sub:#414954; --line:#e5e7eb;
   --brand:#17395c;
   --energy:#e03131; --matter:#f08c00; --life:#2f9e44; --earth:#1971c2; --society:#9c36b5;
 }
@@ -146,15 +146,26 @@ header.hero{background:#fff; border-bottom:1px solid var(--line); padding:60px 0
 
 /* 대상 */
 .who li{font-size:14.5px; margin-bottom:9px; list-style:none; padding-left:26px; position:relative}
-.who li::before{content:'✓'; position:absolute; left:0; color:var(--life); font-weight:800}
+.who li::before{content:''; position:absolute; left:0; top:.32em; width:1.1em; height:1.1em; background:var(--life); -webkit-mask:var(--mk) center/contain no-repeat; mask:var(--mk) center/contain no-repeat}
 
 footer#app-credit{
-  margin-top:0; padding:26px 12px; text-align:center; color:#8a8f98; font-size:12.5px;
+  margin-top:0; padding:26px 12px; text-align:center; color:#414954; font-size:12.5px;
   line-height:1.7; border-top:1px solid var(--line); background:#fff;
 }
+.ic{width:1.2em; height:1.2em; vertical-align:-.24em; flex:none}
+.who{--mk:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m5 12.6 4.6 4.6L19.2 7.4%22/%3E%3C/svg%3E')}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ic-stairs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".15" d="M3.6 19.6v-3.8h4.2V12H12V8.2h4.2V4.4h4.2v15.2z"/></symbol>
+<symbol id="ic-limit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".15" d="M16.4 4.6h3.8v14.8h-3.8z"/><path d="M3.8 12h9"/><path d="m9.4 8.4 3.6 3.6-3.6 3.6"/></symbol>
+<symbol id="ic-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle fill="currentColor" fill-opacity=".15" cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.4"/><circle fill="currentColor" stroke="none" cx="12" cy="12" r="1.4"/></symbol>
+<symbol id="ic-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></symbol>
+<symbol id="ic-think" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".15" d="M7.8 15.2a4 4 0 0 1-.6-7.9 5.2 5.2 0 0 1 9.9.8 3.6 3.6 0 0 1-.5 7.1z"/><path d="M10.4 9.1a1.8 1.8 0 1 1 2.5 1.7c-.6.3-.8.6-.8 1.1"/><circle fill="currentColor" stroke="none" cx="12.1" cy="13.4" r=".7"/><circle cx="7.6" cy="18" r="1.1"/><circle fill="currentColor" stroke="none" cx="5" cy="20.4" r=".8"/></symbol>
+<symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".15" d="M12 6.6C9.8 5.1 7 4.7 3.8 5v13c3.2-.3 6 .1 8.2 1.6 2.2-1.5 5-1.9 8.2-1.6V5C17 4.7 14.2 5.1 12 6.6z"/><path d="M12 6.6v13"/></symbol>
+<symbol id="ic-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".15" d="m4.6 19.4 1-4.2L16 4.8l3.2 3.2L8.8 18.4z"/><path d="m13.8 7 3.2 3.2"/></symbol>
+</svg>
 <div class="rainbow"></div>
 
 <header class="hero">
@@ -193,27 +204,27 @@ footer#app-credit{
     <p class="lead">수업 들어가기 전에 5분이면 파악됩니다.</p>
     <div class="cards">
       <div class="card" style="--c:var(--earth)">
-        <h3>📍 어디서 와서 어디로 가나</h3>
+        <h3><svg class="ic" aria-hidden="true"><use href="#ic-stairs"/></svg> 선수 단원과 후속 단원</h3>
         <p>선수 단원과 후속 단원이 위에서 아래로 이어집니다. 교육과정 원문의 “~와 연계된다” 문장을 그대로 그래프로 만든 것입니다.</p>
         <div class="ex">중2 「생식과 유전」 → 고2·3 「생물의 유전」의 유전자·발현·생명공학기술로 이어짐</div>
       </div>
       <div class="card" style="--c:var(--energy)">
-        <h3>⚠️ 여기까지만</h3>
+        <h3><svg class="ic" aria-hidden="true"><use href="#ic-limit"/></svg> 여기까지만</h3>
         <p>교육과정이 정한 <b>범위의 끝</b>을 뽑아 보여줍니다. 더 들어가지 않아도 되는 지점을 알면 수업 시간이 절약됩니다.</p>
         <div class="ex">「힘의 작용」 — 나란한 힘의 합력만을 다루도록 한다</div>
       </div>
       <div class="card" style="--c:var(--matter)">
-        <h3>🎯 이 정도면 도달</h3>
+        <h3><svg class="ic" aria-hidden="true"><use href="#ic-target"/></svg> 이 정도면 도달</h3>
         <p>교육부·한국교육과정평가원의 성취수준 A~E를 그대로 담았습니다. 평가계획서에 붙여 쓸 수 있게 복사됩니다.</p>
         <div class="ex">성취기준별 5수준 + 영역별 성취수준(지식·이해 / 과정·기능 / 가치·태도)</div>
       </div>
       <div class="card" style="--c:var(--society)">
-        <h3>◇ 문서에 없는 연결</h3>
+        <h3><svg class="ic" aria-hidden="true"><use href="#ic-link"/></svg> 문서에 없는 연결</h3>
         <p>교육과정 문서가 잇지 않았지만 실제로는 이어지는 연결을 따로 표시합니다. 영역을 가로지르는 것이 많습니다.</p>
         <div class="ex">「물질의 상태 변화」의 확산 → 「생식과 유전」의 세포 표면적·부피 · 「기체의 성질」의 압력·부피 → 「동물과 에너지」의 호흡 운동</div>
       </div>
       <div class="card" style="--c:var(--life)">
-        <h3>🧠 학생이 갖고 들어오는 오개념</h3>
+        <h3><svg class="ic" aria-hidden="true"><use href="#ic-think"/></svg> 학생이 갖고 들어오는 오개념</h3>
         <p>수업 전에 미리 알고 들어가면 좋을 착각들. 전 단원 오개념을 한 번에 모아 볼 수도 있습니다.</p>
         <div class="ex">“차가운 캔에서 물이 새어 나왔다” · “버섯은 식물이다” · “여름에 지구가 태양에 가까워서 덥다”</div>
       </div>
@@ -227,7 +238,7 @@ footer#app-credit{
     <p class="lead">그대로 믿으셔도 되는 것과, 한 번 보고 판단하셔야 하는 것을 갈라 두었습니다.</p>
     <div class="split">
       <div class="box official">
-        <h3>📘 교육과정 문서 그대로</h3>
+        <h3><svg class="ic" aria-hidden="true"><use href="#ic-book"/></svg> 교육과정 문서 그대로</h3>
         <ul>
           <li>교육부 고시 <b>별책9 과학과 교육과정</b> — 성취기준·해설·적용 시 고려사항</li>
           <li>교육부·한국교육과정평가원 <b>성취수준</b> — A~E 5수준, 영역별 성취수준</li>
@@ -235,7 +246,7 @@ footer#app-credit{
         </ul>
       </div>
       <div class="box draft">
-        <h3>✏️ AI가 만든 제안 — 현장 검증은 아직</h3>
+        <h3><svg class="ic" aria-hidden="true"><use href="#ic-pencil"/></svg> AI가 만든 제안 (현장 검증 전)</h3>
         <ul>
           <li><b>예시 문항 648개</b> (진단 324 · 형성 324) · <b>오개념 324개</b></li>
           <li>전 문항을 전공별 관점에서 다시 검토해 <b>과학 오류·정답 오류·범위 이탈 14건을 고쳤습니다.</b>

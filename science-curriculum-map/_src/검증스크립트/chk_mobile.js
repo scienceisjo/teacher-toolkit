@@ -3,7 +3,7 @@
 //  - 단원 화면: 좁은 화면에서 제목 → 연계 요약 → 탭 → 내용 차례
 //  - 첫 화면: 휴대폰에서 영역 카드가 먼저 나오는 차례
 const { boot, reporter } = require('./harness');
-const { B, ctx, els, html } = boot(
+const { B, ctx, els, html } = boot('renderHub,' +
   'DATA,byId,AREAS,COLS,FIT_FS,FIT_W,LS,INSIGHTS,buildMap,fitMap,setFit,setCol,select,renderLineage,renderPanel,toggleRail,leaveBig,insightsOf,' +
   'get mapFit(){return mapFit},get lnOpen(){return lnOpen},get fCol(){return fCol},set fCol(v){fCol=v},set fArea(v){fArea=v}'
 );
@@ -160,10 +160,12 @@ ok(/LS\.get\('railBig', false\) && !listMode\(\)/.test(html), '좁은 화면은 
 
 // ---------- 8) CSS: 휴대폰(≤640px) ----------
 ok(phone.length > 0, '≤640px 규칙 묶음이 있다');
-ok(/\.hubHead\{display:contents\}/.test(phone) && /#hubBody\{display:flex; flex-direction:column\}/.test(phone), '첫 화면: 머리 상자를 풀어 차례를 다시 놓는다');
-const po = s => +((new RegExp('\\n  ' + s.replace(/[.#>]/g, m => '\\' + m) + '\\{order:(\\d)').exec(phone) || [0, 0])[1]);
-ok(po('.hubHead h2') === 1 && po('.q3') === 2 && po('.hubCards') === 3 && po('.hubExtra') === 4 && po('.hubHead > p') === 5 && po('.hubHead .nums') === 6,
-   '첫 화면 차례: 제목 → 세 질문 → 영역 카드 → 바로가기 → 소개 글 → 숫자');
+{ // 첫 화면은 글의 차례 그대로 보인다 (order 로 다시 놓지 않는다)
+  B.renderHub();
+  const h = els.hubBody.innerHTML, at = ['class="hubHead"', 'class="hubCards"', '담당 학년으로 열기', 'class="hubExtra"', 'class="q3"', 'class="nums"', 'class="hubSec"', 'class="hubFoot"'].map(s => h.indexOf(s));
+  ok(at.every((v, i) => v >= 0 && (!i || v > at[i - 1])), '첫 화면 차례: 제목 → 영역 카드 → 담당 학년 → 바로가기 → 세 질문 → 숫자 → 설명 → 링크');
+  ok(!/\.(hubHead|hubCards|q3|hubExtra|nums)[^{}]*\{[^}]*order:\d/.test(phone), '휴대폰에서도 첫 화면의 차례를 바꾸지 않는다');
+}
 const px = (re) => +((re.exec(phone) || [0, 0])[1]);
 const sizes = {
   '머리글 단추': px(/header \.hbtn\{min-width:\d+px; min-height:(\d+)px/),
@@ -180,6 +182,7 @@ ok(/#q\{font-size:16px/.test(phone), '검색 칸 글자 16px (아이폰이 입�
 ok(!/#lineage\{padding:10px 12px 14px\}/.test(phone), '휴대폰용 개념도 안쪽 여백 규칙이 요약 줄과 어긋나지 않는다');
 
 // 방문자 배지: 통계 칩 규칙이 배지 안쪽까지 잡지 않는다
-ok(/\.hubHead \.nums > span\{/.test(css) && !/\.hubHead \.nums span\{/.test(css), '통계 칩 테두리는 바로 아래 칩에만');
+ok(/\.nums > span\{/.test(css) && !/\.nums span\{/.test(css), '통계 칩 테두리는 바로 아래 칩에만');
+ok(/\.visit \.cell\{min-height:0/.test(css), '방문자 배지가 지도 칸(.cell)의 최소 높이를 물려받지 않는다');
 
 done();
