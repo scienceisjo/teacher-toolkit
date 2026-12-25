@@ -105,16 +105,18 @@ fig('m13-14', '코일 주위의 자기장', {
 });
 
 fig('m13-14', '자기장에서 코일이 받는 힘', {
-  h: 220, dur: 4, still: .35, see: '코일의 양쪽이 서로 반대 방향으로 힘을 받아 코일이 돕니다. 전류의 방향을 바꾸면 반대로 돕니다.',
+  h: 220, dur: 4, still: .35, see: '코일의 N극 쪽은 자석의 S극으로, S극 쪽은 자석의 N극으로 끌려 코일이 돕니다. 전류의 방향을 바꾸면 반대로 돕니다.',
   ctl: [{k:'d', label:'전류의 방향', opts:['처음', '반대로'], val:0}, {k:'i', label:'전류의 세기', min:0, max:3, step:1, val:1, fmt: x => ['끔', '약하게', '중간', '세게'][x]}],
   draw(v, t){
-    const dir = v.d ? -1 : 1, th = v.i ? dir * TAU * v.i * t / 4 : 0, cx = 180, cy = 104, R = 58; let s = D.r(8, 56, 74, 96, {f: '#ffc9c9', c: FC.red, r: 4}) + D.r(278, 56, 74, 96, {f: '#c5dcf5', c: FC.blue, r: 4}) + D.t(45, 112, 'N', {b: 1, s: 24, c: FC.red}) + D.t(315, 112, 'S', {b: 1, s: 24, c: FC.blue});
+    const dir = v.d ? -1 : 1, th = v.i ? dir * TAU * v.i * t / 4 : 0, cx = 180, cy = 104, R = 50; let s = D.r(8, 56, 74, 96, {f: '#ffc9c9', c: FC.red, r: 4}) + D.r(278, 56, 74, 96, {f: '#c5dcf5', c: FC.blue, r: 4}) + D.t(45, 112, 'N', {b: 1, s: 24, c: FC.red}) + D.t(315, 112, 'S', {b: 1, s: 24, c: FC.blue});
     s += span(3, i => D.a(90, 74 + i * 30, 270, 74 + i * 30, {c: '#d5dbe1', w: 2.4})) + D.c(cx, cy, R, {c: FC.line, d: '3 5'});
-    const P = [[cx + R * Math.cos(th + Math.PI), cy + R * Math.sin(th + Math.PI)], [cx + R * Math.cos(th), cy + R * Math.sin(th)]]; s += D.l(P[0][0], P[0][1], P[1][0], P[1][1], {c: '#c2621b', w: 7}) + D.c(cx, cy, 5, {f: FC.ink});
-    // 정류자가 있어 늘 왼쪽 도선의 전류가 같은 방향이다: (처음) 왼쪽은 앞으로 나오고 위로 힘을 받는다
-    for(const [x, y] of P){ const left = x < cx, out = left === !v.d; if(v.i) s += D.a(x, y, x, y + (out ? -1 : 1) * (22 + v.i * 9), {w: 5}); s += D.c(x, y, 11, {f: '#fff', c: '#c2621b', w: 3}); if(v.i) s += out ? D.c(x, y, 3.6, {f: '#c2621b'}) : D.l(x - 5, y - 5, x + 5, y + 5, {c: '#c2621b', w: 2.4}) + D.l(x - 5, y + 5, x + 5, y - 5, {c: '#c2621b', w: 2.4}); }
-    return s + D.t(180, 24, '코일을 옆에서 자른 모습', {b: 1}) + D.t(180, 194, '점은 앞으로 나오는 전류, 가위표는 뒤로 들어가는 전류', {c: FC.sub}) + D.t(180, 214, '빨간 화살표는 코일이 받는 힘', {c: FC.sub});
+    const P = [[cx + R * Math.cos(th + Math.PI), cy + R * Math.sin(th + Math.PI)], [cx + R * Math.cos(th), cy + R * Math.sin(th)]];
+    // 정류자가 반 바퀴마다 전류의 방향을 바꾸어, 코일의 N극 쪽이 늘 오른쪽 자석의 S극으로 끌려간다: (처음) 위쪽이 N극
+    const g = (Math.cos(th) >= 0 ? 1 : -1) * dir, n = [Math.sin(th) * g, -Math.cos(th) * g], half = (k, f, c, l) => D.pl([P[0], P[1], [P[1][0] + n[0] * 22 * k, P[1][1] + n[1] * 22 * k], [P[0][0] + n[0] * 22 * k, P[0][1] + n[1] * 22 * k]], {z: 1, f, c, w: 2}) + (l ? D.t(cx + n[0] * 11 * k, cy + n[1] * 11 * k + 5, l, {b: 1, s: 15, c}) : '');
+    s += v.i ? half(1, '#ffc9c9', FC.red, 'N') + half(-1, '#c5dcf5', FC.blue, 'S') : half(1, '#f1f3f5', FC.sub, '') + half(-1, '#f1f3f5', FC.sub, ''); s += D.l(P[0][0], P[0][1], P[1][0], P[1][1], {c: '#c2621b', w: 5});
+    if(v.i){ const A = Array.from({length: 9}, (_, i) => { const a = -Math.PI / 2 + dir * (-.5 + i / 8); return [cx + 76 * Math.cos(a), cy + 76 * Math.sin(a)]; }); s += D.pl(A.slice(0, 8), {w: 4}) + D.a(A[7][0], A[7][1], A[8][0] + (A[8][0] - A[7][0]) * .6, A[8][1] + (A[8][1] - A[7][1]) * .6, {w: 4}); }
+    return s + D.t(180, 194, v.i ? '코일의 N극과 S극이 자석과 밀고 당김' : '코일에 N극과 S극이 생기지 않음', {b: 1}) + D.t(180, 214, '코일을 옆에서 본 모습', {c: FC.sub});
   },
-  say: v => v.i ? `코일이 ${v.d ? '시계 반대 방향' : '시계 방향'}으로 돕니다. 전류를 세게 하면 더 빨리 돕니다. 전동기의 원리입니다.` : '전류가 흐르지 않으면 코일은 힘을 받지 않습니다.',
+  say: v => v.i ? `코일이 ${v.d ? '시계 반대 방향' : '시계 방향'}으로 돕니다. 반 바퀴마다 전류의 방향이 바뀌어 계속 돌며, 전동기의 원리입니다.` : '전류가 흐르지 않으면 코일은 힘을 받지 않습니다.',
 });
 }

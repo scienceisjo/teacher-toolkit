@@ -20,12 +20,12 @@ fig('m13-03', '열평형', {
     let s = D.r(16, 62, 62, 92, {f: mix('#ffffff', hot(K(a)), .28), c: FC.ink, r: 2}) + D.r(78, 62, 62, 92, {f: mix('#ffffff', hot(K(b)), .28), c: FC.ink, r: 2});
     gas(6, q, 26, 74, 42, 68, 2 + K(a) * 9).forEach(([x, y]) => { s += D.c(x, y, 5.5, {f: hot(K(a))}); }); gas(6, q, 88, 74, 42, 68, 2 + K(b) * 9, 20).forEach(([x, y]) => { s += D.c(x, y, 5.5, {f: hot(K(b))}); });
     s += D.t(47, 50, `${Math.round(a)} ℃`, {b: 1, c: FC.red}) + D.t(109, 50, `${Math.round(b)} ℃`, {b: 1, c: FC.blue}) + D.t(47, 174, '뜨거운 물', {}) + D.t(109, 174, '찬물', {});
-    s += a - b > 1.5 ? D.a(78 - (a - b) * .3 - 8, 196, 78 + (a - b) * .3 + 8, 196, {c: '#e8590c', w: 6}) + D.t(78, 220, '열', {b: 1, c: '#b35c00'}) : D.t(78, 204, '열평형', {b: 1, c: FC.green, s: 15});
+    s += Math.round(a) !== Math.round(b) ? D.a(78 - (a - b) * .3 - 8, 196, 78 + (a - b) * .3 + 8, 196, {c: '#e8590c', w: 6}) + D.t(78, 220, '열', {b: 1, c: '#b35c00'}) : D.t(78, 204, '열평형', {b: 1, c: FC.green, s: 15});
     const gx = 184, gy = 188, X = x => gx + x * 15.5, Y = T => gy - T * 1.62; s += D.ax(gx, gy, 166, 146, '시간(분)', '온도(℃)');
     const cur = g => D.pl(Array.from({length: 41}, (_, i) => { const x = t * i / 40; return [X(x), Y(g(x))]; }), {c: g === hi ? FC.red : FC.blue, w: 2.6}), hi = x => m + f(x), lo = x => m - f(x);
     return s + D.l(gx, Y(m), X(10), Y(m), {c: FC.line, d: '4 4'}) + cur(hi) + cur(lo) + D.c(X(t), Y(a), 4.5, {f: FC.red}) + D.c(X(t), Y(b), 4.5, {f: FC.blue});
   },
-  say: (v, t) => t > 7 ? `두 물의 온도가 약 ${num((v.H + 20) / 2)} ℃로 같아졌습니다. (양이 같은 두 물)` : '열이 뜨거운 물에서 찬물로 이동하고 있습니다. (양이 같은 두 물)',
+  say: (v, t) => (v.H - 20) * Math.exp(-t * .55) < 1 ? `두 물의 온도가 약 ${num((v.H + 20) / 2)} ℃로 같아졌습니다. (양이 같은 두 물)` : '열이 뜨거운 물에서 찬물로 이동하고 있습니다. (양이 같은 두 물)',
 });
 
 fig('m13-03', '전도, 대류, 복사', {

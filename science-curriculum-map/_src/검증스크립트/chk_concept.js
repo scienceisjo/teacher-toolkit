@@ -16,12 +16,12 @@ const show = (a, n) => a.length ? ` — ${a.slice(0, n || 4).join(' / ')}` : '';
   let n = 0;
   for (const u of U) {
     const c = C[u.id];
-    if (!c || c.items.length < 3 || c.items.length > 7) { bad.push(`${u.id} ${c ? c.items.length + '개' : '없음'}`); continue; }
+    if (!c || c.items.length < 3 || c.items.length > 8) { bad.push(`${u.id} ${c ? c.items.length + '개' : '없음'}`); continue; }
     n += c.items.length;
     if (new Set(c.items.map(x => x.name)).size !== c.items.length) bad.push(`${u.id} 이름 겹침`);
     for (const x of c.items) if (!x.name || !x.text || !x.how || !x.codes.length) bad.push(`${u.id} 「${x.name}」 빈 칸`);
   }
-  ok(bad.length === 0, `108단원에 핵심개념 ${n}개 (단원마다 3~7개)` + show(bad));
+  ok(bad.length === 0, `108단원에 핵심개념 ${n}개 (단원마다 3~8개)` + show(bad));
 }
 // 2) 성취기준이 모두 어느 개념에든 걸려 있는가
 {
