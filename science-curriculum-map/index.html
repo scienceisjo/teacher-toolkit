@@ -1151,6 +1151,7 @@ details li.linkline{background:#fff9db; border-radius:8px; padding:6px 8px; list
     padding:2px 14px 10px; overflow:visible; background:#fff}
   .uNav{order:3; flex:none; margin:0 0 14px}   /* 아래 14px 은 setTab 이 탭을 바꿀 때 맞추는 간격과 같아야 한다 */
   #uPanes{order:4; flex:none; padding:0 var(--bp)}
+  #uPanes:last-child{padding-bottom:36px}   /* 기여 카드를 숨기면 본문이 맨 끝이라 아래 여백을 여기서 준다 */
   #brief > .contribCard{order:5; flex:none; margin:14px var(--bp) 50px}
   .uPane{grid-template-columns:1fr}
   .pBack{display:inline-flex}
@@ -1849,8 +1850,10 @@ let fTrack = LS.get('fTrack', null); // 고교 선택과목 갈래(일반/진로
    단원명이 미리 입력된 폼으로 바로 연결됩니다.
    formUrl  : 폼 주소 (…/viewform 로 끝나는 것)
    unitEntry: 단원 문항의 entry ID (폼 미리채우기 링크에서 entry.XXXXXXXX 부분)
-   비워 두면 메일로 연결됩니다. */
+   비워 두면 메일로 연결됩니다.
+   open     : false 면 단원 화면 아래의 카드를 숨깁니다 (2026-12-25 닫아 둠) */
 const CONTRIB = {
+  open: false,
   email: 'chuseonjae@outlook.kr',
   formUrl: '',
   unitEntry: '',
@@ -3319,6 +3322,7 @@ function layPane(secs){
 }
 // 현장 지식 기여 카드: 어느 탭에서나 맨 아래에 나온다
 function contribCard(u){
+  if(!CONTRIB.open) return '';
   return `<div class="bCard contribCard"><h3>${ico('people')} 이 단원, 전공 선생님의 경험이 필요합니다</h3>
     <p>애들이 진짜 걸리는 오개념, 이 실험이 실제로 잘 되는지, 수업·출제 포인트 —
        <b>「${esc(u.title)}」</b> 한 단원만 나눠주셔도 큰 도움이 됩니다.</p>

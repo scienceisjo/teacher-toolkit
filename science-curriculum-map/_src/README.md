@@ -68,3 +68,5 @@
 ## 닫아 둔 페이지
 
 `../about/`(소개, 함께 만들기)은 2026-12-25에 닫았다. 지금은 안내 문장과 지도 링크만 있다. 다시 열 때는 `git show f5cbf5f:science-curriculum-map/about/index.html` 로 원래 페이지를 되돌리고, 같은 커밋의 `app_template.html` 에서 `about/` 링크 두 곳(위쪽 「소개」 버튼, 첫 화면 아래 링크)을 되살린다.
+
+단원 화면 아래의 「이 단원에 기여하기」 카드도 같은 날 숨겼다. `app_template.html` 의 `CONTRIB.open` 을 `true` 로 바꾸면 다시 나온다.
