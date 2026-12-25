@@ -1260,7 +1260,6 @@ details li.linkline{background:#fff9db; border-radius:8px; padding:6px 8px; list
   .sEx button{min-height:38px}
   header .hbtn{min-width:42px; min-height:42px; padding:0 9px; justify-content:center; font-size:15px}
   header .hbtn .lb{display:none}
-  body:not(.v-hub) #aboutBtn{display:none}
   #q{font-size:16px; padding:7px 12px; min-height:42px}   /* 16px 미만이면 아이폰이 입력할 때 화면을 확대한다 */
   /* 범위 고르기: 칩 대신 선택 상자 두 개 */
   #hint{flex-wrap:nowrap; gap:10px; padding:6px 12px}
@@ -1645,7 +1644,6 @@ __ICONS__
     <button class="hbtn" id="findBtn" onclick="toggleFind()" title="검색" aria-label="검색"><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg></button>
     <button class="hbtn" id="miscBtn" onclick="openMisc()" title="모든 단원의 오개념 지도 포인트를 한 번에" aria-label="오개념 모아보기"><svg class="ic" aria-hidden="true"><use href="#ic-think"/></svg><span class="lb"> 오개념</span></button>
     <button class="hbtn" id="tipBtn" onclick="openTip()" title="이 지도의 핵심 사용법" aria-label="사용법"><svg class="ic" aria-hidden="true"><use href="#ic-help"/></svg><span class="lb"> 사용법</span></button>
-    <a class="hbtn" id="aboutBtn" href="about/" title="이 지도 소개 · 함께 만들기" aria-label="소개"><svg class="ic" aria-hidden="true"><use href="#ic-people"/></svg><span class="lb"> 소개</span></a>
   </div>
 </header>
 
@@ -2001,7 +1999,6 @@ function renderHub(){
   h += `<div class="hubFoot">
     <a href="intro/" class="introLink">${ico('play')}30초 소개 영상</a>
     <a href="#" onclick="event.preventDefault();openTip()">${ico('help')}사용법</a>
-    <a href="about/">${ico('people')}이 지도 소개, 함께 만들기</a>
   </div>`;
 
   document.getElementById('hubBody').innerHTML = h;
