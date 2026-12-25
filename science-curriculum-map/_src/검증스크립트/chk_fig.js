@@ -8,13 +8,16 @@ const { ok, done } = reporter();
 const W = 360, strip = s => s.replace(/<[^>]+>/g, '');
 // 글자 폭 어림: 한글은 글자 크기의 0.95배, 그 밖은 0.58배, 빈칸은 0.32배
 const width = (s, z) => [...s].reduce((a, c) => a + (/[가-힣]/.test(c) ? .95 : c === ' ' ? .32 : .58) * z, 0);
+// 보이는 조절값의 모든 조합. 숨은 조절값은 처음 값으로 두고, 그 값이 그림을 바꾸지 않는지는 shown 으로 따로 본다
+const first = ctl => Object.fromEntries((ctl || []).map(c => [c.k, c.val]));
 const combos = ctl => (ctl || []).reduce((list, c) => {
   const vals = c.opts ? c.opts.map((_, i) => i) : Array.from({ length: Math.round((c.max - c.min) / c.step) + 1 }, (_, i) => c.min + i * c.step);
-  return list.flatMap(v => vals.map(x => ({ ...v, [c.k]: x })));
-}, [{}]);
+  return list.flatMap(v => c.when && !c.when(v) ? [v] : vals.map(x => ({ ...v, [c.k]: x })));
+}, [first(ctl)]);
+const ends = (ctl, v) => { const h = (ctl || []).filter(c => c.when && !c.when(v)); return h.length ? [c => c.opts ? 0 : c.min, c => c.opts ? c.opts.length - 1 : c.max].map(f => ({ ...v, ...Object.fromEntries(h.map(c => [c.k, f(c)])) })) : []; };
 const arg = process.argv.slice(2), part = (arg[0] || '').match(/^(\d+)\/(\d+)$/), all = Object.entries(B.FIG);
 const todo = part ? all.filter((_, i) => i % part[2] === part[1] - 1) : arg.length ? all.filter(([u]) => arg.includes(u)) : all;
-const bad = [], out = [], small = [], hit = [], nosay = [], long = []; let figs = 0, shots = 0;
+const bad = [], out = [], small = [], hit = [], nosay = [], long = [], hid = []; let figs = 0, shots = 0;
 for (const [uid, set] of todo) {
   const names = (B.CONCEPTS[uid] || { items: [] }).items.map(x => x.name);
   for (const [name, o] of Object.entries(set)) {
@@ -23,6 +26,7 @@ for (const [uid, set] of todo) {
     if (!o.see || !o.h) bad.push(`${id}: 볼 것 문장이나 높이가 없음`);
     if (!B.figHtml(uid, name).includes('<svg')) bad.push(`${id}: 화면에 나오지 않음`);
     const ts = o.dur ? Array.from({ length: 41 }, (_, i) => o.dur * i / 40.01) : [0], seen = new Set();
+    for (const v of combos(o.ctl)) for (const w of ends(o.ctl, v)) for (const t of [ts[0], ts[ts.length >> 1]]) if (o.draw(w, t) !== o.draw(v, t)) hid.push(id);
     for (const v of combos(o.ctl)) for (const t of ts) {
       let s = ''; shots++;
       try { s = o.draw(v, t); } catch (e) { bad.push(`${id} ${JSON.stringify(v)} ${t}: ${e.message}`); break; }
@@ -49,6 +53,7 @@ ok(!out.length, `그림 밖으로 나간 글자 ${new Set(out).size}건 ${show(o
 ok(!hit.length, `서로 겹친 글자 ${new Set(hit).size}건 ${show(hit)}`);
 ok(!small.length, `13보다 작은 글자 ${new Set(small).size}건 ${show(small)}`);
 ok(!nosay.length && !long.length, `결과 문장이 빈 그림 ${new Set(nosay).size}건, 90자를 넘는 그림 ${new Set(long).size}건 ${show([...nosay, ...long])}`);
+ok(!hid.length, `숨은 조절값이 그림을 바꾸는 그림 ${new Set(hid).size}건 ${show(hid)}`);
 const mh = B.DATA.units.filter(u => !/^e/.test(u.grade)), tot = mh.reduce((a, u) => a + B.CONCEPTS[u.id].items.length, 0);
 const half = mh.filter(u => B.FIG[u.id] && B.CONCEPTS[u.id].items.some(x => !B.FIG[u.id][x.name])).map(u => u.id);
 ok(!half.length, `그림을 만든 단원에서 빠진 핵심개념이 있는 단원 ${half.length}개 ${half.join(' ')}`);
